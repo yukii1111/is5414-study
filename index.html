@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IS5414 · 画图自习室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#202438;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;--p:#6251d6;--l:#eeebff;--line:#e2e4ef;--dim:#656b82}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;padding:9px 15px;font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}button:hover:not(:disabled),select:hover{background:#f1efff;color:#5242be;border-color:#b7afe9}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #a597fb}button.primary{background:var(--p);border-color:var(--p);color:white}button.primary:hover:not(:disabled){background:#493bb3;color:white}button.flat{background:transparent;border-color:transparent}button.on,.on{background:var(--l);border-color:transparent;color:#5746ca}svg.i{height:20px;width:20px;flex:none;vertical-align:middle}header{background:white;border-bottom:1px solid var(--line)}.row,nav,.tabs,.bar{display:flex;align-items:center;gap:10px}.bar{justify-content:space-between;flex-wrap:wrap}nav,main{width:min(1460px,96%);margin:auto}nav{min-height:74px;justify-content:space-between;gap:15px}.brand{font-weight:800;letter-spacing:-.7px;font-size:21px;white-space:nowrap;gap:11px}.brand span{font-size:16px;font-weight:600;letter-spacing:0;color:var(--dim);border-left:1px solid #ccc;padding-left:12px}.tabs{gap:4px}.tabs button{border:0;color:var(--dim);background:none;padding:10px 16px;font-size:15px}.tabs button.on{background:var(--l);color:var(--p)}main{padding:32px 8px 48px}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.3;letter-spacing:-.7px}h1 span{font-weight:500;font-size:19px;color:#71768e;letter-spacing:0;margin-left:10px}h2{font-size:21px;line-height:1.5}h3{font-size:17px}small,.dim{font-size:14px;color:var(--dim)}.label{font-size:12px;letter-spacing:1.4px;color:#7262c3;font-weight:750;text-transform:uppercase}.box{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 8px #32365a03;min-width:0}.pad{padding:24px}.shell{display:grid;grid-template-columns:209px 1fr;gap:26px}.side{align-self:start;padding:20px 11px}.side h3{margin:0 10px 14px}.side button{display:flex;text-align:left;width:100%;justify-content:flex-start;border:none;gap:12px;padding:14px 10px;margin:4px 0}.side button small{display:block;font-size:12px;font-weight:400}.side button.on small{color:#6659ac}.side button b{font-size:15px}.side button .i{width:23px;height:23px}.side button em{margin-left:auto;color:#26977a}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.side hr{margin:13px 9px}.content{min-width:0}.title{margin:3px 0 22px}.title .label{margin-bottom:6px}.switch{display:inline-flex;border:1px solid var(--line);background:#edecf4;padding:4px;border-radius:12px;gap:2px}.switch button{padding:7px 15px;background:transparent;color:var(--dim);border:none;border-radius:8px}.switch button.on{background:white;box-shadow:0 1px 5px #22213415;color:var(--p)}.work{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);gap:18px}.canvas{display:flex;flex-direction:column;overflow:hidden}.dots{background:radial-gradient(#dfe2f1 .95px,transparent 1px) 0 0/18px 18px;flex:1;display:flex;flex-direction:column;min-height:405px}.fig{display:grid;align-items:center;flex:1;overflow:auto;min-width:0;grid-template-columns:100%;padding:8px 12px 15px}.fig>svg{width:100%;max-height:62vh;display:block;margin:auto}.tools{padding:16px 18px 0}.tools button{padding:7px 9px}.guide{padding:20px 22px;display:flex;flex-direction:column}.guide .case{font:16px/1.71 Georgia,serif;margin:13px 0 20px;color:#454960}.case span{cursor:pointer;border-radius:4px;padding:2px 0}.case span:hover{background:#f0effa}.case .lit,mark{color:#4431b8;background:#e7e2ff;box-shadow:0 0 0 2px #e7e2ff}.tip{background:#f4f2ff;border-radius:13px;padding:16px;color:#433e71;margin-top:auto}.tip p{font-size:15px;margin-top:7px;line-height:1.75}.tip h3{color:#5241b6}.foot{padding:19px 22px;border-top:1px solid var(--line)}.steps{display:flex;gap:6px;margin-bottom:14px}.steps button{flex:1;background:linear-gradient(#e9ebf4,#e9ebf4) center/100% 5px no-repeat;border:none;padding:9px 0}.steps button:hover:not(:disabled){padding:9px 0;border-radius:4px}.steps button.filled{background-image:linear-gradient(#7866e7,#7866e7)}.legend{margin:18px 0;padding:16px 20px}.legend button{border:0;padding:5px 9px;font-weight:450}.legend .row,.wrap{flex-wrap:wrap}.purple{color:var(--p)}.ring{border-radius:50%;background:conic-gradient(var(--p) var(--v),#e8e7f6 0);display:grid;place-items:center;width:25px;height:25px}.ring:before{content:'';width:18px;height:18px;background:white;border-radius:50%}.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}.narrow{max-width:970px;margin:auto}.stack>*+*{margin-top:16px}.opt{width:100%;justify-content:flex-start;text-align:left;padding:14px;font-size:16px;white-space:normal}.ok{background:#e1f7f0!important;color:#11664d!important;border-color:#99d4bd!important}.bad{background:#ffeae7!important;color:#9b3024!important;border-color:#ebc2be!important}.tag{font-size:13px;color:#5948bc;background:#eeebff;padding:4px 9px;border-radius:6px;font-weight:600}.ring+span{font-variant-numeric:tabular-nums}dialog{border:0;border-radius:18px;max-width:min(95vw,900px);width:100%;color:inherit;padding:22px}dialog::backdrop{background:#14143570}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border:1px solid var(--line)}th{background:#f1f1f8}.key{color:#5643bc;background:#eae6ff}.db{padding:12px;background:white;border:1px solid var(--line);border-radius:10px;overflow:auto}.db h3{margin-bottom:8px}.db+.db{margin-top:11px}.ink{border:1px solid var(--line);border-radius:12px;display:block;width:100%;touch-action:none;background:radial-gradient(#d8ddef 1px,transparent 1px) 0 0/20px 20px;cursor:crosshair}textarea{resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;width:100%;min-height:110px}details>summary{cursor:pointer;color:var(--p);font-weight:600}details p,li{margin:10px 0}select{appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg width='14' height='8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E") right 13px center no-repeat;max-width:100%}.appear{animation:fade .26s ease-out}@keyframes fade{from{opacity:0}}.wide .fig>svg{max-height:none}.check{display:block;padding:7px 0}input{accent-color:var(--p)}.timer{font:600 23px monospace;color:var(--p)}.qnav{display:flex;gap:7px;flex-wrap:wrap}.qnav button{padding:6px 10px}.drag{cursor:grab}.mono{font:14px/1.6 monospace}.full{width:100%}.phone{display:none}
+@media(max-width:1180px){.shell{grid-template-columns:175px 1fr;gap:14px}.work{gap:12px}.brand span{display:none}.side button{gap:7px;padding:12px 6px}.guide{padding:16px}.tabs button{padding:9px 11px}.foot{padding:15px}.tools{padding:12px}.side{padding:15px 8px}main{padding:22px 0}.fig{padding:5px}}
+@media(max-width:1000px){.shell{display:block}.side{display:none}.phone{display:block}.title{margin-top:14px}.tabs button{font-size:14px}.brand{font-size:18px}.work{grid-template-columns:1.6fr 1fr}.guide .case{font-size:15px}.tabs button .i{display:none}}
+@media(max-width:760px){nav{flex-wrap:wrap;gap:6px;padding:9px 0}.tabs{order:3;overflow:auto;width:100%;justify-content:space-between}.tabs button{white-space:nowrap;padding:8px 6px;font-size:13px}.work,.grid{display:block}.work>*+*,.grid>*+*{margin-top:13px}main{width:94%;padding:16px 0}h1{font-size:23px}h1 span{font-size:15px}h2{font-size:19px}.dots{min-height:260px}.title{margin-bottom:13px}.pad{padding:16px}.foot .bar{gap:6px}.foot button{padding:8px 10px}.foot .row{gap:5px}.foot b{font-size:14px}.tools{padding:10px 10px 0}.guide .case{line-height:1.55}.switch{width:100%}.switch button{flex:1;padding:7px 5px}.legend{padding:13px}.fig>svg{max-height:none}dialog{padding:12px}.wide{overflow:auto}.wide .fig{min-width:650px}.brand svg{width:32px}.row{gap:7px}.ink{min-height:280px}.box{border-radius:14px}.steps{margin-bottom:6px}}
+.slots{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.slots button{padding:8px 11px}.targetText{cursor:pointer;fill:#5849bd;text-decoration:underline;font-weight:bold}.targetText:hover,.targetText:focus{fill:#c05d1e}.practiceFig{background:#fafaff;border-radius:12px;overflow:auto}.practiceFig svg{max-height:none}.db .scroll{max-width:100%}.topline{font-size:13px;color:var(--dim);margin:6px 0 10px}
+@media(max-width:760px){.practiceFig>svg{min-width:525px}.qnav button{padding:6px 9px}.bar .row{flex-wrap:wrap}.guide .tip{padding:12px}.case span{padding:1px}.grid .fig{padding:0}.tip{overflow-wrap:anywhere}.brand{font-size:16px}.fig{min-width:0}.fig .db{min-width:0;max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header id="head"></header><main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const $=id=>document.getElementById(id),icons=[
+'M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21',
+'M3 4H10V20H3ZM14 4H21V20H14Z',
+'M5 4H19V21H5ZM9 4V2H15V4M8 10L10 12L15 8M8 16H16',
+'M12 6V12L16 14M9 2H15M12 2V4M20 5L18 7M21 13A9 9 0 1 1 3 13A9 9 0 1 1 21 13',
+'M6 3H18V21L12 17L6 21Z',
+'M6 3A2.5 2.5 0 1 0 6 8A2.5 2.5 0 1 0 6 3M6 8V15L3 21M6 15L9 21M2 11H10M10 10L14 7M14 6A4 3 0 1 0 22 6A4 3 0 1 0 14 6M14 17A4 3 0 1 0 22 17A4 3 0 1 0 14 17M10 12L14 16',
+'M2 3H10V9H2ZM14 15H22V21H14ZM6 9V18H14M14 3H22V9H14ZM18 9V15',
+'M3 4H10V20H3ZM14 4H21V20H14ZM3 9H10M14 9H21M10 14H14',
+'M4 3H20V21H4ZM4 8H20M4 14H20M7 11H12M7 17H15',
+'M3 6A9 3 0 1 0 21 6A9 3 0 1 0 3 6M3 6V18A9 3 0 0 0 21 18V6M3 12A9 3 0 0 0 21 12',
+'M12 2L17 7L12 12L7 7ZM7 7H3V16M17 7H21V16M1 16H7V22H1ZM17 16H23V22H17Z',
+'M3 3H9V7H3ZM15 3H21V7H15ZM6 7V22M18 7V22M6 11H17L14 9M18 17H7L10 15',
+'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',
+'M4 11A8 8 0 1 1 6 18M4 4V11H11',
+'M4 12L9 17L20 6','M6 6L18 18M6 18L18 6','M5 19L6 14L17 3L21 7L10 18ZM14 6L18 10M4 21H20',
+'M12 21A9 9 0 1 1 12 3A9 9 0 1 1 12 21M12 11V16M12 7V8']
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65" aria-hidden="true"><path d="${icons[n]}"/></svg>`
+const btn=(t,a,c='',extra='')=>`<button class="${c}" onclick="${a}" ${extra}>${t}</button>`, esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const lessons=[];function lesson(cn,en,tut,ref,goal,lines){lessons.push({cn,en,tut,ref,goal,steps:lines.split('\n').map(s=>s.split('|'))})}
+
+lesson('用例图','Use Case Diagram','05b','07 · p.37–46','谁可以使用哪些功能？',`Customers use the SFS shopping app to log in.|找到顾客和系统边界|先画一个大矩形，标上 SFS-app。Customer 是使用系统的人，画在外面。Log In 是系统提供的功能，画成椭圆，用实线连接。
+They browse the catalogue and add products to their cart.|把动词变成用例|圈出 browse 和 add。每个用户目标画一个椭圆，直接连到顾客。不要用箭头表示浏览后才加购。
+The customer submits an order.|补上下单功能|Submit Order 由顾客发起。此时检查所有椭圆是否都在系统边界内。
+Every order requires payment and a stock update.|找出必须执行的子功能|requires 提示两个必做子功能。两条 «include» 虚线箭头都从 Submit Order 出发，分别指向付款与更新库存。
+A system administrator can also adjust inventory manually.|区分人工操作与自动更新|管理员在系统外，实线连到 Modify Inventory。顾客下单触发的库存更新是另一项功能。想一想：若允许选用优惠券，«extend» 会从 Apply Voucher 指回 Submit Order。`)
+lesson('概念 ER 图','Conceptual ERD','07','08 · p.16–23','要记录哪些事物？数量关系是什么？',`HOME-X tracks customers, orders, stores and products.|名词变成实体|四类事物都有独立身份。先画四个矩形，写名称和标识符，再补普通属性。本例采用方框与 1、M、N 标记。
+A customer may place many orders. Each order has exactly one customer.|从两端读关系|固定一个顾客，可找到多笔订单，M 就写在 Order 旁。每笔订单只有一位顾客，1 写在 Customer 旁。
+Each order is fulfilled by one store. A store can fulfil many orders.|不要遗漏履约门店|一个门店能处理许多订单，所以 Store 旁写 1，Order 旁写 M。题目里的 each 和 one 很重要。
+An order contains products that can appear on other orders.|识别第一组多对多|订单能有多件商品，商品也能出现在多笔订单。数量和成交价要跟着这对组合。
+Stores sell many products, and each product can be sold in multiple stores.|识别第二组多对多|Store 和 Product 也是 M:N。同一商品在不同门店的库存可以不同。概念图先保留多对多，下一节再拆。`)
+lesson('逻辑 ER 图','Logical ERD','07','08b · p.6–11','表怎样通过主外键连接？',`Each customer, order, store and product has a unique identifier.|把标识符写成主键|四张基础表各有一个 PK。先识别能唯一确定每一行的字段。这里展示核心字段，手绘时还要按原题补全属性。
+Each order belongs to one customer and is handled by one store.|外键放在多端|CustomerID 和 StoreID 都放进 Orders 作 FK。一行订单可以直接查到唯一顾客与履约门店。
+For each product in an order, record its quantity and price at checkout.|拆 Order 与 Product|新增 OrderItem，两个外键共同作主键。这里假设同一订单同一商品合并为一行。成交价保留在明细里，商品改价不会改动历史订单。
+Record the stock of each product at each store.|拆 Store 与 Product|新增 StoreProduct。StoreID 和 ProductID 共同决定 StockLevel。最终共六张表。每张关联表分别和两侧构成一对多。`)
+lesson('类图','Class Diagram','08','Class Diagram · p.5–20','对象有哪些属性、方法和关联？',`A customer can update a profile and place zero or more orders.|画三格，标多重性|从上到下写类名、属性和方法。属性前的 − 表示私有，方法前的 + 表示公开。一个顾客可有零或多笔订单，0..* 写在 Order 旁。
+Every order consists of one or more line items.|找到整体与部分|每笔已提交订单至少含一条明细。明细随订单消失，组合的实心菱形放在整体 Order 一端。数量、成交单价和小计方法都属于明细。
+Each line refers to one product. A product may appear in many lines.|关联商品|Product 可以独立存在，用普通关联。一个明细行只对应一种商品。当前价格和历史成交价可能不同。
+Each paid order has one payment detail that records the transaction.|补充付款信息|此图限定为已完成付款的订单，每单对应一份付款详情。若包含未付款订单，PaymentDetail 一端可改为 0..1。核对每条线两端的数字。`)
+lesson('数据规范化','Normalisation','09','10 · p.10–21','一张大表如何逐步拆到 3NF？',`An order can contain several products in a single spreadsheet row.|UNF · 找重复组|订单 101 的两件商品挤在一行。标黄的几列随商品重复。先区分整单属性和商品明细。
+Record one row for each product in each order.|1NF · 拆成原子值|每格一个值。假设同一商品在同一订单只出现一次，OrderID 与 ProductCode 组成复合主键。点看订单 101 的两行，单独一列都无法唯一标识明细。
+The date and buyer depend on the order. Each product has a fixed catalogue price and one supplier.|2NF · 消除部分依赖|只依赖订单号的字段归 Orders，只依赖商品号的归 Products。Quantity 同时依赖两个键，留在 OrderItems。这里 UnitPrice 表示商品目录价。
+A supplier ID determines the supplier name.|3NF · 消除传递依赖|ProductCode 决定 SupplierID，SupplierID 又决定 SupplierName。把供应商单独成表，改名只改一行。若还要记录成交价，额外在明细存 PriceAtOrder。`)
+lesson('活动图','Activity Diagram','10','11 · p.7–13','动作按什么顺序发生？哪里分支？',`The customer clicks Buy Now. The app accepts the checkout details.|从起点画到下单|实心圆表示起点，圆角矩形表示动作，箭头表示控制流。本图用列区分顾客、应用与外部服务的职责。
+The app queries the database for available stock.|按执行者放动作|系统发起库存检查，数据库返回库存情况。这里把 UI 和服务器合为应用泳道。
+If stock is insufficient, show an out-of-stock message and stop.|画判断节点|菱形表示判断，出边写互斥条件 [No] 和 [Yes]。缺货路径显示错误后结束，不去扣款。
+Otherwise charge the payment. On failure display a payment error and stop.|加入支付分支|仅在库存足够时付款。支付失败要结束本次流程。二选一用菱形，真正并行才用 fork 和 join 粗横线。
+After successful payment, decrease stock, save the order and show confirmation.|逐条走通路径|从起点沿箭头分别走缺货、支付失败、支付成功。只有最后一条扣库存并保存订单。双圈黑点是活动终点。`)
+lesson('顺序图','Sequence Diagram','11','12 · p.4–16','谁在什么时间给谁发消息？',`A customer submits a cart to the UI, which sends checkout details to the server.|确定五条生命线|横向排列参与者，纵向从上到下读时间。1–2 从顾客到 UI 再到服务器。窄长条表示执行，实线箭头为调用，虚线箭头为返回。
+The server checks each product with the database and receives stock status.|先查询，再返回|3–4 的调用和返回方向相反。若题目要逐件展示，可用 loop 包住这两条消息。
+If an item is unavailable, notify the customer via the UI.|外层 alt 处理库存|5–6 在 [out of stock] 分支返回错误。框中虚线分隔互斥路径，下面的 [in stock] 分支才会去付款。
+Otherwise request payment. A timeout triggers a payment error.|嵌套支付判断|7 请求扣款，8–10 是内层 alt 的失败分支。超时后消息依次从网关返回服务器、UI 和顾客。
+On approval, update stock, insert the order and return its ID to the customer.|核对 11–16|成功时才写数据库。订单号从 Database 返回 Server，再到 UI，最后顾客看到确认。两个 alt 分支互斥，不能把所有消息当成一次执行。`)
+const missing=[['Customer','Submit Order','Complete Payment','Modify Inventory'],['Customer','Product','fulfils','contains'],['OrderItem','StoreProduct','PK StoreID','FK CustomerID'],['OrderItem','+ getSubtotal()','− transactionID: int','+ isAvailable()'],[],['Query stock','Stock available?','Process payment','Insert order'],['Server','Database','[payment OK]','15 Created']]
+let chosen=-1,placed=[],result=''
+function cleanPuzzle(){chosen=-1;placed=[];result=''}
+function puzzle(n){
+let a=missing[n];if(!a.length)return ''
+return `<div class="stack"><div class="bar"><h3>补全图上的空位</h3>${btn('重练','cleanPuzzle();render()','flat')}</div><small>选中标签再点图中编号，或直接拖到编号上。手机可左右滑动图形。</small>
+<div class="slots">${[2,0,3,1].map(i=>btn(a[i],`pickWord(${i})`,chosen===i?'on':'',placed.includes(i)?'disabled':`draggable="true" ondragstart="chosen=${i};event.dataTransfer.setData('text/plain','${i}')"`)).join('')}</div>
+<div class="fig practiceFig">${diagram(n,99,false,true)}</div><div id="words" class="purple" aria-live="polite">${result||'已完成 '+placed.length+' / 4'}</div></div><hr>`
+}
+function pickWord(i){chosen=i;document.querySelectorAll('.slots button').forEach((b,j)=>b.classList.toggle('on',[2,0,3,1][j]===i));$('words').textContent='已选 '+missing[db.n][i]}
+function dropWord(i){if(chosen<0){$('words').textContent='先选上方一个标签。';return}if(chosen!==i){$('words').textContent='位置还不对。'+lessons[db.n].goal;return}
+placed.push(i);chosen=-1;result=placed.length===4?'全部正确！再做下面的填空。':'正确，已完成 '+placed.length+' / 4'
+const el=document.querySelector('.practiceFig'),x=el.scrollLeft;render();document.querySelector('.practiceFig').scrollLeft=x}
+let serial=0
+function diagram(n,k=99,ghost=false,practice=false){
+if(n===4)return tables(k)
+let id='ar'+serial++,out='',w=660,h=456
+const ink='#414965',vio='#6551da',mint='#127c71'
+let color=ink,bg='white',step=0
+function group(i,draw){if(i>k&&!ghost)return;step=i;color=i===k?vio:ink;bg=i===k?'#eeeaff':'#fff';out+=`<g opacity="${i>k?.19:1}" class="${i===k?'appear':''}">`;draw();out+='</g>'}
+function line(d,arr=0,dash=false,c=color){out+=`<path d="M${d}" stroke="${c}" stroke-width="1.65" fill="none" ${dash?'stroke-dasharray="6 4"':''} ${arr?'marker-end="url(#'+id+(arr===2?'o':'')+')"':''}/>`}
+function rect(x,y,a,b,r=3,f=bg,c=color){out+=`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="1.6"/>`}
+function tx(x,y,s,z=15,b=500,c=color,align='middle'){let i=practice?missing[n].indexOf(s):-1,hide=i>=0&&!placed.includes(i)
+if(hide)s='［ '+(i+1)+' ］'
+out+=`<text ${hide?`class="targetText" tabindex="0" role="button" onclick="dropWord(${i})" onkeydown="if(event.key==='Enter')dropWord(${i})" ondragover="event.preventDefault()" ondrop="event.preventDefault();dropWord(${i})"`:''} x="${x}" y="${y}" text-anchor="${align}" fill="${c}" font-size="${z}" font-weight="${b}">${esc(s)}</text>`}
+function ball(x,y,r,f=bg,c=color){out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="2"/>`}
+function oval(x,y,s,a=96){out+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="26" stroke="${color}" stroke-width="1.8" fill="${bg}"/>`;tx(x,y+5,s,15,600)}
+function actor(x,y,s){ball(x,y-28,11);line(`${x} ${y-17}v35m-21 -23h42m-21 23l-18 26m18 -26l18 26`);tx(x,y+66,s,15,650)}
+function box(x,y,a,name,fields,methods=null){let b=42+fields.length*21+(methods?methods.length*21+10:0);rect(x,y,a,b,5);rect(x+1,y+1,a-2,30,4,step===k?'#dcd5ff':'#e9edf9','none');tx(x+a/2,y+21,name,16,700);line(`${x} ${y+32}h${a}`);fields.forEach((s,i)=>tx(x+10,y+53+i*21,s,14,500,s.includes('PK')?vio:color,'start'));if(methods){let py=y+40+fields.length*21;line(`${x} ${py}h${a}`);methods.forEach((s,i)=>tx(x+10,py+20+i*21,s,14,500,mint,'start'))}}
+if(n===0){
+group(0,()=>{rect(133,14,516,425,12,'#ffffffaa','#8e96b5');tx(391,41,'SFS-app',18,700,ink);actor(67,151,'Customer');oval(269,88,'Log In');line('88 146L182 99')})
+group(1,()=>{line('88 146L173 156M88 146L186 212');oval(269,156,'Browse Catalogue');oval(269,225,'Add to Cart')})
+group(2,()=>{line('88 146L207 275');oval(269,294,'Submit Order')})
+group(3,()=>{line('339 276L465 224',2,true);line('365 294H449',2,true);tx(407,222,'«include»',14,600);tx(407,286,'«include»',14,600);oval(544,209,'Complete Payment',92);oval(544,294,'Update Stock',92)})
+group(4,()=>{actor(68,356,'System Admin');line('89 351L175 382');oval(269,388,'Modify Inventory',104)})
+}
+if(n===1){
+group(0,()=>{box(17,22,194,'Customer',['CustomerID','Name, Email','Phone, Address']);box(444,22,194,'Order',['OrderID','Date, Status','TotalAmount']);box(17,317,194,'Store',['StoreID','Name, Address','Phone']);box(444,317,194,'Product',['ProductID','Name, Category','Price, Weight'])})
+group(1,()=>{line('211 72H444');tx(225,63,'1');tx(430,63,'M');tx(328,62,'places')})
+group(2,()=>{line('115 317V224H328V100H444');tx(101,308,'1');tx(429,120,'M');tx(219,214,'fulfils')})
+group(3,()=>{line('541 127V317');tx(526,147,'M');tx(526,306,'N');tx(487,208,'contains');tx(480,233,'Qty, SalePrice',14)})
+group(4,()=>{line('211 370H444');tx(225,362,'M');tx(430,362,'N');tx(330,360,'sells');tx(330,393,'StockLevel',14)})
+}
+if(n===2){
+w=730;h=520
+group(0,()=>{box(12,12,187,'Customer',['PK CustomerID','Name, Phone','Email, Address']);box(12,375,187,'Store',['PK StoreID','Name, Address','Phone']);box(532,210,187,'Product',['PK ProductID','Name, Category','Price, Weight']);box(12,172,187,'Orders',['PK OrderID','Date, Total, Status',' ',' '])})
+group(1,()=>{line('105 117V172M105 375V298');tx(92,136,'1');tx(92,165,'M');tx(92,366,'1');tx(92,318,'M');tx(90,267,'FK CustomerID',14);tx(78,288,'FK StoreID',14)})
+group(2,()=>{box(272,83,192,'OrderItem',['PK FK OrderID','PK FK ProductID','Quantity','PriceAtOrder']);line('199 202H234V140H272M464 140H495V235H532');tx(211,195,'1');tx(259,131,'M');tx(478,131,'M');tx(521,226,'1')})
+group(3,()=>{box(272,350,192,'StoreProduct',['PK FK StoreID','PK FK ProductID','StockLevel']);line('199 414H272M464 414H495V284H532');tx(211,405,'1');tx(258,405,'M');tx(478,405,'M');tx(520,275,'1')})
+}
+if(n===3){
+w=710;h=520
+group(0,()=>{box(14,20,190,'Customer',['− id: Long','− name: String'],['+ updateProfile()']);box(263,20,190,'Order',['− id: Long','− date: Date','− total: Decimal'],['+ calculateTotal()','+ confirm()']);line('204 87H263');tx(213,77,'1',14);tx(248,77,'0..*',14)})
+group(1,()=>{box(263,329,190,'OrderItem',['− quantity: int','− unitPrice: Decimal'],['+ getSubtotal()']);out+=`<path d="M358 177l8 13 -8 13 -8 -13Z" fill="${color}"/>`;line('358 203V329');tx(376,200,'1');tx(382,319,'1..*');tx(407,260,'contains')})
+group(2,()=>{box(14,329,190,'Product',['− id: Long','− price: Decimal','− stock: int'],['+ isAvailable()']);line('204 389H263');tx(214,378,'1');tx(246,378,'0..*')})
+group(3,()=>{box(508,20,188,'PaymentDetail',['− amount: Decimal','− transactionID: int'],['+ authorize()']);line('453 87H508');tx(464,77,'1');tx(498,77,'1')})
+}
+
+if(n===5){
+h=615
+function act(x,y,s){rect(x-90,y-18,180,36,14);tx(x,y+5,s,14,600)}
+function decision(y,s){line(`330 ${y-30}l85 30 -85 30 -85 -30Z`);tx(330,y+5,s,14)}
+function end(x,y){ball(x,y,12,'white');ball(x,y,7,color)}
+group(0,()=>{['Customer','App + UI','DB / Payment'].forEach((s,i)=>tx(110+220*i,26,s,16,650));line('220 6V605M440 6V605',0,true,'#c1c7db');ball(110,58,8,color);line('110 66V88',1);act(110,106,'Click Buy Now');line('200 106H240',1);act(330,106,'Submit order')})
+group(1,()=>{line('420 106H460',1);act(550,106,'Query stock');line('550 124V160H330V181',1)})
+group(2,()=>{decision(211,'Stock available?');line('245 211H200',1);tx(222,199,'[No]',13);act(110,211,'See out-of-stock alert');line('110 229V261',1);end(110,274)})
+group(3,()=>{line('330 241V276H460',1);tx(377,267,'[Yes]',13);act(550,276,'Process payment');line('550 294V320H330V344',1);decision(374,'Paid?');line('245 374H200',1);tx(222,363,'[No]',13);act(110,374,'See payment error');line('110 392V423',1);end(110,436)})
+group(4,()=>{line('330 404V451H460',1);tx(376,442,'[Yes]',13);act(550,451,'Deduct stock');line('550 469V505',1);act(550,523,'Insert order');line('460 523H420',1);act(330,523,'Show confirmation');line('330 541V572',1);end(330,585)})
+}
+if(n===6){
+w=780;h=770;let X=[80,215,391,566,710]
+function msg(i,a,b,y,s,ret=false){let d=b>a?1:-1;line(`${X[a]+d*5} ${y}H${X[b]-d*5}`,ret?2:1,ret);tx((X[a]+X[b])/2,y-7,i+' '+s,14,550)}
+function alt(x,y,a,b,r,s,t){rect(x,y,a,b,0,'none');line(`${x} ${r}h${a}`,0,true);rect(x,y,43,21,0);tx(x+21,y+15,'alt',14,700);tx(x+53,y+16,s,14,650,color,'start');tx(x+10,r+19,t,14,650,color,'start')}
+group(0,()=>{X.forEach((x,i)=>{rect(x-58,6,116,37,4);tx(x,30,['Customer','UI','Server','Database','Gateway'][i],16,650);line(`${x} 43V755`,0,true,'#9299b4')});rect(210,77,10,648,0,'#e5e3fb');rect(386,111,10,575,0,'#e5e3fb');msg(1,0,1,78,'Buy Now');msg(2,1,2,113,'Checkout')})
+group(1,()=>{rect(561,148,10,36,0);msg(3,2,3,148,'Check stock');msg(4,3,2,184,'Stock status',true)})
+group(2,()=>{alt(10,202,759,543,307,'[out of stock]','[in stock]');msg(5,2,1,254,'Unavailable',true);msg(6,1,0,292,'Sold out',true)})
+group(3,()=>{rect(705,355,10,211,0);msg(7,2,4,356,'Charge payment');alt(27,375,725,358,516,'[payment fails]','[payment OK]');msg(8,4,2,425,'Timeout',true);msg(9,2,1,462,'Failed',true);msg(10,1,0,500,'Error',true)})
+group(4,()=>{msg(11,4,2,566,'Transaction ID',true);rect(561,599,10,64,0);msg(12,2,3,599,'Deduct stock');msg(13,2,3,631,'Save order');msg(14,3,2,663,'Order ID',true);msg(15,2,1,693,'Created',true);msg(16,1,0,723,'Confirmed',true)})
+}
+return `<svg role="img" aria-label="${lessons[n].en}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif"><defs>${['','o'].map(a=>`<marker id="${id+a}" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="6" markerHeight="6"><path d="M0 0L9 5L0 10" fill="${a?'none':ink}" stroke="${ink}" stroke-width="1.5"/></marker>`).join('')}</defs>${out}</svg>`}
+function tables(k){
+let tab=(name,keys,rows,num=1)=>`<div class="db appear"><h3>${name}</h3><div class="scroll"><table><tr>${keys.split(' ').map((s,i)=>`<th class="${(k===0?i>=3:i<num)?'key':''}">${s}</th>`).join('')}</tr>${rows.split('/').map(s=>'<tr>'+s.split(' ').map((v,i)=>`<td style="${k===0&&i>=3?'background:#fff1cd':''}">${v}</td>`).join('')+'</tr>').join('')}</table></div></div>`
+if(k===0)return tab('UNF · 重复组','Order Date Buyer Product Qty Price Supplier','101 8.15 Alice Billy,Kallax 2,1 80,50 S1,S2/102 8.16 Bob Billy 1 80 S1')+'<small>S1 = North，S2 = Baltic。为便于手写，省略地址和商品描述，用简称表示商品编码。</small>'
+if(k===1)return tab('1NF · 紫色列组成主键','Order Product Date Buyer Qty Price SID Supplier','101 Billy 8.15 Alice 2 80 S1 North/101 Kallax 8.15 Alice 1 50 S2 Baltic/102 Billy 8.16 Bob 1 80 S1 North',2)
+return tab('Orders','Order Date Buyer','101 8.15 Alice/102 8.16 Bob')+tab('OrderItems · 两列均为 FK','Order Product Qty','101 Billy 2/101 Kallax 1/102 Billy 1',2)+(k===2?tab('Products · 留意传递依赖','Product Price SID Supplier','Billy 80 S1 North/Kallax 50 S2 Baltic'):tab('Products · SID 为 FK','Product Price SID','Billy 80 S1/Kallax 50 S2')+tab('Suppliers','SID Supplier','S1 North/S2 Baltic'))}
+const legend=[
+'参与者|火柴人画在系统边界外，可以是人或外部系统。;椭圆|动词加名词，表示用户目标。;实线|Actor 与功能的关联，通常不必加箭头。;«include»|从基础用例指向必做子功能。;«extend»|从条件扩展指回基础用例。;泛化|实线空心三角指向更一般的角色。',
+'Entity|有独立身份的事物。;Attribute|描述实体的资料。;1 : M|一个顾客可有多笔订单。;M : N|两个方向都可以有多个。;递归|同一实体类型之间有关系，例如员工指导员工。',
+'PK|主键唯一标识一行。;FK|外键引用另一表的键。;复合键|多个字段组合才能唯一标识记录。;1 : 1|可在适合的一端加唯一外键。;自引用|员工表中的经理编号可引用同表员工编号。',
+'多重性|固定一端，数另一端有几个，数字放在被数的一端。;聚合 ◇|空心菱形在整体端，部分能独立存在。;组合 ◆|实心菱形在整体端，部分的生命周期依附整体。;继承 △|空心三角指向父类。;可见性|+ public，− private，# protected。',
+'1NF|每格单值，无重复组。;2NF|满足 1NF，且非主属性完全依赖每个候选键。;3NF|本题消除非键字段对键的传递依赖。;更新异常|同一供应商名字重复保存，改名时可能漏行。',
+'起止点|实心圆开始，双圈黑点结束。;判断与合并|菱形，一进多出是判断，多进一出是合并。;并行|粗横线 fork 分出并行任务，join 等待汇合。;泳道|表示每个动作由谁承担。',
+'生命线|对象下方的垂直虚线，时间向下。;激活条|对象执行操作的时间段。;消息|同步调用用实心箭头，异步用开放箭头，返回用虚线。;alt|互斥分支，条件放在方括号内。;opt|满足条件才执行的一段。;loop|重复执行的一组消息。']
+const questions=[]
+function add(topic,data){data.split('\n').forEach(r=>{let [q,a,b,c,why]=r.split('|');questions.push({topic,q,opts:[a,b,c],why})})}
+add('用例图',`Submit Order 必须完成支付。箭头怎样画？|Submit Order → Complete Payment «include»|Complete Payment → Submit Order «include»|Submit Order → Complete Payment «extend»|必做子功能在 include 箭头终点。
+下单时可以选用优惠券，哪项正确？|Apply Voucher → Submit Order «extend»|Submit Order → Apply Voucher «extend»|Submit Order → Apply Voucher «include»|可选行为指回基础用例。
+Which actor modifies inventory manually?|System Administrator|Product|SFS-app|管理员在边界外，系统的自动更新是另一个用例。`)
+add('概念 ER 图',`A store fulfils many orders. Each order has one store. Store 到 Order 是？|1:M|M:N|1:1|每笔订单只由一家门店履约。
+同一商品在许多门店出售，每店有许多商品，概念图画什么？|M:N|1:M|递归关系|固定任一端，另一端都可以有多个。`)
+add('逻辑 ER 图',`每家店分别管理每种商品的库存。StockLevel 放在哪？|StoreProduct|Product|Store|要同时知道商品与门店才能确定库存。
+Customer 与 Orders 是 1:M，哪个是外键？|Orders.CustomerID|Customer.OrderID|Orders.OrderID|多端引用一端的主键。
+价格会变，订单成交价放哪？|OrderItem|Product|Customer|历史订单要记录当时的价格快照。`)
+add('类图',`一个顾客可以还没有订单，Order 旁填什么？|0..*|1..*|1|固定顾客数订单，最少 0 个。
+明细随订单一起销毁。实心菱形放哪端？|Order|OrderItem|Product|组合的菱形放在整体端。
+Which is an operation?|calculateTotal()|orderID|totalAmount|方法带括号，属性表示状态。
+如何支持一位顾客拥有多个邮箱？|增加 EmailAddress 类并关联多条记录|把 email 设为全局常量|删除顾客编号|可用一对多关联，也可按题意用多值属性。`)
+add('规范化',`主键为 (OrderID, ProductCode)，OrderDate 只依赖 OrderID。在哪一步拆？|1NF → 2NF|2NF → 3NF|UNF → 1NF|只依赖复合键的一部分，属于部分依赖。
+ProductCode → SupplierID → SupplierName 属于哪种依赖？|Transitive dependency|Partial dependency|Repeating group|供应商名称经由另一非键字段确定。
+删掉最后一笔订单后，供应商信息也消失了。|Deletion anomaly|Insertion anomaly|Update anomaly|删除某事实导致另一个独立事实丢失。`)
+add('活动图',`检查库存之后有货或缺货，用什么？|Decision node|Fork|Join|互斥路径用菱形和条件。
+付款后开发票和发送通知可同时执行，全部结束才继续。|Fork + Join|Decision + Merge|Include + Extend|并行用粗横线分开、同步。`)
+add('顺序图',`付款成功和失败互斥，使用哪个片段？|alt|opt|loop|alt 表示多条互斥分支。
+需要对每个商品都检查库存。|loop|alt|opt|for each 是重复提示。
+订单号从数据库送回服务器，用什么线？|虚线返回箭头|实心菱形|无方向关联线|返回消息指向调用方。`)
+add('需求与访谈',`500 concurrent users, pages load within 2 seconds.|Performance|Reliability|Usability|并发和响应时间反映性能。
+99.9% uptime during branch hours.|Reliability|Security|Performance|正常运行时间反映可用性与可靠性。
+New hires learn the system within eight hours.|Usability|Functional|Reliability|学习成本属于易用性。
+Only authorised managers can export records.|Security|Usability|Performance|限制权限属于安全性。
+The system generates a daily report.|Functional|Performance|Usability|说明系统执行什么功能。
+POS 核心目标是自动补货，哪项是 Must have？|Trigger reordering at the stock threshold|Custom UI themes|Holiday animations|缺少这项就无法满足核心业务目标。
+访谈库存经理优先问什么？|Who sets the threshold for each store and product?|What font do you prefer?|Do customers like the logo?|确认决策人、业务规则和数据粒度。`)
+add('理论与案例',`Which success criterion is measurable?|Cut handling time by 20% within six months|Improve customer experience|Build a better app|指标要给量化目标和期限。
+零售商直接卖给消费者，属于什么模式？|B2C|C2C|C2B|判断买卖双方身份，企业卖给个人。
+独立设计师向公司提供服务。|C2B|C2C|B2B|个人向企业提供价值。
+Can the team deliver by December?|Schedule feasibility|Operational feasibility|Economic feasibility|时间限制对应进度可行性。
+先在一家门店上线并收集反馈。|Pilot|Parallel|Direct|小范围先试，成功后再推广。
+新旧系统同时使用一段时间。|Parallel|Phased|Direct|并行降低切换风险，但要维持两套系统。
+业务用户确认系统满足实际操作要求。|UAT|Unit testing|Integration testing|验收测试强调用户确认业务需求。
+为适配新版操作系统而修改程序。|Adaptive|Corrective|Preventive|适应外部环境变化属于适应性维护。
+研究项目中何时开始正式收集访谈数据？|取得必要伦理批准和参与者同意后|联系客户前|写完报告后|先确保参与者知情、同意与隐私保护。
+仓库中跨年度消费趋势适合用什么分析？|Data warehouse|Checkout screen|Payment gateway|数据仓库整合历史资料，业务数据库负责日常交易。`)
+
+let db={n:0,steps:{},done:{},wrong:[],scores:{},stars:[],draw:{},notes:{},checks:{}},localOK=true
+try{Object.assign(db,JSON.parse(localStorage.getItem('is5414.v1')||'{}'))}catch{localOK=false}
+let page=0,mode=0,reveal=false,ghost=true,pair=[2,3],filter=-1,idx=0,ans=null,order=[],pen='#4d429e',paper='',examTab=0,deck=[]
+const names=['分步学习','图形对比','专项练习','模拟考试','错题本'],save=()=>{try{localStorage.setItem('is5414.v1',JSON.stringify(db))}catch{localOK=false;if($('sync'))$('sync').textContent='本次未保存，请导出进度'}},count=()=>Object.values(db.done).filter(Boolean).length
+function header(){
+$('head').innerHTML=`<nav><div class="brand row"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6654d9"/><path d="M10 13L20 8L30 13L20 18Z" fill="white"/><path d="M10 20L20 25L30 20M10 27L20 32L30 27" fill="none" stroke="#edeaff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>IS5414 <span>画图自习室</span></div><div class="tabs">${names.map((s,i)=>btn(ic(i)+s,'go('+i+')',page===i?'on':'')).join('')}</div>${btn('<div class="ring" style="--v:'+count()/7*100+'%"></div><span>已掌握 '+count()+' / 7</span>','progress()','flat')}</nav>`}
+function go(p){page=p;reveal=false;ans=null;idx=0;filter=-1;order=[];if(p===2)startQuiz(-1);else render();window.scrollTo(0,0)}
+function render(){header();$('main').innerHTML=[study,compare,quiz,exam,wrong][page]()+`<div id="sync" style="text-align:center;margin:24px auto 0;font-size:13px;color:#71778e">${localOK?'进度保存在当前浏览器 · 点击顶部进度可导出备份':'当前无法保存，请导出进度'}　 /　 课程案例改编 · 图示与练习为复习示范</div>`;if($('ink'))drawPad();tick()}
+function pop(title,s){$('dlg').innerHTML=`<div class="bar" style="margin-bottom:18px"><h2>${title}</h2>${btn(ic(15),"$('dlg').close()",'flat','aria-label="关闭"')}</div>`+s;$('dlg').showModal()}
+function progress(){pop('学习进度',`<div class="stack"><p>已掌握 ${count()} 个单元，已答 ${Object.keys(db.scores).length} / ${questions.length} 题，待订正 ${db.wrong.length} 题。</p>${lessons.map((l,i)=>`<div class="bar"><b>${l.cn}　<small>${(db.steps[i]||0)+1} / ${l.steps.length} 步</small></b>${btn(db.done[i]?'已掌握 · 撤销':'标为掌握',`db.done[${i}]=!db.done[${i}];save();render();progress()`,db.done[i]?'ok':'')}</div>`).join('')}<hr><div class="row wrap">${btn('导出进度','backup()','primary')}${btn('导入备份',"$('importer').click()")}<input hidden type="file" accept=".json" id="importer" onchange="restore(this.files[0])"></div><small>跨设备或从离线版切到在线版时，请导出 JSON 再导入。包括手绘草稿和模拟考试记录。</small></div>`)}
+function backup(){let a=document.createElement('a');a.download='IS5414-progress.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function restore(f){if(!f)return;try{let d=JSON.parse(await f.text());if(!d||typeof d!=='object'||!lessons[d.n]||!Array.isArray(d.wrong)||!Array.isArray(d.stars)||!d.draw||!d.notes||!d.steps||!d.checks||!d.scores||!d.done||d.wrong.concat(d.stars).some(i=>!Number.isInteger(i)||!questions[i])||Object.entries(d.steps).some(([j,i])=>!lessons[j]||!Number.isInteger(i)||i<0||i>=lessons[j].steps.length)||Object.values(d.draw).some(strokes=>!Array.isArray(strokes)||strokes.some(a=>!Array.isArray(a)||a.length<2||a.slice(1).some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))))||!Number.isInteger(d.n))throw Error();if(confirm('用备份替换当前进度？')){db=d;save();location.reload()}}catch{alert('无法读取这份备份，请使用本站导出的 JSON 文件。')}}
+function choose(n){cleanPuzzle();db.n=n;mode=0;reveal=false;save();render();window.scrollTo(0,0)}
+const selectL=(n,fn)=>`<select aria-label="选择章节" onchange="${fn}">${lessons.map((l,i)=>`<option value="${i}" ${n===i?'selected':''}>${l.cn} · ${l.en}</option>`).join('')}</select>`
+function jump(k){db.steps[db.n]=k;save();render()}
+function study(){let n=db.n,l=lessons[n],k=db.steps[n]||0,m=l.steps.length,[en,title,desc]=l.steps[k]
+return `<div class="shell"><aside class="side box"><h3 class="bar">课程目录 <small>7 节</small></h3>${lessons.map((a,i)=>`${i===5?'<hr>':''}${btn(ic(i+5)+'<div><b>'+a.cn+'</b><small>'+a.en+'</small></div>'+(db.done[i]?'<em>✓</em>':''),'choose('+i+')',n===i?'on':'')}`).join('')}</aside><section class="content"><div class="phone">${selectL(n,'choose(+this.value)')}</div>
+<div class="title bar"><div><div class="label">Tutorial ${l.tut}　 /　 ${n===4?'IKEA · SALES':n===1||n===2?'HOME-X':'IKEA · SFS-APP'}</div><h1>${l.cn}<span>${l.en}</span></h1></div><div class="switch">${['分步跟画','填空练习','独立作答'].map((s,i)=>btn(s,`mode=${i};reveal=false;ans=null;render()`,mode===i?'on':'')).join('')}</div></div>
+${mode===0?`<div class="work"><div class="box canvas"><div class="dots"><div class="bar tools"><small class="tag">${n===4?'拆表演示':'绘图演示'}</small><div class="row">${n!==4?btn(ghost?'隐藏底图':'显示底图','ghost=!ghost;render()') :''}${btn(ic(13),'jump(0)','','title="重新开始" aria-label="重新开始"')}${btn(ic(12),`zoom(${n},${k})`,'','title="放大" aria-label="放大"')}</div></div><div class="fig">${diagram(n,k,ghost)}</div></div>
+<div class="foot"><div class="steps">${l.steps.map((a,i)=>btn('',`jump(${i})`,i<=k?'filled':'',`title="${a[1]}" aria-label="第${i+1}步"`)).join('')}</div><div class="bar"><b><span class="purple">${k+1}</span> / ${m} 步</b><div class="row">${btn('上一步',`jump(${k-1})`,'',k?'':'disabled')}${k<m-1?btn('下一步',`jump(${k+1})`,'primary'):btn('开始填空','mode=1;ans=null;render()','primary')}</div></div></div></div>
+<div class="box guide"><div class="bar"><h3 class="row">${ic(0)} 英文题干</h3>${btn('中文翻译','translateCase()','flat purple')}</div><div class="topline">点选句子，查看对应画法</div><div class="case">${l.steps.map((a,i)=>`<span tabindex="0" role="button" onkeydown="if(event.key==='Enter')jump(${i})" class="${i===k?'lit':''}" onclick="jump(${i})">${a[0]}</span>`).join(' ')}</div><div class="tip appear"><div class="label">Step 0${k+1}</div><h3>${title}</h3><p>${desc}</p></div></div></div>`:mode===1?fill(n):independent(n)}
+<div class="box legend bar"><div class="row"><b>符号速查</b>${legend[n].split(';').map((s,i)=>btn(s.split('|')[0],`symbolInfo(${n},${i})`,'purple')).join('')}</div><small>课件 ${l.ref}</small></div><div class="bar"><span class="dim">${l.goal}</span><div class="row">${btn(db.done[n]?'已掌握 ✓':'标为掌握',`db.done[${n}]=!db.done[${n}];save();render()`,db.done[n]?'ok':'')}${btn(n===6?'进入对比':'下一节',n===6?'go(1)':`choose(${n+1})`)}</div></div></section></div>`}
+const cnCases=['顾客登录购物 App，浏览商品、加入购物车并下单。每笔订单必须付款并更新库存。系统管理员也能手动修改库存。','记录顾客、订单、门店和商品。一位顾客可下多单，每单属于一位顾客，由一家店履约，每家店可履约多单。订单可含多件商品，每件商品可出现在多单中。门店和商品也互为多对多。','给四实体设置唯一编号。每单有唯一顾客和履约门店。要保存每笔订单的商品数量和成交价，还要知道每种商品在各门店的库存。','顾客可以改资料，也可以有零或多张订单。每单至少一条明细，每条明细对应一种商品。同一商品可出现在不同明细中。每张已支付订单有一份支付详情。','一单有多件商品。将每个订单商品组合展开成一行。日期和顾客由订单决定，商品有固定目录价和一个供应商。供应商编号决定其名称。','顾客点击立即购买，应用接收资料并查库。缺货则报错并结束，否则进行支付。付款失败则显示错误，成功则扣库存、保存订单并显示确认。','顾客通过界面提交购物车。服务器查询数据库库存，缺货则经界面通知顾客，否则请求支付。超时返回错误，成功则更新库存、新建订单并返回订单号。']
+function translateCase(){pop('题意翻译',cnCases[db.n])}
+function symbolInfo(n,i){let [t,s]=legend[n].split(';')[i].split('|');pop(t,s)}
+function zoom(n,k=99){pop(lessons[n].cn,`<div class="wide"><div class="fig">${diagram(n,k,ghost)}</div></div>`)}
+const blanks=[['Submit Order ___ Complete Payment','include','extend','两个动作都必须执行。'],['Store ___ Product','m:n','many-to-many','两个方向都是多个。'],['Orders 中引用门店的外键 ___','storeid','store_id','使用门店的主键名称。'],['一个顾客允许没有订单，Order 一端填 ___','0..*','0..n','最小为 0，最大不限。'],['消除传递依赖后达到 ___','3nf','third normal form','按范式缩写作答。'],['同时启动两项任务，需要 ___ node','fork','fork node','并行分叉用粗线。'],['库存充足与缺货互斥，组合片段写 ___','alt','alternative','二选一。']]
+function fill(n){let a=blanks[n];return `<div class="box pad stack">${puzzle(n)}<h2>${a[0]}</h2><p class="dim">用英文或图形符号补全空白</p><form class="row wrap" onsubmit="event.preventDefault();checkFill()"><input id="blank" aria-label="填写答案" style="padding:10px;border:1px solid #aaa;border-radius:8px;max-width:100%" autocomplete="off"><button class="primary">检查答案</button></form><div id="feedback"></div>${btn('查看完整图',`zoom(${n})`)} ${btn('独立作答','mode=2;reveal=false;render()')}</div>`}
+function checkFill(){let a=blanks[db.n],v=$('blank').value.trim().toLowerCase().replace(/[<>«»\s]/g,'');let ok=(db.n!==0?a.slice(1,3):a.slice(1,2)).some(x=>x.replaceAll(' ','')===v);$('feedback').innerHTML=`<div class="tip ${ok?'ok':'bad'}">${ok?'回答正确':'再想想。 '+a[3]} ${ok?a[3]:btn('显示答案',`this.innerText='${a[1]}'`)}</div>`}
+function promptText(n){return lessons[n].steps.map(s=>s[0]).join(' ')}
+function independent(n){return `<div class="box pad stack"><h3>Draw / Develop · ${lessons[n].en}</h3><p>${promptText(n)}</p>${n===4?tables(0):''}${pad('study'+n)}${btn(reveal?'收起示范':'完成，核对示范','reveal=!reveal;render()','primary')}${reveal?`<div class="fig">${diagram(n)}</div>${lessons[n].steps.map(s=>'<p>'+s[2]+'</p>').join('')}`:''}</div>`}
+function pad(key){paper=key;return `<div class="bar"><small>可在纸上作答，或用鼠标、触控笔手绘</small><div class="row">${btn('蓝笔',`pen='#4d429e'`,'purple')}${btn('红笔',`pen='#c63954'`)}${btn('撤销','undo()')}${btn('清空','undo(true)')}</div></div><canvas id="ink" class="ink" width="1400" height="870"></canvas><textarea aria-label="答案笔记" placeholder="写下字段、英文答案或需要复习的地方…" oninput="db.notes[paper]=this.value;save()">${esc(db.notes[key]||'')}</textarea>`}
+function undo(clear=false){if(clear&&!confirm('清空这张手绘草稿？'))return;if(clear)db.draw[paper]=[];else db.draw[paper]?.pop();save();drawPad()}
+function drawPad(){let el=$('ink'),c=el.getContext('2d'),arr=db.draw[paper]??=[],active=null;function point(e){let r=el.getBoundingClientRect();return [Math.round((e.clientX-r.left)*el.width/r.width),Math.round((e.clientY-r.top)*el.height/r.height)]}
+function stroke(a){c.strokeStyle=a[0];c.lineWidth=3;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(...a[1]);for(let j=1;j<a.length;j++)c.lineTo(...a[j]);c.stroke()}
+c.clearRect(0,0,1400,870);arr.forEach(stroke);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);active=[pen,point(e)];arr.push(active);stroke(active)};el.onpointermove=e=>{if(active){active.push(point(e));stroke([active[0],...active.slice(-2)])}};el.onpointerup=el.onpointercancel=()=>{active=null;save()}}
+function compare(){return `<div class="stack"><h1>图形对比</h1><div class="row wrap">${[['ERD 与类图',2,3],['活动与顺序',5,6],['用例与活动',0,5],['概念与逻辑',1,2]].map(([t,a,b])=>btn(t,`pair=[${a},${b}];render()`,pair.join()===[a,b].join()?'on':'')).join('')}</div><div class="grid">${pair.map((n,i)=>`<div class="box pad stack"><div class="bar">${selectL(n,`pair[${i}]=+this.value;render()`)}${btn(ic(12),`zoom(${n})`,'','aria-label="放大"')}</div><h3>${lessons[n].goal}</h3><div class="fig">${diagram(n)}</div><div class="tip">${['先找使用者和目标。椭圆之间不画时间先后。','先保留业务中的 M:N，强调实体与数量。','拆开 M:N 并标明 PK、FK，不写操作方法。','类名、属性和操作分三层，检查每条关系两端的多重性。','从字段依赖出发，逐级拆解一张表。','顺着控制流走，各个判断出口都要有去处。','横向看参与者，纵向看时间。用 alt 框标条件。'][n]}</div>${btn('分步重看',`page=0;db.steps[${n}]=0;choose(${n})`)}</div>`).join('')}</div></div>`}
+
+const topics=[...new Set(questions.map(q=>q.topic))]
+function startQuiz(f,list=null){page=2;filter=f;idx=0;deck=list||questions.map((q,i)=>i).filter(i=>f===-1||questions[i].topic===topics[f]);nextQ(0)}
+function nextQ(j){idx=j;ans=null;order=[0,1,2];for(let i=2;i>0;i--){let k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]]}render()}
+function toggle(arr,id,yes=!arr.includes(id)){if(yes&&!arr.includes(id))arr.push(id);if(!yes&&arr.includes(id))arr.splice(arr.indexOf(id),1)}
+function grade(x){if(ans!==null)return;ans=x;let i=deck[idx];db.scores[i]=x===0;toggle(db.wrong,i,x!==0);save();render()}
+function quiz(){let i=deck[idx],q=questions[i];return `<div class="narrow stack"><div class="bar"><h1>专项练习</h1><select aria-label="切换题库" onchange="startQuiz(+this.value)">${filter===-2?'<option selected disabled>错题重练</option>':''}${['全部题目',...topics].map((s,j)=>`<option value="${j-1}" ${filter===j-1?'selected':''}>${s}</option>`).join('')}</select></div>
+<div class="box pad stack"><div class="bar"><span class="tag">${q.topic} · ${idx+1} / ${deck.length}</span>${btn(ic(4)+(db.stars.includes(i)?'已收藏':'收藏'),`toggle(db.stars,${i});save();render()`,db.stars.includes(i)?'on':'flat')}</div><h2>${q.q}</h2>${order.map((v,j)=>btn('ABC'[j]+'　'+q.opts[v],`grade(${v})`,'opt '+(ans===null?'':v===0?'ok':ans===v?'bad':''),ans!==null?'disabled style="opacity:1"':'')).join('')}
+${ans!==null?`<div class="tip"><b>${ans===0?'正确':'已加入错题本'}</b>　${q.why}</div>`:''}
+<div class="bar">${btn('上一题',`nextQ(${idx-1})`,'',idx?'':'disabled')}${idx+1<deck.length?btn('下一题',`nextQ(${idx+1})`,'primary'):btn('查看练习记录','go(4)','primary')}</div><div class="qnav">${deck.map((v,j)=>btn(j+1,`nextQ(${j})`,j===idx?'on':v in db.scores?db.scores[v]?'ok':'bad':'')).join('')}</div></div>
+${sortPractice()}${theory()}</div>`}
+let sorted={},selected=0
+const categories=['Functional','Usability','Reliability','Performance','Security'],cards=[['Encrypt customer records',4],['Recover service within 4 hours',2],['Generate a sales report',0],['Finish checkout in 3 clicks',1],['Load in under 2 seconds',3]]
+function sortPractice(){return `<div class="box pad stack" id="sorting"><h3>Tut 04 · 需求分类</h3><small>拖动需求到分类框，或先选需求再点分类。红色可重新放置。</small><div class="row wrap">${cards.map(([s,c],i)=>sorted[i]===c?'':btn(s,`selected=${i};refreshSort()`,`drag ${i===selected?'on':''} ${i in sorted?'bad':''}`,`draggable="true" ondragstart="selected=${i};event.dataTransfer.setData('text/plain','${i}')"`)).join('')}</div><div class="row wrap">${categories.map((s,j)=>btn(s,`place(${j})`,'',`ondragover="event.preventDefault()" ondrop="event.preventDefault();place(${j})"`)).join('')}</div>${cards.map(([s,c],i)=>sorted[i]===c?'<small style="display:block;color:#197060">✓ '+s+' · '+categories[c]+'</small>':'').join('')}${btn('再练一次','sorted={};selected=0;refreshSort()','flat')}</div>`}
+function refreshSort(){$('sorting').outerHTML=sortPractice()}
+function place(j){if(selected<0)return;sorted[selected]=j;if(cards[selected][1]===j)selected=cards.findIndex((a,i)=>sorted[i]!==a[1]);refreshSort()}
+function theory(){return `<div class="box pad stack"><h2>短答与改图 · 先口述再展开</h2>${[
+['Tut 02 · Prepare an eCRM project charter.','Overview: consolidate online and in-store customer records. Goal: improve retention. Stakeholders: store managers, service agents and IT. Success: launch within 12 months and reduce handling time by 20% within six months after launch. Functional: merge customer profiles. Non-functional: load a profile within two seconds.'],
+['Tut 05a · Prioritise POS functions and interview two stakeholders.','Must: deduct stock and trigger reorders. Should: alert managers. Could: customise reports. Won’t this time: predictive purchasing. Ask the cashier “How are refunds processed?” Ask the inventory manager “Who sets the reorder threshold for each store?”'],
+['Tut X1 · Justify the model and list five business and technical areas.','B2B 企业卖给企业，B2C 企业卖给个人，C2C 个人间交易，C2B 个人向公司提供服务。混合平台可同时有品牌店和个人二手卖家。Business: segmentation, loyalty, retail operations, marketing, privacy. Technical: databases, APIs, analytics, cloud infrastructure, access control.'],
+['Class Diagram p.20 · 四个改图问题','多个邮箱可增加 EmailAddress 类。总价可由明细合计得出，注明税费和折扣。历史成交价应保留在 OrderItem。新增 Staff 与 Order 的关联，按每单一位或多位经办人决定两端数量。'],
+['Feasibility · 五个角度','Technical 技术能否实现，Economic 收益能否覆盖成本，Operational 用户能否采用，Schedule 能否按期完成，Legal 是否符合相关要求。每项练一个风险和对策。'],
+['SDLC · 六阶段与交付物','Analysis → requirements. Design → design specification. Development → working code. Testing → test report and UAT sign-off. Deployment → live system. Maintenance → patches and change logs.'],
+['Testing / Deployment / Maintenance · 如何区分？','测试按范围看 Unit、Integration、System、UAT。上线分 Direct 一次切换、Parallel 新旧并行、Pilot 局部试点、Phased 分阶段。维护分 Corrective 修错、Adaptive 适应环境、Perfective 优化、Preventive 预防。'],
+['System Analysis · 如何收集需求、发现用例？','资料审阅、访谈、观察、原型、问卷、JAD 联合研讨。识别用例可从用户目标、CRUD 增查改删或事件分解入手。外部事件如顾客下单，时间事件如月末结算，状态事件如库存跌破阈值。完整描述应写明参与者、触发、前后条件、主流程和例外。']
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`}
+function wrong(){return `<div class="narrow stack"><h1>错题本</h1><p>共答 ${Object.keys(db.scores).length} 题 · 最近一次答对 ${Object.values(db.scores).filter(Boolean).length} 题 · 订正后自动移出错题</p>${['wrong','stars'].map((s,j)=>`<div class="box pad stack"><div class="bar"><h2>${j?'我的收藏':'待订正'} · ${db[s].length}</h2>${db[s].length?btn('重练本组',`startQuiz(-2,db.${s}.slice())`,'primary'):btn('去专项练习','go(2)')}</div>${db[s].map(i=>`<details><summary>${questions[i].q}</summary><p>${questions[i].opts[0]} · ${questions[i].why}</p>${btn('重做','startQuiz(-2,['+i+'])')} ${j?btn('取消收藏',`toggle(db.stars,${i});save();render()`):''}</details>`).join('')}</div>`).join('')}</div>`}
+const story=`A used-book marketplace opens a seller account after collecting a physical address, telephone number and email. Registered sellers can list copies with condition, category and asking price. Visitors search by title, author, category or keyword. Buyers must open an account with card details before purchasing. After payment the platform marks the copy sold, opens an order and notifies the seller. The seller emails the buyer within 48 hours and ships within 24 hours of that email, notifying both buyer and platform. The platform marks the order shipped. At month-end it pays sellers for eligible orders shipped at least 30 days ago. Buyers may report delivery or condition problems and may leave feedback.`
+const tests=[
+['Activity diagrams · 20','Draw separate activity diagrams for seller registration and buying a book. Show the actors, system actions and control flow.',['5|注册分卖家和平台，购买分买家、平台与接收通知的卖家。','10|注册填写地址、电话、邮箱，提交后开户并确认。购买从搜索、选书到检查账户、必要时开户绑卡、支付、标已售、建订单与通知卖家。履约是后续流程。','5|两张图各有起止点、动作、条件与控制流，区分责任。']],
+['Analysis class diagram · 25','Model the entire marketplace. Show entities, essential attributes, associations and multiplicities.',['5|识别 Seller、Buyer、Account、Listing、Order、Shipment、Feedback、Complaint 和 Payout 等业务对象。','5|示例 Listing 有 title、author、condition、price、status。Order 有 date、status。Shipment 有 shippedAt。','10|卖家可有 0..* 条刊登记录，买家可有 0..* 笔订单。说明每单一册或多册的假设，必要时引入 OrderItem。已售副本最多关联一笔有效订单。关联反馈、发货、问题和结算。','5|类名、属性、关联和两端多重性清楚，范围覆盖整个案例。']],
+['First-cut design class diagram · 30','For seller registration only, show a first-cut design class diagram with visibility, data types, navigation and a controller.',['5|可用 RegistrationView、RegistrationController、Seller、Account、SellerRepository。','5|Seller 示例含 −address: String、−phone: String、−email: String，方法可用 +register(): Account。','10|按实际调用或持有的引用标出可导航方向，例如 View 到 Controller，Controller 到 Repository，Seller 到 Account。注明引用假设。','5|Controller 协调校验、创建卖家与开户，不把全部业务交给界面。','5|区分成员可见性和类间导航，UML 三格与箭头一致。']],
+['Design sequence diagram · 25','Show the seller registration interaction, including the view, controller, domain and data access objects.',['5|Seller 向界面提交三项资料，最后收到确认。','5|给 View、Controller、Seller 实体、Account 和 Repository 等对象画生命线。','10|View 调用 register，Controller 校验并创建 Seller、建立 Account，Repository 保存后返回 ID，确认逐层返回。若添加错误分支，注明校验假设。','5|时间向下，消息方向、返回与激活条正确。']],
+['ERD + Normalisation · 30','A shop keeps OrderID, OrderDate, CustomerID, ProductID, ProductName, Qty, SupplierID and SupplierName. Each product has one supplier. Each order belongs to one customer and can contain multiple products, each once. Draw conceptual and logical ERDs and normalise to 3NF.',['8|识别顾客与订单 1:M，订单与商品 M:N，供应商与商品 1:M。','8|OrderItem 用 OrderID 和 ProductID 作复合主键，两列均为外键。Qty 依赖整个键。','8|1NF 展平，2NF 分出订单及商品，3NF 拆出供应商。写出 SupplierID → SupplierName。','6|最终逻辑图含 Customer、Orders、OrderItem、Product、Supplier，Orders 引用 Customer，Product 引用 Supplier。']]]
+function begin(variant){if(db.exam&&!confirm('重新开始会替换上次模拟考试的作答记录，继续吗？'))return;for(let i=0;i<5;i++){delete db.draw['exam'+i];delete db.notes['exam'+i]}db.checks={};db.exam={variant,end:Date.now()+7200000,finished:false};examTab=0;save();render()}
+function finish(auto=false){if(!auto&&!confirm('交卷后将结束计时并显示自评要点，确定吗？'))return;db.exam.finished=true;save();if(page===3)render()}
+function tick(){let e=db.exam;if(!e||e.finished)return;let t=Math.ceil((e.end-Date.now())/1000);if(t<=0){finish(true);return}if($('timer'))$('timer').innerText=[Math.floor(t/60),t%60].map(i=>(''+i).padStart(2,'0')).join(':')}
+setInterval(tick,1000)
+function exam(){let e=db.exam;if(!e)return `<div class="narrow stack"><h1>闭卷模拟考试</h1><p>120 分钟 · 4 道大题 · 100 分。根据 IS5411 2020/21 学期试卷改编，题干经缩写。模拟分配不代表 5414 考试范围。</p><div class="grid">${['旧卷题型','5414 混合练习'].map((x,i)=>`<div class="box pad stack"><div class="label">120 MIN</div><h2>${x}</h2><p>${i?'第三题换成 ERD 与规范化，其余三题练二手书网站。':'围绕二手书网站，画两张活动图、分析类图、设计类图和顺序图。'}</p>${btn('开始计时',`begin(${i})`,'primary')}</div>`).join('')}</div><p class="dim">计时会在离开页面时继续，交卷或到时才揭示参考要点。手绘题按要点自行评分。</p></div>`
+let list=[0,1,e.variant?4:2,3],i=list[examTab],a=tests[i],score=list.reduce((s,v)=>s+tests[v][2].reduce((b,x,j)=>b+(db.checks[v+'-'+j]?+x.split('|')[0]:0),0),0)
+return `<div class="narrow stack"><div class="bar"><h2>${e.variant?'5414 混合练习':'IS5411 改编练习'}</h2>${e.finished?`<b>自评 ${score} / 100</b>`:'<b id="timer" class="timer"></b>'}<div class="row">${e.finished?btn('重练旧卷','begin(0)')+btn('重练混合卷','begin(1)'):btn('交卷','finish()','primary')}</div></div><div class="row">${list.map((v,j)=>btn('Q'+(j+1),`examTab=${j};render()`,examTab===j?'on':'')).join('')}</div>
+<div class="box pad stack">${i===4?'':`<details open><summary>Case · Used-book marketplace</summary><p>${story}</p></details>`}<h2>Q${examTab+1}　${a[0]}</h2><p>${a[1]}</p>${e.finished?`<div class="tip"><b>自评参考 · 符合的整项打勾</b>${a[2].map((v,j)=>{let [pts,t]=v.split('|'),key=i+'-'+j;return `<label class="check"><input type="checkbox" onchange="db.checks['${key}']=this.checked;save();render()" ${db.checks[key]?'checked':''}> ${pts} 分　${t}</label>`}).join('')}</div><p>你的作答（可用红笔继续订正）</p>`:''}${pad('exam'+i)}${examTab<3?btn('下一题','examTab++;render();window.scrollTo(0,0)','primary'):''}</div></div>`}
+render()
+</script></body></html>
