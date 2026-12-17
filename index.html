@@ -195,7 +195,14 @@ dialog.zoomLesson{max-width:min(96vw,1280px);max-height:95dvh;overflow:auto}
 @media(max-width:1060px){.tabs button svg{display:none}.tabs button{padding:9px 7px}.crLayout{grid-template-columns:254px minmax(0,1fr)}}
 @media(max-width:850px){.crLayout{display:block}.crAside{display:none;position:static}.crAside.crOpen{display:flex;max-height:54dvh;margin-bottom:12px}.crPhone{display:flex}.crBody{padding:0 15px}.crTask,.crStory{padding:15px}.crItem{padding:16px 0}.crRead{gap:13px}.crEnd button{white-space:normal}.crStates button{padding:6px 12px}nav{flex-wrap:wrap}.tabs{width:100%;order:3;overflow:auto}.tabs button{white-space:nowrap;flex:none}.tabs button.on{background:var(--l)}}
 .classPhase{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.classPhase button{padding:6px 10px}.classPhase select{min-width:0;max-width:100%;flex:1 1 190px;font-size:15px;font-weight:600}.classPhase+.work .steps{gap:3px}.classPhase+.work .steps button{min-width:0}.classPhase+.work .reasoning{justify-content:flex-start}
-.work .reasoning:has(.quickThink){overflow-y:auto}</style></head><body><header id="head"></header><main id="main"></main><dialog id="dlg"></dialog>
+.work .reasoning:has(.quickThink){overflow-y:auto}.rv,.rv .stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rv>*{min-width:0}.rv h1,.rv h2,.rv p,.rv h3{margin:0}.rv small,.rv .dim{color:var(--dim);font-size:14px}.rv h2{font-size:20px}.rvSets{flex-wrap:wrap}.rvQuestions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rvQuestions button{font-size:16px;padding:12px 6px}.rvQuestions button.on{background:#e9e5ff;border-color:#ab9cee;color:#463399}
+.rvEnglish{font:18px/1.55 Georgia,serif;color:#24314a;overflow-wrap:anywhere}.rvEnglish p+p,.rv details[open] summary{margin-bottom:0;margin-top:8px}.rv summary{color:#5144ad;cursor:pointer;font-weight:600}.rv details[open] summary{margin:0 0 10px}.rv mark{background:#fff0b3;color:#44300c;padding:1px 2px}.rvAnswer{padding:18px 22px}.rvBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,29vw,400px);gap:24px;margin-top:16px;align-items:start}.rvPic{width:100%;margin:auto;max-width:910px}.rvPic svg,#sheetZoom svg{display:block;width:100%;max-height:none;height:auto}
+.rvStep{display:block;text-align:left;padding:13px 16px;font-size:15px;font-weight:400;white-space:normal;line-height:1.65;background:#f9f9ff;overflow-wrap:anywhere}.rvStep b{display:block;color:#5242b3;margin-bottom:4px}.rvStep[aria-pressed=true]{background:#ede9ff;border-color:#8977dd}.rvNF{display:grid;grid-template-columns:190px minmax(0,1fr);padding-top:14px;border-top:1px solid var(--line)}.rvNF code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#514398;margin-bottom:5px;font-size:15px}
+#sheetZoom{max-width:97vw;width:1380px;max-height:96dvh;padding:16px}#sheetZoom[open]{display:flex;flex-direction:column;gap:10px}.rvPan{overflow:auto;min-height:0}.rvPan>div{margin:auto}
+@media(max-width:950px){.rvBody{grid-template-columns:1fr}.rvQuestions{grid-template-columns:repeat(2,1fr)}.rvQuestions button{font-size:14px}.rvNF{grid-template-columns:1fr;gap:6px}.rvAnswer{padding:14px}.rvSets button{font-size:13px;padding:8px 9px}.rv h2{font-size:18px}.rvEnglish{font-size:17px}}
+.rv.stack>*+*,.rv .stack>*+*{margin-top:0}.rv .rvEnglish p+p{margin-top:10px}.rv .rvEnglish strong{color:#39336a}.rv .rvStep:focus-visible{outline-offset:2px}
+</style></head><body><header id="head"></header><main id="main"></main><dialog id="dlg"></dialog><dialog id="sheetZoom" aria-label="放大图"></dialog>
 <script>
 const $=id=>document.getElementById(id),icons=[
 'M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21',
@@ -708,12 +715,12 @@ if(!db.redrawnV1){
  db.redrawnV1=true
  try{localStorage.setItem('is5414.v1',JSON.stringify(db))}catch{localOK=false}
 }
-let page=0,mode=0,reveal=false,ghost=false,pair=[2,3],filter=-1,idx=0,ans=null,order=[],paper='',examTab=0,deck=[]
-const names=['分步画图','图形对比','专项练习','模拟考试','错题本','课程串讲'],save=()=>{try{localStorage.setItem('is5414.v1',JSON.stringify(db))}catch{localOK=false;if($('sync'))$('sync').textContent='本次未保存，请导出进度'}},count=()=>Object.values(db.done).filter(Boolean).length
+let page=0,mode=0,reveal=false,ghost=false,pair=[2,3],filter=-1,idx=0,ans=null,order=[],paper='',deck=[]
+const names=['分步画图','图形对比','专项练习','试卷讲解','错题本','课程串讲'],save=()=>{try{localStorage.setItem('is5414.v1',JSON.stringify(db))}catch{localOK=false;if($('sync'))$('sync').textContent='本次未保存，请导出进度'}},count=()=>Object.values(db.done).filter(Boolean).length
 function header(){
 $('head').innerHTML=`<nav><div class="brand row"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6654d9"/><path d="M10 13L20 8L30 13L20 18Z" fill="white"/><path d="M10 20L20 25L30 20M10 27L20 32L30 27" fill="none" stroke="#edeaff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>IS5414 <span>画图自习室</span></div><div class="tabs">${[5,0,1,2,3,4].map(i=>btn(ic(i===5?0:i===0?5:i)+names[i],'go('+i+')',page===i?'on':'')).join('')}</div>${btn('<div class="ring" style="--v:'+count()/7*100+'%"></div><span>已掌握 '+count()+' / 7</span>','progress()','flat')}</nav>`}
 function go(p){page=p;reveal=false;ans=null;idx=0;filter=-1;order=[];if(p===2)startQuiz(-1);else render();window.scrollTo(0,0)}
-function render(){header();$('main').innerHTML=[study,compare,quiz,exam,wrong,courseView][page]()+`<div id="sync" style="text-align:center;margin:24px auto 0;font-size:13px;color:#71778e">${localOK?'进度保存在当前浏览器 · 点右上角「已掌握」可导入或导出':'当前无法保存，请导出进度'}　 /　 05b、07 橙色为订正 · 08 按参考答案重绘 · 09 按参考答案拆表 · 10、11 为本站示范</div>`;if(reading&&page===0&&mode===0)locatePassage();if(page===5) crRefresh();tick()}
+function render(){header();$('main').innerHTML=[study,compare,quiz,exam,wrong,courseView][page]()+`<div id="sync" style="text-align:center;margin:24px auto 0;font-size:13px;color:#71778e">${localOK?'进度保存在当前浏览器 · 点右上角「已掌握」可导入或导出':'当前无法保存，请导出进度'}　 /　 05b、07 橙色为订正 · 08 按参考答案重绘 · 09 按参考答案拆表 · 10、11 为本站示范</div>`;if(reading&&page===0&&mode===0)locatePassage();if(page===5) crRefresh()}
 function pop(title,s){$('dlg').innerHTML=`<div class="bar" style="margin-bottom:18px"><h2>${title}</h2>${btn(ic(15),"$('dlg').close()",'flat','aria-label="关闭"')}</div>`+s;$('dlg').showModal()}
 function progress(){pop('学习进度',`<div class="stack"><p>已掌握 ${count()} 个单元，已答 ${Object.keys(db.scores).length} / ${questions.length} 题，待订正 ${db.wrong.length} 题。</p>${lessons.map((l,i)=>`<div class="bar"><b>${l.cn}　<small>${(db.steps[i]||0)+1} / ${l.steps.length} 步</small></b>${btn(db.done[i]?'已掌握 · 撤销':'标为掌握',`db.done[${i}]=!db.done[${i}];save();render();progress()`,db.done[i]?'ok':'')}</div>`).join('')}<hr><div class="row wrap">${btn('导出进度','backup()','primary')}${btn('导入备份',"$('importer').click()")}<input hidden type="file" accept=".json" id="importer" onchange="restore(this.files[0])"></div><small>跨设备或从离线版切到在线版时，请导出 JSON 再导入。包括章节、错题、笔记和模拟考试记录。</small></div>`)}
 function backup(){let a=document.createElement('a');a.download='IS5414-progress.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -776,21 +783,327 @@ function theory(){return `<div class="box pad stack"><h2>短答与改图 · 先�
 ['System Analysis · 如何收集需求、发现用例？','资料审阅、访谈、观察、原型、问卷、JAD 联合研讨。识别用例可从用户目标、CRUD 增查改删或事件分解入手。外部事件如顾客下单，时间事件如月末结算，状态事件如库存跌破阈值。完整描述应写明参与者、触发、前后条件、主流程和例外。']
 ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`}
 function wrong(){return `<div class="narrow stack"><h1>错题本</h1><p>共答 ${Object.keys(db.scores).length} 题 · 最近一次答对 ${Object.values(db.scores).filter(Boolean).length} 题 · 订正后自动移出错题</p>${['wrong','stars'].map((s,j)=>`<div class="box pad stack"><div class="bar"><h2>${j?'我的收藏':'待订正'} · ${db[s].length}</h2>${db[s].length?btn('重练本组',`startQuiz(-2,db.${s}.slice())`,'primary'):btn('去专项练习','go(2)')}</div>${db[s].map(i=>`<details><summary>${questions[i].q}</summary><p>${questions[i].opts[0]} · ${questions[i].why}</p>${btn('重做','startQuiz(-2,['+i+'])')} ${j?btn('取消收藏',`toggle(db.stars,${i});save();render()`):''}</details>`).join('')}</div>`).join('')}</div>`}
-const story=`A used-book marketplace opens a seller account after collecting a physical address, telephone number and email. Registered sellers can list copies with condition, category and asking price. Visitors search by title, author, category or keyword. Buyers must open an account with card details before purchasing. After payment the platform marks the copy sold, opens an order and notifies the seller. The seller emails the buyer within 48 hours and ships within 24 hours of that email, notifying both buyer and platform. The platform marks the order shipped. At month-end it pays sellers for eligible orders shipped at least 30 days ago. Buyers may report delivery or condition problems and may leave feedback.`
-const tests=[
-['Activity diagrams · 20','Draw separate activity diagrams for seller registration and buying a book. Show the actors, system actions and control flow.',['5|注册分卖家和平台，购买分买家、平台与接收通知的卖家。','10|注册填写地址、电话、邮箱，提交后开户并确认。购买从搜索、选书到检查账户、必要时开户绑卡、支付、标已售、建订单与通知卖家。履约是后续流程。','5|两张图各有起止点、动作、条件与控制流，区分责任。']],
-['Analysis class diagram · 25','Model the entire marketplace. Show entities, essential attributes, associations and multiplicities.',['5|识别 Seller、Buyer、Account、Listing、Order、Shipment、Feedback、Complaint 和 Payout 等业务对象。','5|示例 Listing 有 title、author、condition、price、status。Order 有 date、status。Shipment 有 shippedAt。','10|卖家可有 0..* 条刊登记录，买家可有 0..* 笔订单。说明每单一册或多册的假设，必要时引入 OrderItem。已售副本最多关联一笔有效订单。关联反馈、发货、问题和结算。','5|类名、属性、关联和两端多重性清楚，范围覆盖整个案例。']],
-['First-cut design class diagram · 30','For seller registration only, show a first-cut design class diagram with visibility, data types, navigation and a controller.',['5|可用 RegistrationView、RegistrationController、Seller、Account、SellerRepository。','5|Seller 示例含 −address: String、−phone: String、−email: String，方法可用 +register(): Account。','10|按实际调用或持有的引用标出可导航方向，例如 View 到 Controller，Controller 到 Repository，Seller 到 Account。注明引用假设。','5|Controller 协调校验、创建卖家与开户，不把全部业务交给界面。','5|区分成员可见性和类间导航，UML 三格与箭头一致。']],
-['Design sequence diagram · 25','Show the seller registration interaction, including the view, controller, domain and data access objects.',['5|Seller 向界面提交三项资料，最后收到确认。','5|给 View、Controller、Seller 实体、Account 和 Repository 等对象画生命线。','10|View 调用 register，Controller 校验并创建 Seller、建立 Account，Repository 保存后返回 ID，确认逐层返回。若添加错误分支，注明校验假设。','5|时间向下，消息方向、返回与激活条正确。']],
-['ERD + Normalisation · 30','A shop keeps OrderID, OrderDate, CustomerID, ProductID, ProductName, Qty, SupplierID and SupplierName. Each product has one supplier. Each order belongs to one customer and can contain multiple products, each once. Draw conceptual and logical ERDs and normalise to 3NF.',['8|关系表写顾客与订单 1:M、订单与商品 M:N、供应商与商品 1:M。图上用叉形，字段与键栏分开。','8|Order_Product 用 OrderID 和 ProductID 作复合主键，两列均为外键。Qty 依赖整个键。','8|1NF 展平，2NF 分出订单及商品，3NF 拆出供应商。写出 SupplierID → SupplierName。','6|最终逻辑图含 Customer、Orders、Order_Product、Product、Supplier，Orders 引用 Customer，Product 引用 Supplier。']]]
-function begin(variant){if(db.exam&&!confirm('重新开始会替换上次模拟考试的作答记录，继续吗？'))return;for(let i=0;i<5;i++){delete db.draw['exam'+i];delete db.notes['exam'+i]}db.checks={};db.exam={variant,end:Date.now()+7200000,finished:false};examTab=0;save();render()}
-function finish(auto=false){if(!auto&&!confirm('交卷后将结束计时并显示自评要点，确定吗？'))return;db.exam.finished=true;save();if(page===3)render()}
-function tick(){let e=db.exam;if(!e||e.finished)return;let t=Math.ceil((e.end-Date.now())/1000);if(t<=0){finish(true);return}if($('timer'))$('timer').innerText=[Math.floor(t/60),t%60].map(i=>(''+i).padStart(2,'0')).join(':')}
-setInterval(tick,1000)
-function exam(){let e=db.exam;if(!e)return `<div class="narrow stack"><h1>闭卷模拟考试</h1><p>120 分钟 · 4 道大题 · 100 分。根据 IS5411 2020/21 学期试卷改编，题干经缩写。题型和分值仅用于练习。请备好纸笔，交卷后按要点自评。</p><div class="grid">${['旧卷题型','5414 混合练习'].map((x,i)=>`<div class="box pad stack"><div class="label">120 MIN</div><h2>${x}</h2><p>${i?'第三题换成 ERD 与规范化，其余三题练二手书网站。':'围绕二手书网站，画两张活动图、分析类图、设计类图和顺序图。'}</p>${btn('开始计时',`begin(${i})`,'primary')}</div>`).join('')}</div><p class="dim">计时会在离开页面时继续，交卷或到时才揭示参考要点。手绘题按要点自行评分。</p></div>`
-let list=[0,1,e.variant?4:2,3],i=list[examTab],a=tests[i],score=list.reduce((s,v)=>s+tests[v][2].reduce((b,x,j)=>b+(db.checks[v+'-'+j]?+x.split('|')[0]:0),0),0)
-return `<div class="narrow stack"><div class="bar examToolbar"><h2>${e.variant?'5414 混合练习':'IS5411 改编练习'}</h2>${e.finished?`<b>自评 ${score} / 100</b>`:'<b id="timer" class="timer"></b>'}<div class="row">${e.finished?btn('重练旧卷','begin(0)')+btn('重练混合卷','begin(1)'):btn('交卷','finish()','primary')}</div></div><div class="row">${list.map((v,j)=>btn('Q'+(j+1),`examTab=${j};render()`,examTab===j?'on':'')).join('')}</div>
-<div class="box pad stack">${i===4?'':`<details open><summary>Case · Used-book marketplace</summary><p>${story}</p></details>`}<h2>Q${examTab+1}　${a[0]}</h2><p>${a[1]}</p>${e.finished?`<div class="tip"><b>自评参考 · 符合的整项打勾</b>${a[2].map((v,j)=>{let [pts,t]=v.split('|'),key=i+'-'+j;return `<label class="check"><input type="checkbox" onchange="db.checks['${key}']=this.checked;save();render()" ${db.checks[key]?'checked':''}> ${pts} 分　${t}</label>`}).join('')}</div><p>核对纸上的图，把遗漏的要点记录下来。</p>`:''}${pad('exam'+i)}${examTab<3?btn('下一题','examTab++;render();window.scrollTo(0,0)','primary'):''}</div></div>`}
+
+const paperArt={}
+function makeArt(id,width,height,paint){
+ let body='',layer=0
+ const ink='#253553',line='#526789',purple='#543db7',teal='#006761',white='#fff'
+ const draw=s=>{body+=s}
+ function box(x,y,w,h,bg=white,bd=line,r=6){draw('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" stroke="'+bd+'" fill="'+bg+'" stroke-width="1.7"/>')}
+ function path(d,end='',dash=false,color=line){draw('<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" '+(dash?' stroke-dasharray="6 5"':'')+(end?' marker-end="url(#UID'+end+')"':'')+'/>')}
+ function t(x,y,str,size=16,anchor='middle',color=ink,b=500,halo=false){draw('<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+b+'" text-anchor="'+anchor+'" '+(halo?'stroke="white" stroke-width="6" paint-order="stroke" stroke-linejoin="round"':'')+'>'+esc(str)+'</text>')}
+ function note(x,y,str,size=15){t(x,y,str,size,'middle',purple,650,true)}
+ function part(i,fn){layer=i;draw('<g data-part="'+i+'">');fn();draw('</g>')}
+ function cls(x,y,w,title,attrs,methods=[],kind=''){
+  const h=43+attrs.length*23+(methods.length?10+methods.length*23:0)
+  box(x,y,w,h);box(x+1,y+1,w-2,32,kind?'#dff5f0':'#ebeaff','none',5);path('M'+x+' '+(y+34)+'h'+w)
+  t(x+w/2,y+23,title,17,'middle',kind?teal:purple,700)
+  attrs.forEach((s,i)=>t(x+10,y+54+i*23,s,15,'start',s.includes('PK')?purple:ink,s.includes('PK')?670:480))
+  if(methods.length){const b=y+40+attrs.length*23;path('M'+x+' '+b+'h'+w);methods.forEach((s,i)=>t(x+10,b+23+i*23,s,15,'start',teal))}
+ }
+ function actor(x,y,name){
+  draw('<circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+ink+'" stroke-width="2" fill="white"/>')
+  path('M'+x+' '+(y+10)+'v30m-20 -20h40m-20 20l-17 21m17 -21l17 21');t(x,y+82,name,16,'middle',ink,650)
+ }
+ function oval(x,y,w,s){draw('<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="24" fill="#f5f3ff" stroke="#7362c0" stroke-width="1.8"/>');t(x,y+5,s,16)}
+ function lanes(names,w,h){names.forEach((s,i)=>{const x=i*w;box(x+1,1,w-2,h-3,'#fcfdff','#c4ccdf',0);box(x+1,1,w-2,37,'#eaeafa','none',0);t(x+w/2,25,s,17,'middle',purple,700)})}
+ function act(x,y,name,w=206){box(x-w/2,y-19,w,38,'#f3f6fc','#63769d',13);t(x,y+5,name,15.5)}
+ function dot(x,y,end=false){if(end)draw('<circle cx="'+x+'" cy="'+y+'" r="13" stroke="'+ink+'" fill="white" stroke-width="2"/>');draw('<circle cx="'+x+'" cy="'+y+'" r="8.5" fill="'+ink+'"/>')}
+ function decision(x,y){path('M'+x+' '+(y-16)+'l19 16 -19 16 -19 -16Z')}
+ function lifelines(names,bot){let step=width/names.length;names.forEach((name,i)=>{let x=(i+.5)*step;box(x-step/2+5,8,step-10,44,'#f1f0ff','#7362c0');t(x,35,name,15,'middle',purple,650);path('M'+x+' 52V'+bot,'',true,'#8c9bb5')})}
+ function active(x,y,h){box(x-5,y,10,h,'#d8deff','#687aa3',1)}
+ function msg(a,b,y,s,ret=false){const sign=b>a?1:-1;path('M'+(a+5*sign)+' '+y+'H'+(b-6*sign),ret?'open':'arrow',ret);t((a+b)/2,y-7,s,14.5,'middle',ret?teal:ink,550,true)}
+ function frame(x,y,w,h,tag,guard){box(x,y,w,h,'none','#596680',0);path('M'+x+' '+(y+24)+'h44l10 -10v-14');t(x+21,y+17,tag,15,'middle',purple,700);t(x+66,y+17,guard,14,'start',teal,650,true)}
+ paint({part,t,note,box,path,cls,actor,oval,lanes,act,dot,decision,lifelines,active,msg,frame})
+ paperArt[id]={width,height,body}
+}
+makeArt('signup',620,474,({part,lanes,act,dot,path})=>{
+ lanes(['Seller','BMuniverse'],310,474)
+ part(1,()=>{dot(155,62);path('M155 71V90','arrow');act(155,110,'Open registration form');path('M155 129V156','arrow');act(155,176,'Enter address, phone and email',264);path('M155 195V222','arrow');act(155,242,'Submit registration')})
+ part(2,()=>{path('M258 242H361','arrow');act(465,242,'Save seller details');path('M465 261V289','arrow');act(465,309,'Open seller account');path('M465 328V356','arrow');act(465,376,'Confirm registration')})
+ part(3,()=>{path('M362 376H259','arrow');act(155,376,'Receive confirmation');path('M155 395V427','arrow');dot(155,441,true)})
+})
+makeArt('purchase',840,710,({part,lanes,act,dot,path,decision,note})=>{
+ lanes(['Buyer','BMuniverse','Seller'],280,710)
+ part(1,()=>{dot(140,60);path('M140 69V86','arrow');act(140,106,'Search for a book');path('M243 106H316','arrow');act(420,106,'Show matching copies');path('M420 125V168H244','arrow');act(140,168,'Select a copy');path('M140 187V212','arrow');decision(140,229);note(140,205,'Account with card?')})
+ part(2,()=>{path('M159 229H308','arrow');note(238,220,'[no]');act(420,229,'Open account & link card',223);path('M420 248V304H160','arrow');path('M140 245V287','arrow');note(109,270,'[yes]');decision(140,304);path('M140 320V347','arrow');act(140,367,'Submit purchase & pay');path('M243 367H306','arrow');act(420,367,'Process payment',226);path('M420 386V413','arrow');decision(420,430)})
+ part(3,()=>{path('M401 430H244','arrow');note(317,421,'[declined]');act(140,430,'See payment error');path('M140 449V481','arrow');dot(140,495,true);path('M420 446V483','arrow');note(474,470,'[paid]');act(420,503,'Mark copy sold');path('M420 522V548','arrow');act(420,568,'Create open order');path('M420 587V613','arrow');act(420,633,'Email seller');path('M523 633H596','arrow');act(700,633,'Receive sale notice');path('M700 652V674','arrow');dot(700,688,true)})
+})
+makeArt('domain',938,819,({part,cls,path,note})=>{
+ part(1,()=>{
+  cls(24,14,204,'Seller',['sellerId','address, phone, email'])
+  cls(368,14,202,'Buyer',['buyerId','email, deliveryAddress'])
+  cls(710,14,204,'Account',['accountId, status','loginId, cardRef [0..1]'])
+  
+  path('M570 58H710');note(590,48,'0..1');note(690,48,'1');note(640,79,'owns')
+  path('M130 14V-13H811V14');note(175,-9,'0..1');note(768,-9,'1');note(470,-9,'owns')
+ })
+ part(2,()=>{
+  cls(24,207,204,'Listing',['listingId, title, author','category, keywords','condition, askingPrice','status'])
+  cls(368,207,202,'Order',['orderId, orderedAt','status, amount','acknowledgedAt'])
+  cls(710,207,204,'Payment',['paymentId, paidAt','amount, transactionRef'])
+  path('M130 103V207');note(145,124,'1');note(151,195,'0..*');note(162,161,'lists')
+  path('M420 103V207');note(440,123,'1');note(444,195,'0..*');note(479,179,'places')
+  path('M228 259H368');note(244,248,'1');note(344,248,'0..1');note(298,280,'sold in')
+  path('M570 259H710');note(589,248,'1');note(691,248,'1');note(640,277,'paid by')
+ })
+ part(3,()=>{
+  cls(24,432,204,'Payout',['checkNo, issuedAt','amount'])
+  cls(368,432,202,'Shipment',['shipmentId, shippedAt','buyerNotifiedAt','platformNotifiedAt'])
+  cls(710,432,204,'ProblemReport',['reportId, reason','reportedAt, status'])
+  cls(368,641,202,'Feedback',['feedbackId, rating','comment, submittedAt'])
+  
+  path('M368 303H298V475H228');note(341,293,'1..*');note(254,464,'0..1');note(299,399,'settled by')
+  path('M468 319V432');note(484,341,'1');note(494,420,'0..1');note(515,378,'ships via')
+  path('M570 310H808V432');note(585,301,'1');note(836,418,'0..*');note(738,339,'may trigger')
+  path('M550 319V367H627V684H570');note(565,341,'1');note(597,674,'0..1');note(627,587,'may receive')
+  path('M24 53H7V470H24');note(10,76,'1');note(22,412,'0..*')
+  note(469,755,'Each paid order covers one listed copy. Its listing identifies the seller.',15)
+ })
+})
+
+
+makeArt('design',940,562,({part,cls,path,note})=>{
+ part(1,()=>{
+  cls(15,26,258,'RegistrationView',['− address: String','− phone: String','− email: String'],['+ submit(): void','+ showResult(id: Long): void'],'ui')
+  cls(358,26,241,'RegistrationController',['− repo: SellerRepository'],['+ register(data: Form): Long','− validate(data: Form): boolean'],'ui')
+  path('M273 94H357','open');note(315,82,'calls')
+ })
+ part(2,()=>{
+  cls(15,310,258,'Seller',['− sellerId: Long','− address: String','− phone: String','− email: String'],['+ openAccount(): Account'])
+  cls(358,310,241,'Account',['− accountId: Long','− status: String'],['+ open(): void'])
+  path('M430 148V216H144V309','open');note(255,205,'creates')
+  path('M273 376H357','open');note(285,364,'1');note(345,364,'1');note(316,396,'owns')
+ })
+ part(3,()=>{
+  cls(683,26,242,'SellerRepository',['− db: Connection'],['+ save(s: Seller): Long'],'dao')
+  path('M599 94H682','open');note(640,82,'uses')
+  path('M804 125V529H144V479','open',true);note(462,518,'persists seller and linked account')
+  note(476,253,'Form = address, phone, email')
+ })
+})
+makeArt('registerSeq',1080,590,({part,lifelines,active,msg,path,note})=>{
+ lifelines(['Seller',':RegistrationView',':RegistrationController','s:Seller','a:Account',':SellerRepository'],565)
+ part(1,()=>{active(270,91,443);active(450,137,350);msg(90,270,91,'1  submit(details)');msg(270,450,137,'2  register(data)');path('M455 156h75v31h-74','arrow');note(531,176,'3  validate()',14)})
+ part(2,()=>{active(630,222,125);active(810,295,27);msg(450,630,222,'4  create(data)');msg(450,630,260,'5  openAccount()');msg(630,810,295,'6  create & open');msg(810,630,322,'7  account',true);msg(630,450,347,'8  linked account',true)})
+ part(3,()=>{active(990,393,42);msg(450,990,393,'9  save(s) including account');msg(990,450,435,'10  sellerId',true);msg(450,270,487,'11  sellerId',true);msg(270,90,534,'12  confirmation',true)})
+})
+makeArt('given',860,480,({actor,box,path,t,oval,note})=>{
+ box(157,12,546,454,'#fdfdff');t(430,41,'BMuniverse.com',18,'middle','#343667',700)
+ actor(69,80,'Seller');actor(69,306,'Buyer');actor(785,189,'Employee')
+ ;[[70,144],[140,154],[210,140]].forEach(([y,x])=>path('M89 100L'+(x+45)+' '+y))
+ ;[280,350,420].forEach(y=>path('M89 326L189 '+y))
+ path('M89 326L178 454H450V308H466');path('M89 326L178 460H580V425')
+ path('M765 209L685 120M765 209L685 210')
+ ;['Register','List a book','Notify shipment','Search for book','Open account','Purchase a book'].forEach((s,i)=>oval(290,70+70*i,101,s))
+ ;['Notify seller of sale','Send seller a check','Report a problem','Rate seller'].forEach((s,i)=>oval(577,120+i*94,111,s))
+ path('M343 399V371','open',true);path('M385 412H414V280H392','open',true)
+ note(393,389,'«include»',13);note(414,320,'«include»',13)
+})
+makeArt('filmUse',900,462,({part,actor,box,path,t,oval,note})=>{
+ part(1,()=>{box(146,12,610,438,'#fcfcff');t(451,42,'FrameLab',19,'middle','#543db7',700);actor(70,163,'Customer');actor(828,160,'Gateway');actor(828,358,'Staff')
+ path('M90 190L201 99M90 190L179 210M90 190L201 325M808 386H734')
+ oval(305,99,104,'Browse services');oval(305,210,126,'Place booking');oval(305,325,104,'View booking');oval(617,386,117,'Mark order ready')})
+ part(2,()=>{oval(617,101,114,'Check capacity');oval(617,203,114,'Take payment');path('M408 196L521 115','open',true);note(460,140,'«include»');path('M431 210L503 204','open',true);note(468,189,'«include»');path('M731 203L808 188')})
+ part(3,()=>{oval(617,295,114,'Add scan upgrade');path('M511 285L411 224','open',true);note(456,278,'«extend»')})
+})
+makeArt('filmClass',980,555,({part,cls,path,note})=>{
+ part(1,()=>{cls(15,16,232,'Customer',['− id: Long','− name: String','− email: String'],['+ viewBookings(): List<Order>'])
+ cls(366,16,245,'Order',['− id: Long','− orderDate: Date','− status: String','− scanUpgrade: boolean'],['+ calculateTotal(): Decimal','+ markReady(): void'])
+ cls(721,16,242,'Branch',['− id: Long','− name: String','− capacity: int'],['+ canAccept(qty: int): boolean'])
+ path('M247 89H366');note(261,78,'1');note(341,78,'0..*');note(306,109,'places')
+ path('M611 90H721');note(635,78,'0..*');note(706,78,'1');note(666,109,'handles')})
+ part(2,()=>{cls(366,320,245,'OrderLine',['− rolls: int','− bookedPrice: Decimal'],['+ subtotal(): Decimal'])
+ cls(721,320,242,'Service',['− id: Long','− name: String','− currentPrice: Decimal'],['+ quote(): Decimal'])
+ path('M490 235V320');path('M490 207l9 14 -9 14 -9 -14Z');note(510,232,'1');note(520,308,'1..*');note(545,269,'contains')
+ path('M611 375H721');note(636,363,'0..*');note(705,363,'1');note(666,395,'service')})
+ part(3,()=>{cls(15,320,232,'Payment',['− id: Long','− amount: Decimal','− paidAt: DateTime'],['+ receipt(): String'])
+ path('M366 187H130V320');note(351,176,'1');note(151,301,'1');note(179,244,'paid by')})
+})
+
+
+for(const film of [false,true])for(const logical of [false,true]){
+ const id=(film?'lab':'shop')+(logical?'L':'C')
+ makeArt(id,952,film?584:474,({part,cls,path,note})=>{
+ const pk='PK   ',fk='FK   ',mid=film?'Service':'Product',side=film?'Branch':'Supplier',key=mid+'ID'
+ function fork(x,y,d){path('M'+x+' '+(y-9)+'l'+d*16+' 9 '+(-d*16)+' 9M'+(x+19*d)+' '+(y-9)+'v18')}
+ part(1,()=>{
+  cls(14,28,226,'Customer',[pk+'CustomerID',...(film?['Name','Email']:[])])
+  cls(365,28,222,'Orders',[pk+'OrderID','OrderDate',...(film?['Status','ScanUpgrade']:[]),...(logical?[fk+'CustomerID',...(film?[fk+'BranchID']:[])]:[])])
+  path('M240 74H365');fork(365,74,-1);note(295,61,'places')
+  cls(714,28,224,side,[pk+side+'ID',side+'Name',...(film?['Capacity']:[])])
+  if(film){path('M587 74H714');fork(587,74,1);note(654,61,'handles')}
+ })
+ part(2,()=>{
+  cls(714,309,224,mid,[pk+key,mid+'Name',...(film?['CurrentPrice']:logical?[fk+'SupplierID']:[])])
+  if(!film){path('M826 117V309M816 309l10 -16 10 16M815 288h22');note(872,218,'supplies')}
+  if(logical){
+   cls(300,309,276,film?'OrderLine':'Order_Product',['PK, FK   OrderID','PK, FK   '+key,...(film?['Rolls','BookedPrice']:['Qty'])],[],'key')
+   path('M473 '+(film?209:140)+'V309M463 309l10 -16 10 16M462 288h22');note(524,267,'contains')
+   path('M576 371H714');fork(576,371,1);note(646,357,'refers to')
+  }else{
+   path('M587 110H651V368H714');fork(587,110,1);fork(714,368,-1);note(652,255,'M : N')
+   note(490,340,film?'Rolls, BookedPrice':'Qty',17)
+   path('M539 366H650','',true)
+  }
+ })
+ part(3,()=>{
+  if(film){
+   cls(14,309,234,'Payment',[pk+'PaymentID','Amount','PaidAt',...(logical?['FK, UNIQUE   OrderID']:[])])
+   path('M365 129H268V252H128V309');note(351,117,'1');note(146,293,'1');note(200,240,'paid by')
+  }
+  note(476,film?535:451,logical?'PK = primary key     ·     FK = foreign key':film?'The pair (Order, Service) determines Rolls and BookedPrice.':'The pair (Order, Product) determines Qty.',16)
+ })
+ })
+}
+makeArt('filmAct',840,858,({part,lanes,act,dot,path,decision,note})=>{
+ lanes(['Customer','FrameLab','Payment gateway'],280,858)
+ part(1,()=>{dot(140,64);path('M140 73V98','arrow');act(140,118,'Select branch & services');path('M140 137V164','arrow');act(140,184,'Set rolls & scan option');path('M243 184H316','arrow');act(420,184,'Check branch capacity');path('M420 203V233','arrow');decision(420,250);path('M401 250H243','arrow');note(320,239,'[full]');act(140,250,'See capacity error');path('M140 269V291','arrow');dot(140,305,true)})
+ part(2,()=>{path('M420 266V306','arrow');note(470,288,'[space]');act(420,326,'Hold slots & total price');path('M523 326H596','arrow');act(700,326,'Process payment');path('M700 345V397H440','arrow');decision(420,397)
+ path('M401 397H317V467H339','arrow');note(359,386,'[failed]');act(420,467,'Release hold',160);path('M340 467H244','arrow');act(140,467,'See payment error');path('M140 486V509','arrow');dot(140,523,true)})
+ part(3,()=>{path('M439 397H548V556H420V577','arrow');note(495,387,'[paid]');act(420,597,'Confirm held slots');path('M420 616V648','arrow');act(420,668,'Save order, lines, payment',232);path('M420 687V734H244','arrow');act(140,734,'Receive booking ID');path('M140 753V785','arrow');dot(140,799,true)})
+})
+makeArt('filmSeq',1000,850,({part,lifelines,active,msg,path,frame,t})=>{
+ lifelines(['Customer',':App',':BookingController',':Repository',':Gateway'],831)
+ part(1,()=>{active(300,79,732);active(500,121,673)
+ msg(100,300,79,'1  submit(selection)');msg(300,500,121,'2  book(selection)')
+ frame(371,143,411,102,'loop','[each service]');active(700,192,33);msg(500,700,192,'3  getPrice(serviceId)');msg(700,500,225,'4  unit price',true)
+ active(700,275,34);msg(500,700,275,'5  tryHold(branch, rolls)');msg(700,500,309,'6  hold or full',true)})
+ part(2,()=>{frame(25,329,950,497,'alt','[full]');msg(500,300,383,'7  capacity error',true);msg(300,100,415,'8  show full',true)
+ path('M25 434H975','',true);t(43,457,'[slots held]',15,'start');active(900,480,36);msg(500,900,480,'9  pay(total incl. upgrade)');msg(900,500,516,'10  approved or declined',true)
+ frame(43,535,903,284,'alt','[declined]');active(700,582,32);msg(500,700,582,'11  release(hold)');msg(700,500,614,'12  released',true);msg(500,300,638,'13  payment error',true);msg(300,100,664,'14  show error',true)})
+ part(3,()=>{path('M43 680H946','',true);t(60,703,'[approved]',15,'start');active(700,724,34);msg(500,700,724,'15  commit(hold, order)');msg(700,500,758,'16  orderId',true);msg(500,300,788,'17  orderId',true);msg(300,100,808,'18  confirmation',true)})
+})
+
+let sheetSerial=0
+function renderSheet(id,focus){
+ const a=paperArt[id],u='paperArt'+(++sheetSerial)
+ const inner=a.body.replaceAll('UID',u).replace(/<g data-part="(\d+)">/g,(_,i)=>'<g opacity="'+(!focus||focus===+i?1:.24)+'">')
+ return '<svg role="img" aria-label="'+esc(rvHelp[id]?.[0]||'Figure 1')+'" xmlns="http://www.w3.org/2000/svg" viewBox="-10 '+(id==='domain'?-38:-9)+' '+(a.width+20)+' '+(a.height+20)+'" font-family="Arial,sans-serif"><defs><marker id="'+u+'arrow" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="11" refY="6" orient="auto"><path fill="#526789" d="M0 0L12 6L0 12Z"/></marker><marker id="'+u+'open" viewBox="0 0 12 12" markerWidth="7" markerHeight="7" refX="11" refY="6" orient="auto"><path stroke="#526789" stroke-width="1.8" fill="none" d="M1 1L11 6L1 11"/></marker></defs>'+inner+'</svg>'
+}
+const reviewSet=[
+{title:'IS5411 往年卷',hash:'papers',caseName:'BMuniverse · 二手书交易',source:'IS5411 · 2020/21 Semester A 相关往年卷，供 IS5414 复习。英文按原卷整理，保留原分值。所有答案均为本站参考画法。',story:[
+'BMuniverse runs a used-book and magazine marketplace. A seller registers with a physical address, phone number and email. The site opens an account and provides secure, authenticated access.',
+'Each seller can list any number of copies with a title, author, category, condition and asking price. The site indexes the listings. Buyers search by title, author, category or keyword. To buy, they need an account with a credit card. Account information is stored securely.',
+'On receiving a purchase request with payment, the site notifies the seller by email, marks the copy sold and keeps the order open. Within 48 hours of the notice, the seller emails the buyer to acknowledge the purchase. The seller ships within 24 hours of that email and notifies both buyer and site. The site changes the order to shipped.',
+'The buyer can report non-delivery or a discrepancy in condition during the 30-day waiting period. At month end, each seller receives a check covering orders shipped for at least 30 days. Buyers may also leave feedback about the seller for future buyers.'
+],qs:[
+['活动图',20,'Draw two UML activity diagrams for Register (a seller) and Purchase a book. Show the actors involved and the flow of activities in each diagram.',
+'A seller provides <mark>address, phone and email</mark>. The site opens an account. A buyer <mark>searches</mark>, needs an <mark>account with a card</mark> and pays. The site emails the seller, marks the copy sold and keeps an open order.',
+'先画两张独立的图。注册到账号开通为止，购买到卖家收到通知为止。后面 48 小时内回信和 24 小时内发货属于履约流程。',
+'参与者 5 · 活动流程 10 · UML 规范 5',['signup','purchase']],
+['分析类图',25,'Develop an analysis class diagram for the entire business. Include the data entities, necessary attributes, associations and multiplicities.',
+'One seller can list <mark>many copies</mark>. A paid order stays open until shipment. A buyer <mark>may</mark> report an issue or give feedback. Each month a check covers eligible orders that have been shipped for <mark>at least 30 days</mark>.',
+'这次要看整个网站。先圈出需要长期保存的名词，再把描述它们的词放进框里。search 是动作，condition 是书的状态，二者都不用单独建类。',
+'实体 5 · 属性 5 · 关联及多重性 10 · UML 规范 5',['domain']],
+['设计类图',30,'Develop a first-cut design class diagram for Register (a seller). Show classes, typed attributes with visibility, navigation between classes and a controller.',
+'The seller submits a <mark>physical address, phone number and email</mark>. The system maintains an <mark>open account</mark> and provides authenticated seller access.',
+'把范围缩回注册。Seller 和 Account 来自业务需求。谁接收表单、谁安排开户、谁写入数据库，需要你在设计时补出来。',
+'类 5 · 属性、可见性及类型 5 · 导航 10 · 控制器 5 · UML 规范 5',['design']],
+['顺序图',25,'Develop a design system sequence diagram (SSD) for Register (a seller). Show seller–system interactions, internal objects including the view and data access layers, and their messages.',
+'The seller <mark>submits contact details</mark>. The site must <mark>open and retain the account</mark> before confirming registration.',
+'虽然题目写 SSD，后半句明确要画 view 和 data access objects。因此要把 Q3 里的类变成对象，按调用时间从上到下排消息。',
+'卖家与系统 5 · 内部对象 5 · 对象间交互 10 · UML 规范 5',['registerSeq']]
+]},
+{title:'数据库补充题',hash:'database',caseName:'Shop · 商店订单',source:'原「5414 混合练习」的第 3 题，用来补练 ERD 和规范化。其余三题与 IS5411 卷的 Q1、Q2、Q4 相同，已合并。这道题的原始出题人未注明。',story:[],qs:[
+['ERD 与规范化',30,'Draw conceptual and logical ERDs and normalise the data to 3NF.',
+'A shop keeps OrderID, OrderDate, CustomerID, ProductID, ProductName, Qty, SupplierID and SupplierName. Each product has <mark>one supplier</mark>. Each order belongs to <mark>one customer</mark> and can contain <mark>multiple products, each once</mark>.',
+'同一个商品可以出现在很多订单里。假设 A 单买 2 件、B 单买 5 件，商品本身并没有一个固定的 Qty。数量要跟着「哪张订单里的哪种商品」一起记。',
+'原练习分值，仅供参考',['shopC','shopL'],'shop']
+]},
+{title:'原创模拟卷',hash:'mock',caseName:'FrameLab · 胶卷冲洗预约',source:'本站新编 · 4 题共 100 分。用同一笔预约练习六种图和规范化，分值为练习分配。',story:[
+'FrameLab lets customers browse processing services, place bookings and view their bookings. A customer has an ID, name and email. Each order records its ID, date, status and whether the customer selected the optional high-resolution scan upgrade. Staff can mark orders ready.',
+'Every order belongs to one customer and is handled by one branch. A branch has an ID, name and processing capacity in rolls. Each order contains one or more distinct services. Each service has an ID, name and current price. Record the number of rolls and the quoted unit price for each service in each order. A scan upgrade costs HK$20 per order.',
+'The app obtains each service price and checks the total rolls against available capacity. If the branch is full, it reports an error and stops. Otherwise it holds the slots and requests payment from an external gateway. If payment fails, release the hold and inform the customer.',
+'On approval, confirm the hold, save the order and its lines and record one successful payment with an ID, amount and time. Return the booking ID to the customer. Failed attempts do not create orders. A customer, branch or service can exist before its first order.'
+],qs:[
+['用例图与类图',30,'(a) Draw a use case diagram showing actors, the system boundary, mandatory subgoals and the optional upgrade. (b) Draw a class diagram with typed attributes, operations and multiplicities.',
+'Customers browse, book and view bookings. A completed booking <mark>requires a capacity check and payment</mark>. The customer <mark>may add</mark> a scan upgrade. A gateway handles payment. Staff mark orders ready. An order has one customer, one branch, one payment and <mark>one or more service lines</mark>.',
+'先从每个角色能做什么画用例图，再从系统要记住哪些信息画类图。Staff 只是操作人，题干没有要求保存员工资料。',
+'用例图 12 · 类图 18',['filmUse','filmClass']],
+['ERD 与规范化',30,'(a) Draw conceptual and logical ERDs including Payment. (b) Normalise the flat order data below to 3NF. Show the candidate key and functional dependencies. Payment is stored separately.',
+'OrderID, OrderDate, Status, ScanUpgrade, CustomerID, Name, Email, BranchID, BranchName, Capacity, ServiceID, ServiceName, CurrentPrice, <mark>Rolls, BookedPrice</mark>. A service appears <mark>at most once per order</mark>. Each order has exactly one successful payment.',
+'想象 O17 这张订单有两卷彩色和一卷黑白。彩色、黑白各占一行。下周彩色冲洗涨价，O17 的成交价仍然不变，所以 CurrentPrice 和 BookedPrice 要分开放。',
+'概念图 8 · 逻辑图 12 · 规范化 10',['labC','labL'],'lab'],
+['活动图',20,'Draw a swimlane activity diagram for Place booking. Show the full branch, declined payment and successful booking outcomes.',
+'Select a branch, services, rolls and scan option. <mark>If full</mark>, stop. Otherwise hold slots and request payment. <mark>If declined</mark>, release the hold. <mark>If approved</mark>, confirm, save the booking with its lines and payment, then return its ID.',
+'先找谁在做事，再圈出两个 if。满额时根本没有占位，只有占位之后付款失败才需要释放名额。',
+'泳道 4 · 主流程 8 · 两种失败路径 6 · 符号 2',['filmAct']],
+['顺序图',20,'Draw a design sequence diagram for Place booking. Include the app, controller, repository and payment gateway. Show a loop, alternatives and return messages.',
+'The app gets a price for <mark>each service</mark>, tries to hold capacity and charges the total. If full, return an error. If declined, release the hold. On approval, <mark>commit the order and return its ID</mark>.',
+'把 Q3 的动作分给对象。查价、占位和保存由 Repository 处理，扣款交给 Gateway。控制器负责计算总价并根据结果选择下一步。',
+'对象 4 · 调用与返回 8 · loop 和 alt 6 · 符号 2',['filmSeq']]
+]}]
+
+const rvHelp={
+signup:['卖家注册 · Register a seller','分泳道｜Seller 负责填表，BMuniverse 负责保存和开户。黑色实心圆放在发起注册的卖家一侧。','把动词画成动作｜卖家填写地址、电话和邮箱并提交。箭头跨到系统泳道，先保存卖家资料，再开通账户。','把结果交还给卖家｜系统发出确认，卖家收到后画终点。这里画资料有效的正常路径。登录属于后续操作。'],
+purchase:['购买一本书 · Purchase a book','从搜索开始｜Buyer 搜索，系统返回匹配项，Buyer 选一本。题图里的 Search for book 就落在这里。','检查是否有可付款的账户｜按已有账户可复用的假设，没有绑卡账户时先开户绑卡。两条路径汇合后才提交购买和付款。','处理付款结果｜成功后标 sold，建立 open order，再通知 Seller。付款被拒是补充的异常路径，此时不卖出也不建单。'],
+domain:['全站分析类图 · Analysis class diagram','先放人和账号｜Seller 保存注册时填的三项。每位买家或卖家有一个账户，假设每个账户只属于一种角色。cardRef 代表安全保存的卡片引用。','沿着一本书连线｜Listing 代表卖家挂出的一本实体书，书名、成色和售价写在这里。假设一单一本，一本最多卖一次，所以靠 Order 写 0..1。每笔已成立的订单对应一次成功付款。','补齐后续业务｜发货前可以没有 Shipment。问题报告可以有多次，假设每单最多一条评价。通过 Order 能找到买家和卖家。月末一张 Payout 支票可结算同一卖家多笔已发货满 30 天的订单。'],
+design:['卖家注册 · First-cut design class diagram','从表单写起｜地址、电话、邮箱用 String，电话可能带区号或前导零。View 把这三项封装成 Form，交给 Controller。Form 是这里起的参数类型名。','写业务类｜Seller 保存三项资料，另加 Long 类型的编号。openAccount() 返回 Account 对象。validate() 返回 boolean，表示校验是否通过。− 表示私有，+ 表示公开。void 表示执行后不用交回一个值。','最后连导航箭头｜View 要调用 Controller，Controller 要调用 Repository，所以箭头指向被调用方。这里假设 save(s) 连同关联的账户一起保存，返回卖家编号。虚线表示依赖。'],
+registerSeq:['卖家注册 · Design sequence diagram','第 1–3 条 提交｜左边的 Seller 是操作人，s:Seller 是内存里的对象。表单调用 register(data)，Controller 先自己检查输入。','第 4–8 条 开户｜按资料有效的主流程，创建卖家对象后调用它的 openAccount()。它负责创建并开通账号，再把结果交回控制器。','第 9–12 条 保存并返回｜控制器把卖家和关联账户交给数据访问对象。虚线把编号逐层传回，最后在界面确认成功。'],
+shopC:['概念 ERD · 从题干找关系','one customer｜每张订单只属于一位顾客。同一顾客可以下多单，叉脚画在 Orders 端。此处沿用课内简写，先看 1 和多。','one supplier｜同一供应商可以供多种商品。订单和商品两边都可以有多个，所以两头都有叉脚。','Qty 放哪里｜只知道订单号，分不清买了哪种商品。只知道商品号，也分不清是哪一单的数量。先把 Qty 标在多对多关系上。'],
+shopL:['逻辑 ERD · 从关系落到表','一对多怎么放键｜Customer 的主键 CustomerID 进入多端 Orders 作外键。Product 同理接收 SupplierID。只迁移标识列。','多对多怎么拆｜中间新建 Order_Product。OrderID 和 ProductID 各是外键，合起来才是主键。Qty 留在这个组合对应的行里。','读一行检查｜(O17, P3, 2) 表示 O17 买了两件 P3。再买一件应把 2 改为 3，因为题干限定同一种商品在一单只出现一次。'],
+filmUse:['用例图 · Use case diagram','先放边界和角色｜FrameLab 是系统。Customer 能浏览、预约、查单。Staff 能标记完成。外部 Gateway 只参与付款。','必需步骤用 include｜每笔完成的预约都要检查容量并付款。从 Place booking 分别画虚线箭头指向 Check capacity 和 Take payment。流程先后看 Q3。','可选行为用 extend｜不升级也能下单。由 Add scan upgrade 指回 Place booking，触发条件是顾客选择高清扫描。'],
+filmClass:['类图 · Class diagram','先写框｜Customer 的姓名、邮箱用 String。Order 的日期用 Date，是否升级只有是和否，用 boolean。员工能标记完成，于是给 Order 加 markReady()，返回 void。','明细为什么单独成类｜一张单可以选多种服务，每项有自己的卷数和成交单价。OrderLine 存 rolls 和 bookedPrice。subtotal() 返回两者乘积，用 Decimal 表示精确小数。','最后连关系｜每张单对应一位顾客、一家门店、一次成功付款和至少一行明细。空心菱形靠整体 Order，表示聚合。每个服务可以被多行引用。方法名和类型是示例设计。'],
+labC:['概念 ERD · 从类图提取数据','保留业务对象｜去掉方法。每一单属于一位顾客、由一家门店处理，因此两个叉脚都靠 Orders。这一版按课堂简写标最大基数。','回到业务关系｜一单可以选多项服务，同一服务也可以出现在多张订单。先把它表示成 M:N，卷数和成交价描述这一对组合。','一对一｜只记录成功付款。每单一笔 Payment，每笔 Payment 只对应一单。拒付不会留下订单。'],
+labL:['逻辑 ERD · 把约束写进表','两条一对多｜Orders 同时接收 CustomerID 和 BranchID 两个外键。顾客姓名和门店容量仍留在各自主表。','一条多对多｜用 OrderLine 拆开。OrderID 和 ServiceID 组成复合主键，同时各自引用原表。BookedPrice 留在明细，CurrentPrice 留在服务。','一条一对一｜Payment 用自己的 PaymentID 作主键。OrderID 作非空外键并加 UNIQUE，限制每单最多一笔。保存订单和付款时一并提交，保证每单都有付款。'],
+filmAct:['预约流程 · Activity diagram','先选再查｜顾客选店、服务、卷数和升级选项。系统检查总卷数。如果满额，直接告诉顾客并结束。','有名额才付款｜系统暂占名额并算价，支付网关处理支付。拒付后，系统先释放名额，再向顾客显示错误。','付款成功｜确认占位，保存订单、明细和支付记录，再返回预约号。两个菱形各有两条带条件的出口。'],
+filmSeq:['预约交互 · Design sequence diagram','第 1–6 条 每项服务查一次价｜把 getPrice 放在 loop 内，汇总卷数后的 tryHold 放在外面。一次订单只占一次位。','第 7–14 条 两层 alt｜外层区分满额和占位成功。只有后者才付款，金额为各行小计之和，选升级则整单加 HK$20。例如两卷各 $50、一卷 $60，升级后共 $180。内层拒付时 release，再逐层返回错误。','第 15–18 条 成功才保存｜commit 把占位转为确认，连同订单、明细和付款一起保存。返回的 orderId 经控制器、界面交给顾客。']
+}
+
+function rvNormal(key){
+ const lab=key==='lab'
+ const rows=lab?[
+ ['1NF · 一行一项','(OrderID, ServiceID) → Rolls, BookedPrice','同一服务在每单最多一行，所以两列合起来唯一。O17 选两种服务就写两行，各格只放一个值。'],
+ ['2NF · 去掉部分依赖','OrderID → OrderDate, Status, ScanUpgrade, CustomerID, Name, Email, BranchID, BranchName, Capacity\nServiceID → ServiceName, CurrentPrice','拆成 Orders、Service、OrderLine。只靠订单号就能查到的放 Orders，只靠服务号就能查到的放 Service。卷数和成交价仍要两个编号。'],
+ ['3NF · 去掉传递依赖','CustomerID → Name, Email\nBranchID → BranchName, Capacity','把顾客资料和门店资料各拆一表。Orders 保留这两个外键。加上题干独立保存的 Payment，共六张表，主外键见上图。']
+ ]:[
+ ['1NF · 一行一种商品','(OrderID, ProductID) → Qty','O17 买了 P3 和 P5，就写两行。每格只记一个值，候选键是订单号与商品号的组合。'],
+ ['2NF · 去掉部分依赖','OrderID → OrderDate, CustomerID\nProductID → ProductName, SupplierID, SupplierName','拆成 Orders、Product、Order_Product。供应商名称暂留在 Product，它依赖 ProductID，但不依赖整组键。'],
+ ['3NF · 去掉传递依赖','ProductID → SupplierID → SupplierName','把 SupplierID 和 SupplierName 拆成 Supplier。Product 留 SupplierID 作外键。单靠规范化得到四张表。图里另列只有编号的 Customer，用来表示题干里的独立顾客，与 Orders 建立外键关系。']
+ ]
+ return '<section class="box pad stack"><h2>规范化 · 从原表拆到 3NF</h2><p>读 A → B 时，问自己「只给我 A，能唯一确定 B 吗？」</p>'+rows.map(([title,fd,how])=>'<div class="rvNF"><b>'+title+'</b><div><code>'+fd+'</code><p>'+how+'</p></div></div>').join('')+'</section>'
+}
+let rvIndex=0,rvQ=0
+function rvSelect(i,j){
+ rvIndex=i;rvQ=j
+ if(typeof history!=='undefined')try{history.replaceState(null,'','#'+reviewSet[i].hash+(j?'-'+(j+1):''))}catch{}
+ go(3)
+}
+function rvLoad(){
+ reviewSet.forEach((v,i)=>v.qs.forEach((_,j)=>{if(location.hash==='#'+v.hash+(j?'-'+(j+1):'')){page=3;rvIndex=i;rvQ=j}}))
+}
+function rvZoom(id){
+ const d=$('sheetZoom')
+ d.innerHTML='<div class="bar"><h3>'+ (rvHelp[id]?.[0]||'Figure 1 · 题图重绘')+'</h3><div class="row">'+btn('适宽',"$('rvLarge').style.minWidth='0'")+btn('放大',"$('rvLarge').style.minWidth=Math.min(2800,Math.max(950,$('rvLarge').clientWidth*1.35))+'px'")+btn('关闭',"$('sheetZoom').close()",'on')+'</div></div><div class="rvPan"><div id="rvLarge">'+renderSheet(id,0)+'</div></div>'
+ d.showModal()
+}
+function rvPart(id,n){
+ const el=$('rv'+id),focus=+el.dataset.focus===n?0:n
+ el.dataset.focus=focus
+ el.querySelector('.rvPic').innerHTML=renderSheet(id,focus)
+ el.querySelectorAll('.rvStep').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===focus))
+}
+function rvAnswer(id){
+ const [title,...steps]=rvHelp[id]
+ return '<section id="rv'+id+'" class="box rvAnswer"><div class="bar"><h2>'+title+'</h2>'+btn('放大看图',"rvZoom('"+id+"')",'on')+'</div><div class="rvBody"><div class="rvPic" style="max-width:'+Math.max(710,paperArt[id].width)+'px">'+renderSheet(id,0)+'</div><aside class="stack"><div class="bar"><b>画法分解</b><small>点步骤高亮，再点还原</small></div>'+steps.map((v,i)=>{
+ const [h,p]=v.split('｜')
+ return btn('<b>'+(i+1)+'　'+h+'</b><span>'+p+'</span>',"rvPart('"+id+"',"+(i+1)+")",'rvStep','aria-pressed="false"')
+ }).join('')+'</aside></div></section>'
+}
+function exam(){
+ const set=reviewSet[rvIndex],j=rvQ,[name,points,task,clues,how,marks,ids,nf]=set.qs[j],key=rvIndex===2?'framelab'+j:'exam'+(rvIndex===1?4:j)
+ const link=k=>btn('Q'+(k+1)+'　'+set.qs[k][0],'rvSelect('+rvIndex+','+k+')',j===k?'on':'','aria-pressed="'+(j===k)+'"')
+ return '<div class="rv stack"><div class="bar"><h1>试卷讲解</h1><div class="row rvSets">'+reviewSet.map((v,i)=>btn(v.title,'rvSelect('+i+',0)',rvIndex===i?'primary':'','aria-pressed="'+(rvIndex===i)+'"')).join('')+'</div><p class="dim">'+set.source+'</p>'+
+ (set.qs.length>1?'<div class="rvQuestions">'+set.qs.map((_,k)=>link(k)).join('')+'</div>':'')+
+ '<article class="box pad stack"><div class="bar"><div class="label">'+set.caseName+'</div><small>'+points+' 分　·　'+marks+'</small></div><h2>'+(rvIndex===1?'补充题':'Q'+(j+1))+'　'+name+'</h2><div class="rvEnglish"><p>'+clues+'</p><p><strong>'+task+'</strong></p></div><div class="rule">'+how+'</div>'+
+ (set.story.length?'<details><summary>查看完整英文案例 · '+set.caseName+'</summary><div class="rvEnglish">'+set.story.map(s=>'<p>'+s+'</p>').join('')+'</div></details>':'')+
+ (!rvIndex&&!j?'<details><summary>查看题目给出的用例图 · Figure 1 重绘</summary><p>按原题关系重绘，统一使用 «include»。本题只需画 Register 和 Purchase 的活动图。</p>'+btn('放大题图',"rvZoom('given')")+'<div class="rvPic">'+renderSheet('given',0)+'</div></details>':'')+
+ '</article><div class="bar"><h2>参考答案</h2><small>本站绘制 · 设计假设见步骤</small></div>'+ids.map(rvAnswer).join('')+(nf?rvNormal(nf):'')+
+ '<details class="box pad"><summary>我的笔记</summary><textarea class="notes" aria-label="本题笔记" placeholder="自动保存在当前浏览器" oninput="db.notes[\''+key+'\']=this.value;save()">'+esc(db.notes[key]||'')+'</textarea></details><div class="bar">'+
+ (j?link(j-1):'<span></span>')+(j<set.qs.length-1?btn('下一题　'+set.qs[j+1][0]+' →','rvSelect('+rvIndex+','+(j+1)+')','primary'):btn('查看'+reviewSet[(rvIndex+1)%3].title+' →','rvSelect('+((rvIndex+1)%3)+',0)','on'))+'</div></div>'
+}
+
 const courseData=[{"k":"01","en":"Course Introduction","src":["Course basic information","Course Aim","Course Assessment: Continuous Assessment Class participation, Group project & presentations, Personal reflection, Examination"],"title":"先看一笔订单","story":"你在 IKEA App 下单买了一把椅子。付款成功了，门店却说没货。接下来，我们用这笔订单把课程串起来。案例中的故障和练习数字为教学假设。","body":[["课程信息 · IS5414","这门课研究电商系统的分析与设计。顾客看见的是一笔失败的订单，分析师要沿着下单、扣库存和门店履约查出问题。"],["学习目标 · Course aim","从业务问题出发，写出可验证的需求，再提出设计和实施计划。比如把“别再超卖”写成“确认订单前检查指定门店的可用库存”。"],["考核 · Assessment","Topic 01a 第 6 页列出课堂参与 20%、小组项目与展示 35%、个人反思 5%、考试 40%。11 月 26 日公告确认考试两小时、闭卷、四题、不能带小抄。目录不能预测题型或分值。"]],"q":["What business problem does the app need to solve?","先说谁遇到什么困难，再写影响。","Customers can pay for items that the store cannot supply. This leads to cancellations and refunds."],"mini":["哪一句更清楚地描述了业务问题？","门店无法履行部分已付款订单","我们应该开发一个新 App","应该增加三个页面","先写可观察的后果，下一节再区分问题和解决方案。"]},{"k":"01b","en":"Overview of SAD","src":["Introduction to System Analysis & Design (SAD).","Core Aim & Definition of SAD","Core Values of SAD","SAD Core Tasks"],"title":"分析与设计怎样分工","story":"门店经理建议“加一个库存按钮”。先别急着画按钮，弄清楚为什么有人付了钱却拿不到货。","body":[["系统分析与设计 · SAD","Systems Analysis and Design 把业务问题变成可执行的系统方案。先问顾客、门店和仓库各自看到了什么数据。"],["目标 · Aim","Analysis 说明系统需要做什么，例如下单前必须确认有货。Design 说明如何实现，例如服务器向库存服务请求预留库存。"],["价值 · Value","如果先确认“库存按门店分别计算”，就能避免开发完才发现全国有货并不代表本店有货。早发现差异可以减少返工。"],["工作 · Core tasks","查现有流程，收集并确认需求，建立模型，比较方案，再把设计交给开发和测试团队。每一步都要能追溯到最初的问题。"]],"q":["Distinguish systems analysis from systems design.","分别写 what 和 how，给同一需求的两面。","Analysis defines what the system must do, such as checking stock. Design specifies how the server checks and reserves stock."],"mini":["“系统必须在付款前确认有货”属于什么？","分析阶段的需求","数据库索引设计","部署方式","这句话说明系统要做什么，还没有选实现方法。"]},{"k":"01c","en":"Group Project Brief","src":["Group Project Introduction & Objective","Client Selection Criteria","Problem Domain Identification","Information Gathering techniques","SDLC Phases & deliverables (Project Initiation & Planning; Analysis; Design; Implementation; Testing; Deployment; Maintenance)"],"title":"选定项目与调查范围","story":"门店说网上销售、支付、仓储都有问题。一个学期做不完全部工作，先圈出一段可以调查和改进的流程。","body":[["项目目标 · Objective","把真实组织的具体问题整理成需求规格和设计文档，让开发人员知道应该交付什么。写明业务收益，例如减少缺货退款。"],["选择客户 · Client","Topic 01c 第 3 页要求真实组织和联系人，优先有电商业务，范围要能在 12 周内完成。收集数据前先取得签署的客户确认。"],["问题范围 · Problem domain","限定为“顾客下单至门店确认库存”。记录当前做法、失败环节和影响。更换整套财务系统超出本次范围。"],["收集证据 · Fact-finding","访谈店长了解规则，观察店员核库存，查取消记录估计问题频率。相互核实，避免把个人印象当成普遍现象。"],["交付物 · Deliverables","立项交项目章程，分析交需求定义，设计交模型与规格，实现交可运行功能，测试交结果，上线交切换方案，维护交变更记录。这里把前期规划单列出来。"]],"q":["Define a feasible scope for the project.","写一项纳入范围和一项排除范围，再给理由。","The project covers stock checks before checkout. It excludes accounting replacement so the team can finish within one semester."],"mini":["哪一个是可交付成果？","经客户确认的需求文档","下周和店长开会","希望顾客更开心","Deliverable 是可以提交、检查的成果。开会是一项活动。"]},{"k":"02","en":"eCommerce Models","src":["Introduction to eCommerce.","Four core eCommerce business models: B2B, B2C, C2C, C2B (definitions & realworld examples)","Differences between nonIT and IT stakeholder concerns for ecommerce systems","System analysis & design definition; System Analyst role & required knowledge (Business, Technical, People skills)"],"title":"谁在向谁交易","story":"同一把椅子，IKEA 卖给你是一种模式，供应商批发给 IKEA 又是另一种。先圈出这一次交易的双方。","body":[["电子商务 · eCommerce","通过电子渠道开展交易和相关业务。找出谁提供商品或服务、谁购买，平台可能只负责撮合。"],["四种模式 · Tut X1","B2B 供应商卖给企业。B2C 品牌卖给个人。C2C 个人转卖二手椅子给个人。C2B 独立设计师向公司提供设计。混合平台要按具体交易分别解释。"],["不同关注点 · Stakeholders","店长关心销量、退货和处理时间。IT 关心接口、性能、可用性和权限。同一个“结账太慢”，两方需要的证据不同。"],["分析师的知识 · Skills","业务可写 customer segmentation、loyalty、sales、service、marketing。技术可写 databases、APIs、analytics、cloud、access control。沟通能力用于协调部门分歧。业务库处理逐笔交易，数据仓库支持跨期分析。"]],"q":["Identify and justify the business model of a freelance designer selling a logo to a retailer.","先写缩写，再用交易双方和标的解释。","This is C2B because an individual designer provides a design service to a business."],"mini":["企业批量采购椅子供办公室使用，卖家是家具厂。","B2B","B2C","C2B","要看购买方的身份。即使是自用，买方仍是企业。"]},{"k":"03a","en":"Feasibility Study and Project Planning","src":["Introduction to feasibility study & project planning (early SDLC planning phase)","Project Initiation: identify business problem, appoint project team","Feasibility Study: 5 feasibility types (Technical, Economic, Operational, Schedule, Legal/Compliance) + failure examples","Project Planning: Project Charter, schedule, organisation, staffing, resources, assumptions","Project Organisation chart explanation"],"title":"项目做得成吗","story":"已经知道要改库存流程，但旧收银系统能不能接入？这正是投入开发前需要回答的问题。","body":[["可行性与规划 · Feasibility","可行性研究帮助管理层决定是否继续、需要什么条件。规划再安排人、时间和资源。"],["立项 · Initiation","明确问题和目标，指定负责人、业务代表和技术团队。目标可以是降低因库存不准导致的取消率。"],["五个角度 · Five dimensions","Technical 看接口和技能，Economic 看收益能否覆盖成本，Operational 看员工能否采用，Schedule 看能否按期完成，Legal/Compliance 看资料使用是否符合约束。每项写证据、风险和对策。"],["项目计划 · Planning","写章程、进度、人员、设备和假设。比如假设能按时取得测试接口，若接口延期，就要调整集成测试日程。"],["组织图 · Organisation chart","Sponsor 批资源，Project Manager 管进度，分析师确认需求，开发和测试负责实施与验证。顺着汇报线判断谁负责执行、谁能批准变更。"]],"q":["Identify a feasibility risk if the old POS has no usable API. Suggest one mitigation.","点名类别，引用题干，给可执行的对策。","This is a technical feasibility risk. The team should prototype an adapter before committing to full integration."],"mini":["系统能正常运行，但店员坚持沿用纸质单据。","Operational","Technical","Schedule","阻力来自日常工作方式和接受程度。"]},{"k":"03b","en":"Feasibility Report Example01","src":["Feasibility Report sample for Sales System Upgrade","Executive Summary","Assessment for each feasibility dimension (Technical, Economic, Operational, Schedule, Legal & Compliance) with risks & mitigation"],"title":"把风险写成可行性报告","story":"老师的 NextGen 销售系统升级案例里，能开发出来并不代表能按原计划上线。管理层需要一个有条件的结论。","body":[["升级案例 · Sales System Upgrade","先写现状和候选方案。NextGen 要把旧销售系统换成云端方案，评估对象是这项具体升级。"],["摘要 · Executive summary","开头就给决定。示例建议有条件推进，把一次性 6 个月交付改为 12 个月分三期，并替换存储人脸图像的认证设计。"],["评估与缓解 · Risk and mitigation","技术、经济、运营三项通过。进度风险对应分期上线，合规风险对应替代认证方案。写报告时让每个风险都能找到具体对策和负责人。"]],"q":["Recommend whether NextGen should proceed.","给结论，再列出两个必须满足的条件。","Proceed in three phases over 12 months and replace facial image storage with a compliant authentication method."],"mini":["项目只有修改方案后才值得推进，摘要怎么写？","Proceed with changes","Approve without conditions","Cancel without analysis","条件要和评估中发现的具体风险对应。"]},{"k":"03c","en":"Project Charter Example01","src":["Project Charter sample for NextGen Sales System","Project Overview, Executive Summary, Business Case","Project Goals, Objectives & Success Metrics","Project Scope (InScope / OutofScope), Key Deliverables & Timeline","Budget & Resources","Key Stakeholders, Assumptions & Constraints","Risks & Mitigation Strategies, Success Criteria, Approval Signatures & Next Steps"],"title":"把批准条件写进章程","story":"可行性报告回答“要不要做”。一旦批准，团队需要一份 Project Charter 约定“做什么、谁负责、怎样算成功”。","body":[["章程 · Project charter","课件 03c 用 NextGen 演示完整章程。Tut 02 换成 IKEA eCRM，先看题目要求哪些栏目，再把相应事实填进去。"],["概况与理由 · Overview / Business case","概况写项目对象和期限。理由写当前损失与预期收益。IKEA 客户资料分散，客服需要在多个系统间切换，因此计划整合档案。"],["目标与指标 · Success metrics","目标写提高留存率。两项示范指标可写上线后六个月内留存率达到 40%，同期平均处理时间减少 20%。不要把两个指标合成一个模糊目标。"],["范围与里程碑 · Scope","写明包括线上和门店档案整合，排除更换全部收银设备。交付物可以是可查询的统一档案，里程碑可以是试点验收。"],["预算与资源 · Resources","分别列费用、人员与系统资源。缺少题干金额时注明估算假设，别编成题目给定的数字。"],["相关方与限制 · Constraints","客服使用档案，IT 负责集成，管理层审批预算。假设是预计成立的前提，例如旧系统能导出数据。约束是必须满足的界限，例如 12 个月的期限。"],["风险与签批 · Approval","客户重复记录会导致错误合并，先抽样验证匹配规则。写清验收标准、签批人和获批后的第一步。Tut 02 还要求一条功能需求和一条非功能需求。"]],"q":["Write one functional and one non-functional requirement for the eCRM system.","先写能做的事，再写可测的质量条件。","The system shall merge customer records. It shall display a customer profile within two seconds under normal load."],"mini":["哪一个可以直接作为成功标准？","上线半年内平均处理时间减少 20%","提升客服效率","增加更多功能","指标要有可核对的目标和期限。"]},{"k":"04","en":"SDLC","src":["Introduction to SDLC","SDLC Introduction; six ordered SDLC phases: Analysis Design Development Testing Deployment Maintenance","Benefits of standardized SDLC skills/models/techniques","Detailed walkthrough for each SDLC phase: core activities, common tools, outputs / deliverables Phase 1: Analysis (requirements gathering, functional/nonfunctional requirements, UML diagrams outputs) Phase 2: Design (architecture, UI/UX, data, security design; SDD & other design deliverables) Phase 3: Development (coding, unit testing, code review; IDE & database tools) Phase 4: Testing (Unit, Integration, System, UAT; test deliverables & UAT signoff) Phase 5: Deployment (four changeover strategies: Direct, Parallel, Pilot, Phased; comparison table; risks & mitigation; deployment deliverables) Phase 6: Maintenance (Corrective, Adaptive, Perfective, Preventive maintenance types & core activities)."],"title":"从需求到维护","story":"现在有了章程。如果库存预留功能要在所有门店上线，团队每一步应该交什么、怎么验证？","body":[["系统开发生命周期 · SDLC","把开发工作分成有明确产出的阶段。需求修改时，设计、代码和测试都要跟着检查。"],["六阶段 · Phases","Analysis 确认需求，Design 写设计规格，Development 交代码，Testing 交测试报告和验收记录，Deployment 上线，Maintenance 交补丁和变更日志。"],["标准化的好处 · Benefits","用同一条需求串起各阶段。若要求付款前查库，设计应有查库交互，测试应包含缺货，验收时门店要确认处理正确。"],["测试、切换与维护 · Apply","Unit 测单元，Integration 测接口，System 测端到端，UAT 让业务用户验收。Direct 一次切换，Parallel 新旧并行，Pilot 先试一家店，Phased 分模块上线。Corrective 修错，Adaptive 适应环境，Perfective 改善体验，Preventive 预防隐患。"]],"q":["Compare pilot and phased changeover for a retail chain.","看限制的是用户范围还是功能范围。","A pilot introduces the system at one store first. A phased rollout introduces functions gradually, such as inventory before payment."],"mini":["为适配新版手机系统而修改 App 属于哪种维护？","Adaptive","Perfective","Corrective","外部环境发生变化。修复既有计算错误才是 corrective。"]},{"k":"04b","en":"Ethical Application","src":["What is Research Ethical Application","Why ethical application is necessary (protect participants, research integrity, legal compliance, public trust, riskbenefit balance)","Ethical application context for student group project with realworld clients"],"title":"访谈前的伦理准备","story":"准备找店员了解缺货流程。对方愿意帮忙，是否就能立刻录音？先检查调研审批和个人同意。","body":[["伦理申请 · Ethical application","识别参与者可能受到的伤害，说明目的、收集内容、访问权限和保存安排。只收集回答研究问题所必需的资料。"],["为什么要做 · Purpose","保护参与者、保证研究诚信、遵守相关要求、维护公众信任，并权衡风险和收益。店员应知道能否退出以及谁可以看到记录。"],["项目操作 · Tut 03","准备 Information Sheet、Consent Form、Ethical Application Form 和 Human Research Ethics Checklist。按课程要求先获批，再取得参与者知情同意后收集资料。企业联系人签字不能替代个人同意。"]],"q":["How would you protect staff during interviews?","把措施对应到参与者的风险。","Obtain approval and informed consent before collecting data. Remove staff names from transcripts and restrict access to the research team."],"mini":["门店已签客户确认书，访谈对象还未同意录音。","说明用途并取得录音同意后再录","可以直接开始录音","先录完再问","机构允许接洽和个人同意录音是两件事。"]},{"k":"05","en":"RMO Case","src":["Ridgeline Mountain Outfitters (RMO) company background","RMO Tradeshow System business problem & user needs","Project development tasks: Preliminary investigation; System Vision Document; Work Breakdown Structure","Requirements discovery, identifying functions & data objects","Modelling deliverables for RMO case: Usecase diagram, ER/data object model, Activity diagram, UI mockup, Class diagram, Architectural configuration diagram","Brief overview for buildtestdeploy steps for RMO case; link back to SDLC framework"],"title":"跟着 RMO 走一遍","story":"换到 Topic 05 的原案例。RMO 采购员在展会上看到新产品，需要在现场记下供应商和商品。用这一需求回看刚才的开发过程。","body":[["背景 · RMO","Ridgeline Mountain Outfitters 是户外服装和用品零售商，从邮购和电话订购发展到实体店和电商。这里研究采购端。"],["问题与用户 · Tradeshow","第 6 页的用户是采购员。他们在展会现场收集并追踪供应商与新品信息，因此系统分成 Supplier 和 Product 两个子系统。"],["调查与规划 · Vision / WBS","第 7–10 页先做初步调查，评估目标、成本和收益。System Vision Document 写问题、系统能力和业务收益。Work Breakdown Structure 将项目工作分成可分配的任务。"],["需求发现 · Discovery","第 11–16 页从“查供应商”提取动作和对象。动作包括输入查询条件、显示产品和合同。对象包括 Supplier、Product 和 Contract。"],["建模与交付 · Models","用例图表明采购员能查什么，数据模型记录供应商与产品，活动图说明查询流程。界面原型展示结果如何呈现，类图说明对象职责，架构图说明系统组件如何配置。"],["实施与反馈 · Build, test, deploy","把供应商查询作为小功能先实现。可以用查到多件产品、查不到供应商两种情景验证，再交给采购员试用。下一步需要把这些情况写成需求。"]],"q":["Identify one function and one data object in the RMO case.","动作写成动宾短语，对象写名词。","A purchasing agent can look up a supplier. The Supplier object stores its name, address and contact details."],"mini":["列出项目调研、设计和部署等工作并逐层拆分，用什么？","Work Breakdown Structure","Entity Relationship Diagram","Consent Form","WBS 拆分项目工作。ERD 组织业务数据。"]},{"k":"06","en":"System Analysis","src":["Importance of System Analysis (SDLC Phase 1)","Core activities of System Analysis","User Requirements: Functional vs NonFunctional requirements; FURPS+ classification","Stakeholder identification (horizontal / vertical roles; different user types)","Informationcollection techniques (documents review, interview, observation, prototype, questionnaire, JAD)","Requirement prioritization methods: MoSCoW, CostBenefit Analysis, Risk Matrix","Modelling with UML: Structural vs Behavioural diagrams; introduction to Usecase, Class, Activity, Sequence diagrams with RMO examples"],"title":"从访谈中提取需求","story":"回到门店。店员说“卖完了系统应该自己补货”。这里的“自己”是提醒、生成采购单，还是直接下单？这会决定系统做什么。","body":[["为什么要分析 · System analysis","先确认业务规则与例外，避免把“提醒店长”实现成“自动向供应商下单”。两者的授权要求和风险不同。"],["分析活动 · Activities","识别相关方，收集资料，分析冲突，确定优先级，建立模型，再请用户按例子确认。将“一旦库存不足”细化为 stock ≤ threshold。"],["需求分类 · Tut 04","按 Topic 06 第 9 页的 FURPS+ 口径，Functional 是生成报表，Usability 是新人 8 小时学会，Reliability 是 99.9% 可用，Performance 是 500 人并发下 2 秒加载，Security 是限制导出权限。额外类别可提 Legal，例如按适用保留期限处理客户记录。"],["相关方 · Stakeholders","Horizontal 横向追踪收银、仓库、财务之间的信息流。Vertical 纵向比较收银员、店长、管理层各自需要的明细、审批和汇总资料。"],["收集方法 · Elicitation","读文档找现有规则，观察找实际操作，访谈追问例外，问卷扩大覆盖，原型确认界面，JAD 让多方一起解决冲突。问收银员如何处理退款，问库存经理谁设置每店每种商品的阈值。"],["排序 · Tut 05a","MoSCoW 中 Must 缺了不能上线，Should 有替代办法，Could 是锦上添花，Won’t 本期不做。本题实时扣库存和阈值提醒属于 Must，自动起草采购单与经理审批属于 Should。CBA 比较收益与成本的比值。Risk Matrix 看不做时的发生概率和影响。"],["选择模型 · UML","结构图描述系统由什么组成，例如 Class Diagram。行为图描述能做什么、怎样执行和交互，例如 Use Case、Activity 和 Sequence。下一步先找谁要使用哪项功能。"]],"q":["Classify a two-second response target under 500 concurrent users. Justify your answer.","引用负载与响应时间。若要求 propose，再补一个新类别和可测例子。","This is a performance requirement because it specifies a response time under a defined load."],"mini":["Tut 05a 中为什么自动生成采购单可以排在 Should？","收到低库存提醒后，店长还可以手工开单","所有自动化功能都属于 Should","库存不足无需处理","提醒保障基本目标，手工开单是过渡办法。若场景明确要求全自动采购，优先级可能变化。"]},{"k":"07","en":"Use Case Diagram","src":["Purpose & value of Usecase diagrams in requirements engineering","Usecase definition; naming rule (Verb + Noun)","Three techniques to identify use cases: UserGoal Technique; CRUD (CreateReadUpdateDelete); Event Decomposition (External / Temporal / State events & event table)","Usecase descriptions: Brief, Intermediate, Fullydeveloped format","Usecase Diagram components & symbols: Actor, Usecase, System Boundary; relationships: Association, <<include>>, <<extend>>, Generalization","Fourstep procedure for constructing usecase diagrams; diagram examples."],"title":"谁能用什么功能","story":"顾客提交订单，门店管理员维护库存。如果只画一个 App 方框，要怎样告诉别人每个角色能做什么？","body":[["用途 · Use case","用例图划清系统范围和角色目标。看图能回答顾客可以发起哪些操作，流程先后留给活动图。"],["命名 · Verb + noun","用动词加宾语写可观察的目标，例如 Submit Order、View Order History。Customer 是角色，Order 是对象，本身都没有说用户想做什么。"],["寻找用例 · Techniques","User Goal 从用户目标出发。CRUD 检查 Create、Read、Update、Delete。Event Decomposition 看外部事件如顾客下单、时间事件如月末结算、状态事件如库存触底。事件表可以列触发、来源、响应和去向。"],["用例描述 · Description","Brief 用一句话写目标。Intermediate 加入主要步骤。Fully developed 再写角色、触发、前置条件、主流程、异常和后置条件，例如缺货后没有创建成功订单。"],["关系与符号 · Topic 07 第 38、46 页","Actor 在系统边界外，椭圆在框内。Association 用实线。include 从主用例指向必做子功能，extend 从扩展行为指回基础用例。Generalization 用实线空心三角指向一般角色或用例。Tut 05b 中顾客与管理员没有继承关系。"],["画图顺序 · Tut 05b","先定系统边界，再找角色、列目标、接关系。Submit Order 包含 Complete Payment 和 Update Product Stock Levels。若优惠券可选，Apply Voucher 以 extend 指向 Submit Order。"]],"q":["Explain why applying a voucher extends submitting an order.","先判断不使用优惠券能否独立完成下单。","An order can be submitted without a voucher. Apply Voucher extends Submit Order only when the customer chooses to use one."],"mini":["Super Admin 拥有 Admin 的全部能力，另有额外权限。空心三角靠哪边？","Admin","Super Admin","两端都有","具体角色继承一般角色的能力，三角指向一般角色。"]},{"k":"08","en":"Data & ER Model (EntityRelationship Model)","src":["Reasons for studying data & ER Model","Introduction to Data Role of data in IT systems Limitations of flatfile storage","Data Model overview Common data models (Relational, Hierarchical, Network, ObjectOriented)","EntityRelationship (ER) Model Purpose and usage in SDLC analysis & design phases Main ER components: Entity, Attribute, Relationship, Cardinality Relationship cardinality types: onetoone, onetomany, manytomany, recursive ER diagram symbols & Primary Key (PK)","Steps to draw ER Diagram","Conceptual ER Model vs Logical ER Model Handling 1:M and M:N relationships; composite/link entity."],"title":"一张订单需要记住什么","story":"HOME-X 的两家门店都卖同一款椅子。只记录“谁买了哪把椅子”，能知道谁负责送货吗？","body":[["数据建模 · Purpose","ER 模型先明确实体、属性和联系，让业务人员核对事实。订单属于谁、由谁履约，是两项独立事实。"],["数据与平面文件 · Flat files","若每行商品都重复门店电话，变更时容易漏改。单独存门店资料，订单只需引用对应门店。"],["模型种类 · Data models","Relational 用表和键，Hierarchical 用树形父子结构，Network 允许多条连接路径，Object-oriented 以对象表达数据。这里用关系模型落实 ER 设计。"],["对象与联系 · ER","Entity 是被记录的事物，Attribute 是性质，Primary Key 唯一标识一条记录。Relationship 表达联系，Cardinality 说明固定一端时另一端有几个。区分 1:1、1:M、M:N 和同一实体关联自身的 recursive。"],["按原题找关系 · Tut 07","圈出 Customer、Order、Product、Store，列属性，再逐句从两个方向读。Customer 与 Order、Store 与 Order 均为 1:M。Order 与 Product、Store 与 Product 均为 M:N。第 6 条履约关系不能漏。"],["概念与逻辑 · Conceptual / Logical","概念图可以直接连 M:N。逻辑图用主外键和关联表实现。订单商品数量依赖订单与商品，门店库存依赖门店与商品，二者含义不同。"]],"q":["Explain the cardinality between Store and Order.","先读 exactly one，再读 many，最后说明鸡爪在哪边。","Each order is fulfilled by exactly one store. A store can fulfil many orders, so the relationship from Store to Order is one-to-many."],"mini":["哪一个实体旁边画履约关系的鸡爪？","Order","Store","Product","固定门店去数订单，可以有多笔。教学图用橙色补出了这条线。"]},{"k":"08b","en":"ER Diagram Database Design","src":["Four relationship types (1:1, 1:M, M:N, recursive)","Mapping ER relationships to database tables 1:1: add foreign key on one entity 1:M: add foreign key on “many” side M:N: create link/composite entity Recursive: add selfreferencing foreign key","Identify attributes, primary keys, candidate keys","Attribute domain & constraints","Logical database design (SQL table creation examples)","Physical database design (brief introduction, nonexam focus)."],"title":"用外键把关系落到表里","story":"门店 S1 履约 O1 和 O2。两行订单都存 S1 是正常的，因为外键可以重复，订单主键不能重复。","body":[["关系类型 · Relationships","一对一可用员工和专属工牌，一对多看门店和订单，多对多看订单和商品。递归关系如员工汇报给本表中的另一名员工。"],["落表规则 · Mapping","1:1 在合适的一侧加唯一外键。1:M 外键在多端。M:N 用关联表。递归 1:M 可用 Manager_id 引用 Employee_id。Tut 07 的 Order.Store_id 引用 Store.Store_id，每单必须有门店。"],["键与属性 · Keys","Candidate key 是能唯一标识记录且不能再删字段的候选键。选一个作 PK。FK 引用另一张表或本表中的唯一键。本题 Order_id 是主键，Customer_id 和 Store_id 都是外键。"],["值域与约束 · Domain","Domain 规定取值集合。数量用正整数，库存可为零。NOT NULL 要求必填，UNIQUE 防重复，CHECK 限制取值，外键维护引用完整性。"],["逻辑设计 · SQL","示例假设 Store 已建且编号为整数。CREATE TABLE Orders (order_id INT PRIMARY KEY, store_id INT NOT NULL REFERENCES Store(store_id))。这是只展示履约关系的最简片段，完整订单还需顾客、日期、状态和总额。"],["物理设计 · Physical design","逻辑设计确定表、字段和约束。物理设计再考虑索引和存储，例如为按店查单建立索引。Revision 把这一小项标为非考试重点，了解区别即可。"]],"q":["Where should the foreign key for fulfilment be placed and why?","写出表名、字段名、引用目标和数量关系。","Store_id belongs in Order as a non-null foreign key referencing Store. Multiple orders can refer to the same store."],"mini":["要记录购买时的单价，放在哪儿？","Order_Product","Store_Product","只放 Product","这次交易的价格由订单明细记录。商品现价可能变动。"]},{"k":"09","en":"Class Diagram","src":["Reasons for studying class diagrams","Recap: ER Model vs Class Diagram","Core components of a UML Class Class name, Attributes, Operations (Methods)","Main classtoclass relationships Association, Aggregation (weak wholepart), Composition (strong wholepart), Generalisation (Inheritance)","Multiplicity notation and examples","Steps to draw a class diagram","Practical revision questions for salessystem class diagram"],"title":"对象除了保存数据还能做什么","story":"订单能确认、取消，也能按明细计算总额。把这些行为交给哪个对象，是类图要说明的问题。","body":[["目的 · Class diagram","类图表示系统的静态结构，包括对象有哪些属性、能做什么、彼此有什么关系。它帮助分配职责。"],["对照 ERD · Data vs behaviour","ERD 关注存哪些记录及如何关联。类图还写行为，例如 Order.calculateTotal()。不要把全部数据库字段照搬成方法。"],["类的三格 · Class","顶格为类名 Order，中格为属性如 orderDate: Date，下格为操作如 cancel(): void。加号表示 public，减号表示 private。"],["四种关系 · Relationships","Association 表示普通关联。Aggregation 是弱整体与部分，空心菱形。Composition 是强拥有，实心菱形，两种菱形都靠整体。Generalisation 是一种类型继承另一类型，空心三角指向父类。"],["多重性 · Multiplicity","固定一位顾客，可以有零到多笔订单，就把 0..* 写在 Order 端。每单恰好一位顾客，在 Customer 端写 1。1..* 表示至少一个。"],["作图步骤 · Tut 08","从名词找类，把描述性信息放进属性，从动词找操作。给每条关联标角色或名称和多重性，再检查所有权与生命周期。"],["销售案例 · Revision","OrderItem 保存 quantity 和 unitPrice。若明细只属于一单且随订单删除，可用组合，实心菱形靠 Order。Product 是可独立存在的商品。"]],"q":["Why is OrderItem useful in a sales system?","说明两个对象之间存在交易专属属性。","OrderItem stores the quantity and unit price of a particular product in an order, preserving the price at purchase."],"mini":["一条明细只能属于一张订单并随其消失，实心菱形靠哪端？","Order","OrderItem","Product","实心菱形标整体。明细是整体拥有的部分。"]},{"k":"10","en":"Data Normalisation","src":["Purpose and benefits of normalisation","Problems of poorlydesigned tables: data redundancy","Three database anomalies: Insertion anomaly, Update anomaly, Deletion anomaly","Normalisation workflow: UNF → 1NF → 2NF → 3NF UNF (Unnormalised Form): repeating groups 1NF: remove repeating groups 2NF: remove partial functional dependencies 3NF: remove transitive dependencies","Functional dependency concept","Stepbystep normalisation practical examples"],"title":"为什么一张大表越用越乱","story":"把订单日期、商品名和供应商名称全部抄进每一行，今天看得方便，明天改一个供应商名字就要改很多行。","body":[["目的 · Normalisation","规范化根据依赖关系拆表，让同一事实有明确的保存位置，减少重复与不一致。"],["冗余 · Redundancy","同一订单买三件不同商品，日期抄三次。重复的外键可以表达关联，重复保存同一名称和地址才更值得检查。"],["三种异常 · Anomalies","Insertion 没订单就不能先存新供应商。Update 改名时漏掉部分行。Deletion 删掉最后一笔订单也丢了唯一的供应商资料。"],["拆表顺序 · UNF to 3NF","UNF 有重复组。1NF 让每格取单值。2NF 消除非主属性对候选键的部分依赖。3NF 在本题继续移除非键字段之间造成的传递依赖。"],["函数依赖 · Functional dependency","X → Y 表示 X 相同就必须有相同的 Y。若键为 (OrderID, ProductCode)，OrderDate 只依赖 OrderID，Quantity 要靠整组键。这是假设每单每种商品只有一行。"],["动手拆表 · Tut 09","先拆 Orders、Order_Items、Products，再把 SupplierID 决定的 SupplierName 移入 Suppliers。Tut 09 依老师示范把 UnitPrice 作为商品属性。Tut 07 明确要求成交时价格，应放订单明细。依据题干判断依赖。"]],"q":["Why does OrderDate violate 2NF in the original order-line table?","写复合键、决定因素、依赖类型和拆分结果。","OrderDate depends only on OrderID, part of the composite key. Move it to Orders to remove the partial dependency."],"mini":["ProductCode 决定 SupplierID，SupplierID 决定 SupplierName。拆供应商表主要解决什么？","传递依赖","重复组","并行处理","供应商名称通过供应商编号间接依赖商品编号。"]},{"k":"11","en":"Activity Diagram ","src":["Reasons for studying activity diagrams","Role within SDLC (requirements, design, testing, stakeholder communication)","Core notation symbols Initial node, Action, Control flow, Decisionmerge node, Forkjoin (parallel processing), Swimlanes (partitions), Final node","Businessprocess examples (ecommerce purchase, order fulfilment)","Stepbystep procedure for building activity diagrams."],"title":"缺货后，流程走到哪里","story":"库存、订单和商品都定义好了。现在把顾客点击 Buy Now 后的成功、缺货和付款失败三条路径分别走一遍。","body":[["用途 · Activity diagram","活动图回答下一步做什么、满足什么条件才继续、哪几件事能同时进行。流程跨部门时用泳道标出责任人。"],["开发中的作用 · SDLC","需求阶段跟用户确认业务流程，设计阶段分配责任，测试阶段把每条可达路径写成用例。缺货路径要验证没有扣款。"],["符号 · Notation","实心圆开始，圆角框写动作，带箭头的线表示控制流。菱形 decision 按条件分流，merge 合并备选路径。粗条 fork 并行拆分，join 等待并行分支完成。泳道区分责任，双圈黑点结束活动。"],["电商案例 · Fulfilment","先查库，缺货就提示并结束。有货才付款，失败提示，成功扣库存、保存订单、显示确认。若题目允许，备货与发送通知可以并行。"],["作图检查 · Tut 10","从触发动作开始，列动作、决定点和分支条件，把动作放进相应泳道。逐条检查是否能走到终点，有无失败后仍然扣款的错误路径。"]],"q":["Distinguish a merge node from a join node.","先判断上游路径互斥还是并行。","A merge continues after an alternative path arrives. A join normally waits for all required parallel paths."],"mini":["付款成功和失败只能发生其一，用哪个符号分开？","Decision","Fork","Join","互斥路径用菱形并标条件。Fork 会启动并行路径。"]},{"k":"12","en":"Sequence Diagram (SD)","src":["Reasons for studying sequence diagrams","Concept: timeordered message exchanges between actors & system objects","Notation components Actor, Object, Lifeline, Activation bar, Messages (synchronous / asynchronous / return) Combined fragments: alt (alternatives), loop, opt (optional)","Stepbystep development workflow for SD","Full ecommerce purchase scenario example","Working together: Activity Diagram paired with Sequence Diagram"],"title":"谁给谁发消息","story":"上一节的“检查库存”只有一个动作。现在把它展开，看看谁发起请求、谁查库、谁把结果显示给顾客。","body":[["用途 · Sequence diagram","顺序图用一次具体场景检查对象职责。若流程里有查库，图上就应能找到发出查询和接收结果的对象。"],["时间方向 · Interaction","参与者横向排列，时间从上到下。每条消息先找发送者和接收者。Customer 通过 UI 提交，Server 处理业务，Database 返回数据。"],["符号与消息 · Notation","Actor 与对象各有生命线，细长激活条表示执行。同步调用用实心箭头并等待，异步用开放箭头，返回消息常用虚线。alt 表示备选路径，opt 表示可选片段，loop 表示重复。"],["作图顺序 · Steps","写出参与者，向下画生命线，按题干连接消息。给判断加方括号条件，最后检查每条返回消息是否回到调用方。"],["下单示例 · Tut 11","逐件查库放进 loop。外层 alt 分缺货与有货，只有有货才调用支付网关。内层 alt 分付款失败与获批，获批后才更新库存、创建订单并返回编号。"],["两张图一起读 · Comparison","活动图的“检查库存”在顺序图里展开为 Server 请求 Database 和结果返回。决策点对应 alt 的条件。最后检查两张图中的缺货路径都没有发起付款。"]],"q":["How would you translate the stock check into a sequence diagram?","给出一条请求、一个返回和一个条件分支。","The server queries the database for stock and receives the result. An alt fragment separates the out-of-stock path from the payment path."],"mini":["每件商品都必须检查一次库存，用哪种组合片段？","loop","opt","alt","重复动作放入 loop。整门课最后可以用同一订单核对需求、数据、流程和消息。"]}]
 const crTotal=courseData.reduce((v,c)=>v+c.body.length,0)
 const crIdx=courseData.map((d,i)=>questions.length+i)
@@ -890,5 +1203,6 @@ if(location.hash==='#conceptual'||location.hash==='#logical'||location.hash==='#
  db.steps[db.n]=lessons[db.n].steps.length-1
 }
 
+rvLoad()
 render()
 </script></body></html>
