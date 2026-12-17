@@ -111,7 +111,7 @@ dialog.zoomLesson{max-width:min(96vw,1280px);max-height:95dvh;overflow:auto}
 .fullText .passTitle:first-child{margin-top:0}.fullText p{margin:0}.passItem{display:flex;gap:11px;align-items:baseline}.passItem>b{font:600 13px/23px Arial;flex:none;width:23px;border-radius:7px;color:#5848af;background:#eeeafd;text-align:center}
 .fullText .passLine,.fullText .passItem{padding:7px 9px;border-radius:8px}
 .fullText .note{background:#f5f6fb;margin:7px 0;padding:12px}
-.fullText .currentRule{background:#f0ecff;box-shadow:inset 3px 0 #735cdb;color:#3e348b}
+
 .readPane .fullText{font-size:15px;line-height:1.54}.readPane .passItem{gap:7px}
 .readPane .passTitle{font-size:16px}.readPane .passItem,.readPane .passLine{padding:8px}
 .questionCard{padding:0 20px 14px;margin-top:14px;min-width:0}.questionCard:not([open]){padding-bottom:0}
@@ -127,6 +127,25 @@ dialog.zoomLesson{max-width:min(96vw,1280px);max-height:95dvh;overflow:auto}
 .sourceEntry dl div{display:grid;grid-template-columns:43% 1fr;gap:6px}.sourceEntry dt,.sourceEntry dd{margin:0;min-width:0}.sourceEntry dt{font-weight:600;color:#626986}.sourceEntry dd{font-weight:500}
 @media(max-width:1000px){.work .readTabs button{padding:5px 7px;font-size:13px}.work .tutor .readBar>.flat{padding-inline:2px}}
 @media(max-width:760px){.readPane{flex:0 0 auto;max-height:51dvh}.questionCard{padding-inline:12px}.arena .bar.tools{gap:4px;flex-wrap:wrap}.arena .bar.tools .row{gap:3px}.arena .tools button{padding:4px 6px;font-size:12px}.fullText{font-size:15px}.questionCard>summary{font-size:15px}.readingDialog h2{font-size:16px}}
+
+
+.work .reasoning{gap:12px;min-width:0;padding:15px 18px}
+.reasoning h3{font-size:13px;line-height:1.4;margin:0 0 5px;font-weight:700;letter-spacing:.035em;color:#646c85}
+.lessonClip p{font:17px/1.46 Georgia,serif;color:#242944;margin:0;overflow-wrap:anywhere}
+.lessonClip p+p{margin-top:3px}
+.lessonClip small{font:600 11px Arial;color:#747891;margin-right:7px}
+.lessonClip mark,.fullText mark{background:#ffedb2;color:#533202;font-weight:650;padding:1px 0;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.deduce,.drawRule{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.deduce{border-top:1px solid #e7e7f0;padding-top:9px}
+.deduce h3{color:#167467}.drawRule h3{color:#5841c4}
+.reasoning .deduce p,.reasoning .drawRule p{margin:0}
+.drawRule{padding:10px 12px;border-radius:10px;background:#f3f1ff;color:#383569}
+.work .quickThink{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;text-align:left;color:#5542ad;white-space:normal;font-size:14px;padding:7px 10px;line-height:1.45}
+.work .quickThink span{font-size:16px}
+@media(min-width:1001px){.shell .work:has(.reasoning),.shell .work:has(.reading){grid-template-columns:minmax(0,1fr) clamp(335px,32vw,450px)}}
+@media(min-width:761px) and (max-height:810px){.work .reasoning{gap:8px;padding:12px 14px}.reasoning h3{margin-bottom:3px}.deduce,.drawRule{font-size:14px;line-height:1.45}.lessonClip p{font-size:16px;line-height:1.36}.deduce{padding-top:6px}.drawRule{padding:8px 10px}.work .quickThink{padding:5px 8px;font-size:13px}}
+@media(min-width:761px) and (max-width:1100px){.work .reasoning{padding:10px;gap:7px}.lessonClip p{font-size:15px}.work .reasoning .deduce,.work .reasoning .drawRule{font-size:14px}.reasoning .drawRule{padding:7px 8px}}
+@media(max-width:760px){.work .reasoning{padding:12px 14px;gap:10px}.lessonClip p{font-size:16px}}
 
 </style></head><body><header id="head"></header><main id="main"></main><dialog id="dlg"></dialog>
 <script>
@@ -172,7 +191,7 @@ let chosen=-1,placed=[],result=''
 const cues=[[["two actors","顾客和管理员都在系统框外。","谁能手动改库存？","System Administrator。手动改库存和订单触发的自动更新分开画。"],["add items","从顾客连到登录、浏览、加购。","浏览和加购之间要连线吗？","老师分别从 Customer 连过去，没有用箭头表示时间先后。"],["Remove Items from Cart","这两项出现在老师答案中，题干没有逐项列出。","这条虚线能当通用规则吗？","只记作本图的画法。Topic 07 第 46 页规定，extend 从扩展用例指向基础用例。题干没有指定这两个动作谁扩展谁。"],["two subactions","提交订单必须完成付款和更新库存。","付款要从顾客再拉一条线吗？","原图中付款只接到 Submit Order 的虚线。"],["modify inventory records","最后补上管理员可以单独发起的功能。","为什么有两个库存椭圆？","自动更新由提交订单触发，手动修改由管理员发起。老师把它们画成两个功能。"]],[["unique customer ID","从左上角 Customer 学会画一个完整的实体框。","竖线要穿过最上面的名称吗？","不用。竖线从名称下方开始，一直延伸到底。普通属性之间不用逐行画横线。"],["many orders","右上画 Order，先连顾客与订单。","为什么这里写 Total_amount？","老师原图重复了这一行。文字属性表另列了 totalAmount。两处有出入，别把重复字段记成规则。"],["many products","左下放 Product，和右上的 Order 相连。","概念图这里要加明细表吗？","概念原图直接连接 Product 和 Order。逻辑图才在中间加入 Order_Product。"],["store ID","现在画右下角的门店，先把字段放对。","地址属于门店还是顾客？","门店写 Address。顾客的 Shipping_address 是收货地址。"],["many stores","门店和商品，两边都可能有多个。","题目单独问关系表怎么办？","按老师关系表写齐四行，包括 ORDER、Fulfilled By、STORE、M:1。点老师参考答案里的「原文与表格」可查。"]],[["orders","先把四个实体放在两侧，中间留空。","哪两个框的位置最容易搞反？","左下 Product、右下 Store。老师的概念图和逻辑图都按这个位置画。"],["one customer","对照右上角 Order 的键区。","若单独问外键，怎么答？","按老师文字表，Order 的主键是 orderID，customerID 和 storeID 是外键。图中没有画出 storeID。"],["unit price","中间上方放 Order_Product，存每单每种商品的数量与单价。","为什么不能只写 Product_id？","同一种商品能出现在不同订单里，老师用 Order_id 和 Product_id 一起确定这一行。"],["stock level","商品分开存放，先确定这条库存记录描述哪一种商品。","库存和订购数量都叫 Quantity，怎么区分？","看表名。Order_Product 表示订单里买了几件，Store_Product 表示门店里存了几件。"],["each store","一条库存记录还要指明是哪家店。","题干里的门店履约呢？","老师图中没有这条线，文字表另列了 ORDER 与 STORE 的关系。需要列全关系时按题干核对。"]],[["places","从顾客到订单，先看类的分格和关联。","ER 图里省掉的动词，这里也省吗？","Tut 08 原图写了动词和多重性，按类图的画法保留。"],["contains","一笔订单至少有一条明细。","为什么菱形靠上？","看谁是整体。这里 Order 是整体，OrderItem 是它的组成部分。"],["referenced by","商品在左侧，向右指向订单明细。","商品和明细之间有菱形吗？","没有。这里是带箭头的实线，实心菱形只在订单和明细之间。"],["has","订单右下方是 PaymentDetail。","付款金额和付款操作放同一格吗？","amount 在属性格，authorize() 在方法格。"],["OrderStatus","看看 Order 中 status 的类型，确定它允许哪些值。","uses 旁边需要写 1 吗？","此处说明 Order 使用这种状态类型。老师图中没有在 uses 两端写多重性。"],["PaymentStatus","还剩付款状态。核对它和订单状态有哪些不同。","两个状态框为什么要分开？","订单取消是 CANCELLED，付款退款是 REFUNDED。两个状态类型各有一组取值。"]],[["repeating","找出 101 订单里随商品而变的字段。","同一订单有两行，订单号算重复组吗？","订单号标识整笔订单。老师把它放入不重复组。"],["composite primary key","每行对应一笔订单中的一种商品。","只用 ProductCode 可以吗？","不可以。BILLY-01 同时出现在 101 和 102。"],["partial dependencies","分别检查依赖订单号、商品编码或两者的字段。","SupplierName 去哪里了？","老师的依赖分析提到 SupplierName，Task 3 的拆表清单没有列出它。下一步将它放入 Suppliers。"],["final relational schema","按老师 Task 5 的顺序核对四张表。","两处单价一定要重复吗？","这是本题答案的写法。原文没有解释两处单价的区别，不要把它当作所有 3NF 题的固定要求。"]],[
 ['clicks','顾客点击立即购买，应用收到结账资料。','从哪里开始画？','这道题从 Buy Now 开始。把黑点放在顾客泳道，先画触发动作。题干没有要求之前的登录过程。'],
 ['queries','应用向数据库查询可用库存。','动作放在哪条泳道？','按执行者分。应用发起请求，数据库查库存。跨泳道的箭头说明控制流交给下一位执行者。'],
-['If','若缺货，显示缺货提示并结束。','为什么菱形的一条线通向终点？','stop 说明缺货是终止路径。沿缺货出口走一遍，不能再碰到付款。'],
+['If','若缺货，显示缺货提示并结束。','为什么菱形的一条线通向终点？','题目缺货路径只给了错误提示，本示范在这里结束。沿缺货出口走一遍，不能再碰到付款。'],
 ['Otherwise','有货才扣款，失败则显示支付错误并结束。','两个判断可以并行吗？','库存检查先决定能否付款。它们有先后依赖，不能用表示并行的粗线来分叉。'],
 ['After successful payment','付款成功后，扣减库存、保存订单并显示确认。','从哪个出口连接扣库存？','只有 Paid? 的 Yes 出口。检查整张图，拿手指分别走缺货、付款失败和成功三条路。']
 ],[
@@ -185,55 +204,82 @@ const cues=[[["two actors","顾客和管理员都在系统框外。","谁能手�
 cues[6][0][0]='submits'
 const sourceQuestions={"05b":[[13,"heading","Overview"],[14,"p","Scenario (Fictious): IKEA intends to develop a Straight-Forward-Shopping mobile app (SFS-app), with usability comparable to WhatsApp."],[15,"p","A typical purchase flow works as follows: customers must log in prior to performing any shopping-related operations. They then browse product catalogues and add selected items to their shopping cart. Next, customers proceed to submit an order; this process encompasses two sub-actions: completing payment and updating product stock levels. In parallel, system administrators are permitted to modify inventory records when necessary."],[16,"p","Note: This case study is intended for practice exercises on UML Use Case Diagrams so that you can learn how these diagrams work during the design phase of the SDLC."],[18,"heading","Background"],[19,"p","The SFS-app is a mobile shopping application designed for simplicity and ease of use. The system involves two primary actors:"],[20,"p","Customers - who browse products and make purchases"],[21,"p","System Administrators - who manage inventory"],[22,"p","The key business processes include:"],[23,"p","Customer login/authentication"],[24,"p","Product browsing and catalogue viewing"],[25,"p","Shopping cart management"],[26,"p","Order placement with payment processing"],[27,"p","Inventory management by administrators"],[29,"heading","Tasks"],[30,"p","Identify Actors: Identify all the actors that interact with the SFS-app system."],[31,"p","Identify Use Cases: Identify the main use cases (functional requirements) of the system. Consider:"],[32,"p","What can the Customer do?"],[33,"p","What can the System Administrator do?"],[34,"p","What functions are essential to the shopping flow?"],[35,"p","Define Relationships"],[36,"p","Determine the include relationships (mandatory sub-functions)"],[37,"p","Determine the extend relationships (optional/conditional functions)"],[38,"p","Identify generalization relationships between actors (if any)"],[39,"p","Task 1: Draw the Use Case Diagram"],[40,"p","Use a tool of your choice (draw.io, Lucidchart, or any UML tool)"],[41,"p","Note: you may use pen and paper to draw the diagram as you may be asked to draw such diagram in the final examination."],[43,"p","If you picked the draw.io and want a short 3-minute tutorial:"],[44,"p","https://www.youtube.com/watch?v=y3g8BR1wo4c"],[45,"p","Export the diagram as JPEG/PNG"]],"07":[[8,"heading","Scenario: HOME-X Sales and Order Processing System"],[9,"p","HOME-X is an online company which sells furniture and household goods.  It now wants to design a simple database to manage its sales operations. The system must track information about customers, products, stores, and orders. Read the following business rules carefully and complete the tasks below."],[11,"heading","Business Rules:"],[12,"item","A customer has a unique customer ID, a full name, an email address, a phone number, and a shipping address."],[13,"item","A product has a unique product number (e.g., 123.456.78), a name, a category (e.g., \"Sofa,\" \"Table,\" \"Lamp\"), a price, and a weight."],[14,"item","A store has a unique store ID, a store name, a physical address, and a phone number."],[15,"item","A customer can place many orders, and each order is placed by exactly one customer. An order has a unique order ID, an order date, an order status (e.g., \"Pending,\" \"Shipped,\" \"Delivered,\" \"Cancelled\"), and a total amount."],[16,"item","An order can contain many products, and a product can appear in many orders. For each product on an order, the system must record the quantity ordered and the unit price at the time of order (since prices may change)."],[17,"item","Each order is fulfilled by exactly one store. A store can fulfill many orders."],[18,"item","Each store sells many products, and a product can be sold in many stores. The system must track the stock level of each product at each store."],[21,"heading","Your task"],[22,"p","Identify Entities and Attributes for the Conceptual ER model"],[23,"p","Identify Relationships and Cardinalities for the Conceptual ER model"],[25,"p","Task 1: Draw the Conceptual ER Diagram"],[26,"p","Use the Draw.io (https://app.diagrams.net/) (or any other tools you like) to draw the ER diagram."],[27,"p","Note: you may even use pen and paper to draw the ER diagram as you may need to draw this diagram in the final examination."],[29,"p","Task 2: Draw the Logical ER Diagram"]],"08":[[8,"heading","Overview"],[9,"p","Based on the IKEA Straight-Forward-Shopping mobile app (SFS-app) case study from the topic of UML Use Case in lecture, you will now create a Use Class Diagram to describe the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects"],[10,"heading","Tasks:"],[11,"p","Drawing the Class Diagram"],[12,"p","Identify classes."],[13,"p","Determine the core attributes and methods of each Class."],[14,"p","Determine the relationships and multiplicity constraints among entities."],[15,"p","Use a tool of your choice (draw.io)."],[16,"p","Export the Diagram as Jpeg."]],"09":[[9,"heading","1. The Scenario: IKEA \"Billy\" Bookcase Sales"],[10,"p","Scenario (Fictious): IKEA store sales management system. IKEA wants to track its sales orders. Currently, they use a single, massive spreadsheet to record transactions. A single order can contain multiple products, and each product comes from a specific supplier."],[11,"p","Here is a sample of the current spreadsheet data (one row represents a line item on an order):"],[12,"table",[["OrderID","OrderDate","CustomerName","CustomerAddress","ProductCode","ProductName","Quantity","UnitPrice","SupplierID","SupplierName"],["101","2026-08-15","Alice Johnson","12 Oak St, NYC","BILLY-01","Billy Bookcase","2","79.99","SUP-1","SwedWood AB"],["101","2026-08-15","Alice Johnson","12 Oak St, NYC","KALLAX-02","Kallax Shelf","1","49.99","SUP-2","Baltic Pine Co"],["102","2026-08-15","Bob Smith","5 Pine Rd, LA","BILLY-01","Billy Bookcase","1","79.99","SUP-1","SwedWood AB"],["103","2026-08-16","Carol White","99 Elm Ave, CHI","MALM-03","Malm Desk","3","199.99","SUP-3","EuroFurnish SA"]]],[14,"heading","Tasks"],[15,"heading","Identify the Unnormalized Form (UNF)"],[16,"p","The spreadsheet repeats customer and supplier data for every product purchased."],[17,"p","Identify the repeating and non-repeating group."],[18,"p","Look at a single OrderID (e.g., 101). Which attributes appear multiple times for that single order?"],[19,"p","In database terms, this is a repeating group. Write down the repeating group and the non-repeating (atomic) attributes."],[21,"heading","Transform the UNF table into 1NF."],[22,"p","The Rule of 1NF:"],[23,"p","Eliminate repeating groups by putting each value in its own row."],[24,"p","Define a primary key (a unique identifier for each row)."],[25,"p","Create a new table structure where each cell has a single value."],[26,"p","Identify the composite primary key for this new table"],[28,"heading","Convert 1NF into Second Normal Form (2NF)"],[30,"p","For all 1NF table(s), remove partial dependencies. This means every non-key column must depend on the entire composite primary key, not just part of it."],[31,"p","Create separate tables to eliminate the partial dependencies."],[33,"heading","Convert 2NF into Third Normal Form (3NF)"],[35,"p","For all 2NF table(s), remove transitive dependencies. This means non-key columns cannot depend on other non-key columns."],[36,"p","Remove the transitive dependency by creating a new table for suppliers."],[38,"heading","Task 1: Show the Final Relational Schema (All tables in 3NF)"],[39,"p","Show all fully normalized (3NF) tables together with their structure."]],"10":[[8,"heading","Overview"],[9,"p","Recall the fictitious case: IKEA plans to build the Straight-Forward-Shopping mobile app (SFS-app), targeting usability on par with WhatsApp. A summary of the customer-purchase system process is provided below:"],[11,"note","Customer Purchase workflow: Customers log in to carry out shopping-related operations. They browse product catalogues, select items, and proceed to submit an order. Once payment is completed, the system updates product stock levels. Where necessary, system administrators may also modify inventory records."],[13,"p","In addition, the IT team has also identified several IT resources, namely a database and a payment gateway to process order-related payments."],[15,"p","For this exercise, we will focus on the activities of the proposed system. UML activity diagrams are well-suited for modelling activities and workflows, including sequential and concurrent processes as well as decision points."],[17,"p","Based on the customer purchase workflow outlined above, the following core actions have been identified:"],[18,"p","Select Product, Enter Payment Details, Check Stock Availability, Process Payment, Deduct Inventory, Generate Order, Display Order Confirmation, Display Error (out-of-stock), and Restore Stock."],[20,"heading","The workflow of customer purchase are:"],[21,"p","Customer: [Clicks \"Buy Now\"]"],[22,"p","SFS-app UI: [Submit order & make payment]"],[23,"p","SFS-app: [Check stock]"],[24,"p","DATABASE: [Query stock]"],[25,"p","DATABASE -> SFS-app: [Return stock]"],[26,"p","Decision: Stock available? (App)"],[27,"p","If No -> SFS-app -> UI -> Customer: [Show \"Out of Stock\"]"],[28,"p","If Yes -> SFS-app -> Pay: [Charge payment]"],[30,"p","Pay: [Process charge]"],[31,"p","Pay -> SFS-app: [Return result]"],[32,"p","Decision: Payment successful? (App)"],[33,"p","If No -> SFS-app -> SFS-app UI -> Customer: [Show \"Payment error\"]"],[34,"p","If Yes -> SFS-app -> DATABASE: [Deduct inventory & Insert order]"],[35,"p","DATABASE -> SFS-app: [Success]"],[36,"p","App -> SFS-app UI -> Customer: [Show order confirmation]"],[38,"heading","Tasks:"],[40,"p","Draw the Activity Diagram"],[41,"p","Use a tool of your choice (draw.io)."],[42,"p","Export the Diagram as Jpeg."]],"11":[[8,"heading","Overview"],[9,"p","Recall the fictitious case: IKEA plans to build the Straight-Forward-Shopping mobile app (SFS-app), targeting usability on par with WhatsApp. A summary of the customer-purchase system process is provided below:"],[11,"note","Customer Purchase workflow: Customers log in to carry out shopping-related operations. They browse product catalogues, select items, and proceed to submit an order. Once payment is completed, the system updates product stock levels. Where necessary, system administrators may also modify inventory records."],[13,"p","In our previous exercise, we identified the system’s activities using a UML Activity Diagram. For today’s exercise, we shift our focus to workflow sequencing and message exchange among objects. We will use UML Sequence Diagrams."],[15,"p","A sequence diagram is a behavioural UML diagram that illustrates object-to-object interactions across time. It captures the ordering of messages exchanged between participants (objects or actors) to realise a single scenario or use-case flow."],[17,"p","After studying the detail of the customer purchase process, some key actor, objects, actions, message exchanges and conditions have been identified as follows:"],[19,"p","Actor: Customer"],[20,"p","Objects: SFS-app UI, Application Server, Database, Payment Gateway"],[22,"heading","Sequence of Actions and message exchange between Objects:"],[25,"table",[["Action Sequence","Sending_Object","Receiving_Object","Message"],["1","Customer","Web/Mobile UI","Clicks \"Buy Now\" (cart + payment info)"],["2","Web/Mobile UI","Application Server","POST /checkout (payload)"],["3","Application Server","Database","Check stock for each product"],["4","Database","Application Server","Stock available / not available"],["5","Application Server","Web/Mobile UI","Conflict (item unavailable)"],["6","Web/Mobile UI","Customer","Show \"Out of Stock\" message"],["7","Application Server","Payment Gateway","Charge payment (amount, payment token)"],["8","Payment Gateway","Application Server","Timeout (Payment Fails)"],["9","Application Server","Web/Mobile UI","Payment Failed"],["10","Web/Mobile UI","Customer","Show \"Payment error\""],["11","Payment Gateway","Application Server","OK (transaction_id) (Payment Succeeds)"],["12","Application Server","Database","Deduct inventory (UPDATE stock)"],["13","Application Server","Database","Insert order record (status='COMPLETED')"],["14","Database","Application Server","Order ID"],["15","Application Server","Web/Mobile UI","Created (order_id)"],["16","Web/Mobile UI","Customer","Order confirmed with order number"]]],[27,"heading","Conditions to be handled:"],[28,"p","Check Stock availability:"],[29,"p","If “Out of Stock”"],[30,"p","If “Stock Ok”"],[31,"p","Check Payment"],[32,"p","If “Payment Failed”"],[33,"p","If “Payment Ok”"],[35,"heading","Tasks:"],[37,"p","Draw the Sequence Diagram"],[38,"p","Use a tool of your choice (draw.io)."],[39,"p","Export the Diagram as Jpeg and put in into your submission."]]};
 let reading=false
-const matches=[
- [[19,20,21],[15,23,24,25],[25],[15,26],[21,27]],
- [[12],[15],[13,16],[14],[18]],
- [[9],[15],[16],[18],[18]],
- [[12,13,14],[14],[14],[14],[13],[13]],
- [[15,16,17,18,19],[21,22,23,24,25,26],[28,30,31],[33,35,36,38,39]],
- [[21,22],[23,24,25],[26,27],[28,30,31,32,33],[34,35,36]],
- [[19,20,'25.1','25.2'],['25.3','25.4'],['25.5','25.6',29],['25.7','25.8','25.9','25.10',32],['25.11','25.12','25.13','25.14','25.15','25.16',33]]
-]
+const clues=[[[[["14",73,93,[[85,92]]],["19",86,125,[[106,124]]],["20",0,50,[[0,9]]],["21",0,44,[[0,21]]]],"题目要开发的是 App。问自己“谁在用它？”下面两行的主语就是两个参与者，IKEA 只是提出需求的公司。","画一个大框写 SFS-app System。框外画两个小人，分别写 Customer 和 System Administrator。",["为什么不画 IKEA？","题干没说 IKEA 以一个独立角色操作系统。找与系统直接交互的人或外部系统。"]],[[["15",42,116,[[52,63],[64,72]]]],"log in 是顾客的动作。prior to 说明购物前必须已登录，顾客登录一次后可以继续购物。","在框内画 Login 椭圆。从 Customer 画实线箭头指向它。这里先把登录当作购物前提。",["看到 must 就画 include 吗？","先问每次执行购物用例时，是否都要重新执行登录。这里只要求先登录，老师把 Login 单独画出来。"]],[[["15",117,199,[[127,133],[157,160]]]],"They 指上句的 customers。把动词和宾语配起来，得到“浏览目录”和“把商品加入购物车”两个功能。","在 Login 下方画 Browse Product Catalogues 和 Add Items to Shopping Cart。分别从顾客连过去。",["then 要不要画成箭头？","then 说明动作先后。用例图表达谁能用哪些功能，所以两个椭圆都连顾客。"]],[[["15",200,243,[[206,215],[227,242]]]],"谁做什么？主语是顾客，动作是提交订单。这里的 Next 只交代流程顺序。","新增 Submit Order 椭圆，从 Customer 画实线箭头指向它。下一步再读分号后面的内容。",["要从加购连到下单吗？","这句话没有说下单过程中要再执行加购。仅凭 Next 不能画 include。"]],[[["15",244,339,[[257,284],[297,304],[326,338]]]],"this process 指上句的下单。encompasses 意思是“包含”，冒号后列出两个必做动作，因此用 «include»。","右侧画 Complete Payment 和 Update Product Stock Levels。两条虚线箭头都从 Submit Order 出发，分别指向它们，线上标 «include»。",["怎么判断箭头方向？","把它读成“下单包含付款”。起点是下单，箭头指向被包含的付款。库存更新同理。"]],[[["15",340,432,[[353,374],[392,416]]]],"主语换成了管理员。这是他可以主动做的事。when necessary 表示按需操作，没说它要插入下单过程。","在下方画 Modify Inventory Records，从 System Administrator 画实线箭头。和下单时的自动库存更新分开。",["为什么这里不用 extend？","题干没有指定一个正在执行的基础用例，管理员可以单独修改库存。"]],[[["25",0,24,[[14,24]]],["37",0,67,[[14,20]]]],"management 可以让你想到移除商品。题目要求找 extend，却没指定哪两个功能相连，也没提查看历史订单。下面是老师的补充。","核对老师图时，补 Remove Items from Cart 和 View Order History，都连顾客。参考图另画了从加购指向移除的 «extend» 虚线。",["换题能直接照搬吗？","不能。课件第 46 页说 extend 从可选的扩展行为指向基础用例。新题先找出基础行为和触发条件，别凭先后顺序画。"]]],[[[["12",0,107,[[2,10],[17,35]]]],"customer 是要记录的对象。unique 表示编号能区分每位顾客，所以它是主键。后面列的都是顾客资料。","顶栏写 Customer。第二层左格写 PK，右格写带下划线的 Customer_id。横线下依次写 Name、Email、Phone、Shipping_address。",[]],[[["15",0,83,[[21,32],[62,82]]]],"先固定一位顾客，可以有很多订单。再固定一笔订单，只能找到一位顾客。所以“多”在订单端。","右上画 Order，按下一句填编号、日期、状态和总额。连接两个框，只在 Order 端画叉。总额按题干和老师的属性表填写。",[]],[[["16",0,76,[[21,34],[64,75]]]],"一笔订单可以含多种商品，同一商品又能进多笔订单。两个方向各有一个 many，说明两边都是多。","左下画 Product，按第 2 条填主键和属性。把它连到 Order，两端都画叉。概念图先保留这条直接关系。",[]],[[["14",0,84,[[2,7],[14,29]]]],"store 也有自己的编号。同名门店仍可用编号区分，所以要给它单独一个框。","在右下画 Store，左栏标 PK，右栏给 Store_id 加下划线。下方写 Store_Name、Address 和 Phone。",[]],[[["18",0,73,[[17,30],[61,72]]]],"先问一家店能卖几种商品，再问一种商品能在哪几家店卖。两个答案都是多，所以两个端点都要有叉。","连接 Store 和 Product，两端画叉。老师图共 3 条线。第 6 条门店履约另见老师的关系表，原图没画这条线。",[]]],[[[["9",145,225,[[185,194],[196,204],[206,212],[218,224]]]],"track information about 后面列的是要保存的四类对象。先沿用概念图里的实体，再处理它们之间的关系。","左侧放 Customer、Product，右侧放 Order、Store。写好各自的主键和属性，中间留空。",[]],[[["15",0,83,[[21,32],[62,82]]]],"每笔订单只要存一个顾客编号，就能查出它属于谁。同一编号可以在很多订单里出现，所以外键放在 Order。","在 Order 里加 Customer_id，按老师文字表标 FK。连接 Customer 和 Order，叉靠 Order。原图把这一行标成了 PK。",[]],[[["16",77,190,[[77,105],[134,150],[159,169]]]],"固定一个商品，换一笔订单，数量和成交价都可能变。要同时知道哪笔订单、哪件商品，才能确定这两个值。","中间画 Order_Product。Order_id 和 Product_id 分别标 PK,FK1 和 PK,FK2，下面写 Quantity、Price。连两侧实体，叉靠中间表。",[]],[[["18",74,142,[[100,111],[115,127]]]],"同一家店有很多商品，库存数得对应某一种商品。只用门店编号就分不清是哪种商品。","下方画 Store_Product。把 Store_id 和 Product_id 写进两行键栏，下面写 Quantity。先连 Product，叉靠中间表。",[]],[[["18",74,142,[[128,141]]]],"把商品固定下来，换一家店，库存也可能不同。因此每条库存记录还得指明门店，一家门店能有多条库存记录。","再从 Store 连到 Store_Product，叉靠中间表。核对 6 个框、5 条线。门店履约关系见文字表，老师图中未单画。",[]]],[[[["9",0,75,[[65,75]]],["14",0,72,[[32,44]]]],"本题沿用购物案例。顾客提交订单，所以先找 Customer 和 Order。老师允许顾客尚未下单，订单端的下限就取 0。","两个类各画三格，依次写类名、属性、方法。从 Customer 指向 Order，标 places。顾客端写 1，订单端写 0..*。",[]],[[["14",0,72,[[14,27]]]],"题目只要求判断关系。老师将一笔订单拆成多条明细，明细依附于订单，因而采用组合关系。","Order 下方画 OrderItem，写数量、单价和 getSubtotal() 等。实心菱形贴 Order，标 contains，两端是 1 和 1..*。",[]],[[["14",0,72,[[32,56]]]],"老师示例里，一条明细指向一种商品。同一种商品可能从未被购买，也可能被许多条明细引用。","左下画 Product，从它指向 OrderItem，标 referenced by。商品端写 1，明细端写 0..*。",[]],[[["13",0,56,[[19,41]]]],"付款要保存金额、方式和结果，也有授权、标记成功等动作。老师把这组资料和动作集中到 PaymentDetail。","右下画 PaymentDetail。金额放属性格，authorize() 放方法格。从 Order 指向它，标 has。两端按参考图写 1。",[]],[[["9",230,308,[[236,246]]]],"题目没列具体状态。老师给 Order 的 status 指定了有限的取值，因此用枚举来表示允许的订单状态。","右上画 «enumeration» OrderStatus，列 PENDING、CONFIRMED、CANCELLED、FAILED。从 Order 画 uses 箭头指向它。",[]],[[["13",0,56,[[19,29]]]],"老师的付款状态有退款，订单状态有取消，两组取值不同，付款需要独立的状态类型。","下方画 PaymentStatus 枚举，列 INITIATED、SUCCESS、FAILED、REFUNDED。从 PaymentDetail 画 uses 箭头指向它。",[]]],[[[["18",0,99,[[10,24],[62,76]]]],"只看订单 101 的两行。顾客和日期相同，商品编码和数量随明细变化。用这个办法区分整单信息和重复组。","按老师题目分两组。订单号、日期、顾客姓名和地址归整单，商品、数量、单价和供应商信息归重复组。",[]],[[["25",0,64,[[51,63]]],["26",0,53,[[13,34]]]],"单列 OrderID 在 101 重复，单列 ProductCode 也会跨订单重复。按样表把两列一起看，才能区分每一行。","一行写一笔订单中的一种商品，每格一个值。把 OrderID 和 ProductCode 一起标为复合主键。",[]],[[["30",0,50,[[29,49]]]],"只看 OrderID 就能确定日期，只看 ProductCode 就能确定商品名。这两列都只依赖复合键的一部分，数量则要两个编号。","按 Task 3 拆成 Orders、Products 和 Order_Items。日期跟订单，商品名跟商品，Quantity 放明细。",[]],[[["36",0,71,[[11,32],[61,70]]]],"ProductCode 能找到 SupplierID，SupplierID 又能找到 SupplierName。供应商名称经由另一个非键字段确定，构成传递依赖。","另建 Suppliers 存编号和名称，Products 保留 SupplierID。按 Task 5 核对四张表，老师在商品和明细里都列了 UnitPrice。",[]]],[[[["21",0,28,[[0,8],[19,26]]],["22",0,41,[[0,10]]]],"冒号前是执行者，方括号里是动作。先由顾客点击，接下来轮到界面接收订单，两步属于不同泳道。","在 Customer 泳道画实心起点和 Buy Now 圆角框。箭头跨到应用泳道，接提交订单动作。",[]],[[["23",0,22,[[10,21]]],["24",0,23,[[11,22]]],["25",0,35,[[22,34]]]],"Check 和 Query 都是动作。数据库先查出结果，应用拿到结果后才能决定走哪条路径。","应用泳道放 Check stock，数据库泳道放 Query stock，箭头回到应用的库存判断处。",[]],[[["26",0,32,[[10,26]]],["27",0,57,[[3,5],[43,55]]]],"问句能用 Yes 或 No 回答，说明要分支。No 对应缺货，顾客看到提示后本次购买结束。","在应用泳道画判断菱形。标 [No] 的箭头接缺货提示和终点，[Yes] 留给付款。",[]],[[["28",0,42,[[27,41]]],["32",0,35,[[10,29]]],["33",0,66,[[3,5]]]],"库存足够才发起扣款。网关返回结果后又有两种走法，因此还需要一个判断。","沿有货分支画付款，再画支付判断菱形。[No] 接错误提示和终点，[Yes] 接成功流程。",[]],[[["34",0,64,[[3,6],[32,48],[51,63]]],["36",0,56,[[37,55]]]],"Yes 指付款成功。两项写库动作由数据库执行，收到成功结果后顾客才看见确认。","从支付成功分支连到扣库存和保存订单，再接确认和终点。沿三条路径检查失败时没有写订单。",[]]],[[[["19",0,15,[[7,15]]],["20",0,66,[[9,19]]],["25.2.3",0,24,[[5,14]]]],"Actor 和 Objects 给出五个参与者。看表中前两行的发送方和接收方，顾客先点界面，界面再请求服务器。","横向排五条生命线。从上往下先画 Customer 到 UI，再画 UI 到 Server 的实线调用。",[]],[[["25.3.3",0,28,[[16,28]]],["25.4.3",0,31,[[6,31]]]],"第 3 行服务器询问数据库，第 4 行数据库返回结果。each product 提示查询针对每一件商品。","画 Server 到 Database 的调用和反向虚线返回。若要明确逐件重复，可用 loop 包住这两条消息。",[]],[[["25.5.3",0,27,[[10,26]]],["25.6.3",0,27,[[6,18]]]],"缺货和有货互斥。按表第 5、6 行，错误先回界面，再由界面通知顾客。","画外层 alt。上半标 [out of stock]，画 Server 到 UI 再到 Customer。用虚线分出下方有货分支。",[]],[[["25.7.3",0,38,[[0,14]]],["25.8.3",0,23,[[0,7]]],["32",0,19,[[4,18]]]],"第 7 行只在有货时发生。第 8 行的超时是付款失败的一种结果，因此付款判断放在有货分支内。","从 Server 向网关发起扣款。画内层 alt，失败分支按 8–10 行依次通知 Server、UI 和顾客。",[]],[[["25.11.3",0,38,[[4,18]]],["25.12.3",0,31,[[0,16]]],["25.13.3",0,40,[[0,19]]]],"第 11 行返回交易号才进入成功分支。数据库保存订单后返回的订单号，是顾客最后看见的编号。","在内层成功分支画 11–16。依次接网关返回、扣库存、存订单，再让订单号经 Server、UI 返回顾客。",[]]]];
+function passage(n,row){
+ const [id,r,c]=row.split('.').map(Number)
+ const value=sourceQuestions[lessons[n].tut].find(t=>t[0]===id)[2]
+ return r==null?value:value[r][c]
+}
+function emphasize(text,ranges,from=0,to=text.length){
+ let start=from,out=''
+ for(const [a,b] of ranges){
+  out+=esc(text.slice(start,a))+'<mark>'+esc(text.slice(a,b))+'</mark>';start=b
+ }
+ return out+esc(text.slice(start,to))
+}
+function extracts(n,k){
+ return clues[n][k][0].map(([id,a,b,marks])=>{
+  const text=passage(n,id), r=id.split('.')[1]
+  return '<p lang="en">'+(r?'<small>TABLE · '+r+'</small>':'')+emphasize(text,marks,a,b)+'</p>'
+ }).join('')
+}
+clues.forEach((steps,n)=>{
+ const prev=lessons[n].steps
+ lessons[n].steps=steps.map(([parts,why,draw,quiz],k)=>{
+  const sentence=parts.map(([id,a,b])=>passage(n,id).slice(a,b)).join(' … ')
+  if(quiz.length)cues[n][k]=['','',...quiz]
+  return [sentence,n===0?['系统和参与者','登录前提','浏览和加购','提交订单','必做子功能','手动库存管理','老师补充的功能'][k]:prev[k][1],draw]
+ })
+})
 function readMode(on){reading=on;render()}
-function locatePassage(){
- const panel=$('main').querySelector?.('.readPane')
- const target=panel?.querySelector('.currentRule')
- if(panel&&target)panel.scrollTop=Math.max(0,target.getBoundingClientRect().top-panel.getBoundingClientRect().top-42)
+function locatePassage(panel=$('main').querySelector?.('.readPane')){
+ const target=panel?.querySelector('mark')
+ if(panel&&target)panel.scrollTop=Math.max(0,target.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight*.26)
 }
 function question(n,k=-1){
- const code=lessons[n].tut,focus=matches[n][k]||[]
- const mark=(id)=>focus.includes(id)?' currentRule':''
+ const code=lessons[n].tut,focus=clues[n][k]?.[0]||[]
+ const words=(key,text)=>{
+  let match=focus.find(e=>e[0]===String(key))
+  return match?emphasize(text,match[3]):esc(text)
+ }
  const body=sourceQuestions[code].map(([id,type,v])=>{
   if(type==='table'){
    let [fields,...data]=v
-   return `<div class="sourceGrid" role="group" aria-label="${n===4?'订单原始数据':'消息顺序'}">${data.map((row,r)=>`<section class="sourceEntry${mark(id+'.'+(r+1))}"><dl>${row.map((item,j)=>`<div><dt>${esc(fields[j])}</dt><dd>${esc(item)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`
+   return `<div class="sourceGrid" role="group" aria-label="${n===4?'订单原始数据':'消息顺序'}">${data.map((row,r)=>`<section class="sourceEntry"><dl>${row.map((item,j)=>`<div><dt>${esc(fields[j])}</dt><dd>${words([id,r+1,j].join('.'),item)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`
   }
-  let value=esc(v)
-  if(type==='heading')return `<h4 class="passTitle${mark(id)}">${value}</h4>`
-  if(type==='item')return `<div class="passItem${mark(id)}"><b>${id-11}</b><p>${value}</p></div>`
-  return `<p class="passLine ${type}${mark(id)}">${value}</p>`
+  let value=words(id,v)
+  if(type==='heading')return `<h4 class="passTitle">${value}</h4>`
+  if(type==='item')return `<div class="passItem"><b>${id-11}</b><p>${value}</p></div>`
+  return `<p class="passLine ${type}">${value}</p>`
  }).join('')
  return `<article class="fullText" lang="en">${body}</article>`
 }
+
 function questionCard(n){
  return `<details open class="box questionCard"><summary><span class="tag">Tut ${lessons[n].tut}</span>完整题干<span class="readHint"></span></summary>${question(n)}</details>`
 }
-function whole(n){
+function whole(n,k=-1){
  const dialog=$('dlg')
  dialog.classList.add('readingDialog')
  dialog.onclose=()=>{if(!dialog.open){dialog.classList.remove('readingDialog');dialog.innerHTML=''}}
- pop('Tut '+lessons[n].tut+' · 完整题干',`<div class="readModal" tabindex="0">${question(n)}</div>`)
- dialog.scrollTop=0
+ pop('Tut '+lessons[n].tut+' · 完整题干',`<div class="readModal" tabindex="0">${question(n,k)}</div>`)
+ dialog.scrollTop=0;if(k>=0)locatePassage(dialog.querySelector(".readModal"))
 }
 
 
 function guide(n,k){
-let [en,title,desc]=lessons[n].steps[k],[key,cn,q,a]=cues[n][k]
-return `<section class="box tutor${reading?' reading':''}"><div class="bar readBar"><div class="readTabs">${btn('讲解 '+(k+1)+'/'+lessons[n].steps.length,'readMode(false)',reading?'':'on','aria-pressed="'+!reading+'"')}${btn('完整题干','readMode(true)',reading?'on':'','aria-pressed="'+reading+'"')}</div>${reading?btn(ic(12),'whole('+n+')','flat purple','title="放大题干" aria-label="放大题干"'):n<5&&k===lessons[n].steps.length-1?btn('考场怎么写','examTips('+n+')','flat purple'):''}</div>
-${reading?`<div class="readPane" tabindex="0">${question(n,k)}</div>`:`<p class="quote">${en.replace(key,'<mark>'+key+'</mark>')}</p>
-<div class="translation">${cn}</div>
-<div class="rule"><h3>${title}</h3><p>${desc}</p></div>
-<button class="think" onclick="pop('想一想',this.innerHTML+'<p class=tip>'+cues[${n}][${k}][3]+'</p>')"><small>想一想 · 点开看解析</small><b>${q}</b></button>`}</section>`}
+ const [parts,why,draw]=clues[n][k], end=k===lessons[n].steps.length-1
+ const quiz=cues[n][k][2],extra=n===0&&k===6
+ const origin=n===3?'题干要求 · 具体设计见老师答案':extra?'题干线索 · 具体功能见老师答案':n===6?'原题摘录 · 消息与条件':'原题摘录'
+ return `<section class="box tutor${reading?' reading':' reasoning'}">
+ <div class="bar readBar"><div class="readTabs">${btn('讲解 '+(k+1)+'/'+lessons[n].steps.length,'readMode(false)',reading?'':'on','aria-pressed="'+!reading+'"')}${btn('完整题干','readMode(true)',reading?'on':'','aria-pressed="'+reading+'"')}</div>${reading?btn(ic(12),'whole('+n+','+k+')','flat purple','title="放大题干" aria-label="放大题干"'):n<5&&end?btn('考场怎么写','examTips('+n+')','flat purple'):''}</div>
+ ${reading?`<div class="readPane" tabindex="0">${question(n,k)}</div>`:`<div class="lessonClip"><h3>${origin}</h3>${extracts(n,k)}</div>
+ <div class="deduce"><h3>怎么判断</h3><p>${esc(why)}</p></div>
+ <div class="drawRule"><h3>${extra?'老师的补充画法':n===4?'怎么写':'怎么画'}</h3><p>${esc(draw)}</p></div>
+ <button class="quickThink" onclick="pop('想一想',this.innerHTML+'<p class=tip>'+cues[${n}][${k}][3]+'</p>')"><b>${esc(quiz)}</b><span aria-hidden="true">＋</span></button>`}</section>`
+}
+
+
 const reasons=[["左上是使用购物功能的顾客。","两条 include 都从下单出发。","下单后必须完成付款。","管理员修改库存记录。"],["左上框记录顾客资料。","主键行左侧标 PK。","这里是 Product 的主键字段。","右下框有门店名称和地址。"],["上方关联表记录每笔订单的商品。","上方明细里，数量排在 Price 之前。","下方关联表记录门店库存。","Store_id 是复合主键的一部分，也是第一个外键。"],["有库存、有单价的是商品。","能确认和取消的是订单。","同时有数量和成交单价的是明细。","有支付方式和交易号的是付款详情。"],['同一订单下每种商品单独一行。','数量取决于订单和商品的组合。','日期只由订单编号决定。','供应商名通过供应商编号确定。'],
 ['付款之前先查库存。','第一个判断把缺货和可付款的路径分开。','库存充足才处理付款。','付款成功后保存订单。'],
 ['负责接收 UI 的下单请求并组织业务逻辑。','保存订单并返回订单号。','这个分支才会扣减库存。','服务器把创建成功的消息返回 UI。']]
@@ -364,20 +410,22 @@ if(n===0){
   rect(175,10,699,548,'#ffffffed',10,'#808aa5');label(525,38,'SFS-app System',20,700)
   person(227,'Customer',0);person(455,'System Administrator')
  })
- step(1,()=>{fromCustomer(76,76,'Login');fromCustomer(144,143,'Browse Product Catalogues');fromCustomer(214,149,'Add Items to Shopping Cart')})
- step(2,()=>{
+ step(1,()=>fromCustomer(76,76,'Login'))
+ step(2,()=>{fromCustomer(144,143,'Browse Product Catalogues');fromCustomer(214,149,'Add Items to Shopping Cart')})
+ step(3,()=>fromCustomer(318,95,'Submit Order',1))
+ step(4,()=>{
+  path('M442 306L498 290H585',true,true);path('M442 330L498 373H611',true,true)
+  label(544,279,'«include»',16,650);label(558,362,'«include»',16,650)
+  use(724,290,137,'Update Product Stock Levels');use(734,373,121,'Complete Payment',2)
+ })
+ step(5,()=>{path('M118 453L214 498',true);use(358,498,142,'Modify Inventory Records',3)})
+ step(6,()=>{
   path('M507 214H603',true,true);label(555,202,'«extend»',16,650)
   use(733,214,128,'Remove Items from Cart')
   path('M118 225L193 255H733V241',true)
   fromCustomer(403,121,'View Order History')
  })
- step(3,()=>{
-  fromCustomer(318,95,'Submit Order',1)
-  path('M442 306L498 290H585',true,true);path('M442 330L498 373H611',true,true)
-  label(544,279,'«include»',16,650);label(558,362,'«include»',16,650)
-  use(724,290,137,'Update Product Stock Levels');use(734,373,121,'Complete Payment',2)
- })
- step(4,()=>{path('M118 453L214 498',true);use(358,498,142,'Modify Inventory Records',3)})
+
 }
 if(n===1){
  view=k===0?'-67 -15 420 247':k===1?'0 -20 704 262':'0 0 704 456'
@@ -586,7 +634,7 @@ document.addEventListener('keydown',e=>{if(page||mode||$('dlg').open||$('largeRe
 function study(){let n=db.n,l=lessons[n],k=db.steps[n]||0,m=l.steps.length,[en,title,desc]=l.steps[k]
 return `<div class="shell"><aside class="side box"><h3 class="bar">课程目录 <small>7 节</small></h3>${lessons.map((a,i)=>`${i===5?'<hr>':''}${btn(ic(i+5)+'<div><b>'+a.cn+'</b><small>'+a.en+'</small></div>'+(db.done[i]?'<em>✓</em>':''),'choose('+i+')',n===i?'on':'')}`).join('')}</aside><section class="content"><div class="phone">${selectL(n,'choose(+this.value)')}</div>
 <div class="title bar"><div><div class="label">Tutorial ${l.tut}　 /　 ${n===4?'IKEA · SALES':n===1||n===2?'HOME-X':'IKEA · SFS-APP'}</div><h1>${l.cn}<span>${l.en}</span></h1></div><div class="switch">${['分步讲解','填空练习','纸上练习'].map((s,i)=>btn(s,`switchMode(${i})`,mode===i?'on':'')).join('')}</div></div>
-${mode===0?`<div class="work"><div class="box canvas"><div class="dots"><div class="bar tools"><small class="tag">${n===4?'拆表演示':n<4&&k===m-1?'教学完成图':'分步绘图'}</small><div class="row">${n<4?'<small class="inkKey">本步新增</small>':''}${btn(ic(13),'jump(0)','','title="重新开始" aria-label="重新开始"')}${btn(ic(12),`zoom(${n},${k})`,'','title="放大" aria-label="放大"')}</div></div><div class="fig">${diagram(n,k,false)}</div></div>
+${mode===0?`<div class="work"><div class="box canvas"><div class="dots"><div class="bar tools"><small class="tag">${n===4?'拆表演示':n<4&&k===m-1?'教学完成图':'分步绘图'}</small><div class="row">${n<4?'<small class="inkKey">'+(n===0&&k===6?'参考答案补充':'本步新增')+'</small>':''}${btn(ic(13),'jump(0)','','title="重新开始" aria-label="重新开始"')}${btn(ic(12),`zoom(${n},${k})`,'','title="放大" aria-label="放大"')}</div></div><div class="fig">${diagram(n,k,false)}</div></div>
 <div class="foot"><div class="steps">${l.steps.map((a,i)=>btn('',`jump(${i})`,i<=k?'filled':'',`title="第${i+1}步" aria-label="第${i+1}步"`)).join('')}</div><div class="bar"><b><span class="purple">${k+1}</span> / ${m} 步</b><div class="row">${k===m-1&&n<5?refBtn(n,'refEnd'):''}${btn('上一步',`jump(${k-1})`,'',k?'':'disabled')}${k<m-1?btn('下一步',`jump(${k+1})`,'primary'):btn('开始填空','switchMode(1)','primary')}</div></div></div></div>
 ${guide(n,k)}</div>${k===m-1?questionCard(n):''}`:mode===1?fill(n):independent(n)}
 ${mode===0&&k===m-1&&n>=5?`<div class="refNote">Tut ${l.tut} 只找到题目，以上为本站根据题干整理的示范。核对时请参考课件 ${l.ref}。</div>`:''}<div class="box legend bar"><div class="row"><b>符号速查</b>${n<5&&reveal&&mode===2?btn('考场怎么写','examTips('+n+')','on'):''}${legend[n].split(';').map((s,i)=>btn(s.split('|')[0],`symbolInfo(${n},${i})`,'purple')).join('')}</div><small>课件 ${l.ref}</small></div><div class="bar"><span class="dim">${l.goal}</span><div class="row">${btn(db.done[n]?'已掌握 ✓':'标为掌握',`db.done[${n}]=!db.done[${n}];save();render()`,db.done[n]?'ok':'')}${btn(n===6?'进入对比':'下一节',n===6?'go(1)':`choose(${n+1})`)}</div></div></section></div>`}
