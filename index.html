@@ -256,6 +256,12 @@ dialog.zoomLesson{max-width:min(96vw,1280px);max-height:95dvh;overflow:auto}
 @media(max-width:1150px){.rv .rvBody{grid-template-columns:1fr}.rv .rvBody>aside{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rv .rvBody>aside>.bar{grid-column:1/-1}.rv .rvBody .rvStep{align-self:stretch}.nfPaper{padding:12px}.nfTable td,.nfTable th{padding:6px}.nfNav button{padding:7px}}
 @media(max-width:810px){.rv .rvQuestions{grid-template-columns:1fr 1fr}.nfPair,.rv .rvEnglish .rvAsk,.rv .rvBody>aside{grid-template-columns:1fr}.nfNav{grid-template-columns:repeat(3,1fr)}.rv .rvEnglish .rvAsk strong+strong{border:0;padding:0}.nfNav small{font-size:11px}.nfNav button{font-size:13px}}
 .nfGoal,.rv .rvSample p{font-size:14px;color:#585d76;margin:0}.rv .rvSample p{margin-bottom:6px}.nfStudy .nfNav{margin-top:-5px}.rv .rvBody>.rvPic{width:100%}.rv .rvStep[aria-pressed=true]{box-shadow:inset 3px 0 #6751ce}.nfTable td:nth-child(2){min-width:68px}#rvfilmClass{scroll-margin-top:14px}.filmNotes{margin-top:16px;padding:14px 0 0;border-top:1px solid var(--line)}.rv .filmNotes p{margin:10px 0;font-size:15px}.filmNotes .nfTable td{line-height:1.7;padding:10px 13px;font-size:15px}.filmNotes .nfTable th{font-size:14px;width:116px}
+#rvfilmAct{scroll-margin-top:10px}
+#rvfilmAct .rvBody>.rvPic{max-width:830px!important;align-self:start}
+#rvfilmAct .rvBody>aside{position:static;gap:9px}
+#rvfilmAct .rvStep{padding:11px 14px;line-height:1.55}
+#rvfilmAct .rvStep:nth-last-child(2) b{color:#aa3f23}
+#rvfilmAct .rvStep:last-child b{color:#08735e}
 </style></head><body><header id="head"></header><main id="main"></main><dialog id="dlg"></dialog><dialog id="sheetZoom" aria-label="放大图"></dialog>
 <script>
 const $=id=>document.getElementById(id),icons=[
@@ -873,7 +879,7 @@ let page=0,mode=0,reveal=false,ghost=false,pair=[2,3],filter=-1,idx=0,ans=null,o
 const names=['分步画图','图形对比','专项练习','试卷讲解','错题本','课程串讲'],save=()=>{try{localStorage.setItem('is5414.v1',JSON.stringify(db))}catch{localOK=false;if($('sync'))$('sync').textContent='本次未保存，请导出进度'}},count=()=>Object.values(db.done).filter(Boolean).length
 function header(){
 $('head').innerHTML=`<nav><div class="brand row"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6654d9"/><path d="M10 13L20 8L30 13L20 18Z" fill="white"/><path d="M10 20L20 25L30 20M10 27L20 32L30 27" fill="none" stroke="#edeaff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>IS5414 <span>画图自习室</span></div><div class="tabs">${[5,0,1,2,3,4].map(i=>btn(ic(i===5?0:i===0?5:i)+names[i],'go('+i+')',page===i?'on':'')).join('')}</div>${btn('<div class="ring" style="--v:'+count()/7*100+'%"></div><span>已掌握 '+count()+' / 7</span>','progress()','flat')}</nav>`}
-function go(p){if(p!==3&&/^#(papers|mock|database|rvfilmClass)(-\d+)?$/.test(location.hash)&&typeof history!=='undefined')try{history.replaceState(null,'',location.pathname+location.search)}catch{}page=p;reveal=false;ans=null;idx=0;filter=-1;order=[];if(p===2)startQuiz(-1);else render();window.scrollTo(0,0)}
+function go(p){if(p!==3&&/^#(papers|mock|database|rvfilmClass|rvfilmAct)(-\d+)?$/.test(location.hash)&&typeof history!=='undefined')try{history.replaceState(null,'',location.pathname+location.search)}catch{}page=p;reveal=false;ans=null;idx=0;filter=-1;order=[];if(p===2)startQuiz(-1);else render();window.scrollTo(0,0)}
 function render(){header();$('main').innerHTML=[study,compare,quiz,exam,wrong,courseView][page]()+`<div id="sync" style="text-align:center;margin:24px auto 0;font-size:13px;color:#71778e">${localOK?'进度保存在当前浏览器 · 点右上角「已掌握」可导入或导出':'当前无法保存，请导出进度'}　 /　 05b、07 橙色为订正 · 08 按参考答案重绘 · 09 按参考答案拆表 · 10、11 为本站示范</div>`;if(reading&&page===0&&mode===0)locatePassage();if(page===5) crRefresh()}
 function pop(title,s){$('dlg').innerHTML=`<div class="bar" style="margin-bottom:18px"><h2>${title}</h2>${btn(ic(15),"$('dlg').close()",'flat','aria-label="关闭"')}</div>`+s;$('dlg').showModal()}
 function progress(){pop('学习进度',`<div class="stack"><p>已掌握 ${count()} 个单元，已答 ${Object.keys(db.scores).length} / ${questions.length} 题，待订正 ${db.wrong.length} 题。</p>${lessons.map((l,i)=>`<div class="bar"><b>${l.cn}　<small>${(db.steps[i]||0)+1} / ${l.steps.length} 步</small></b>${btn(db.done[i]?'已掌握 · 撤销':'标为掌握',`db.done[${i}]=!db.done[${i}];save();render();progress()`,db.done[i]?'ok':'')}</div>`).join('')}<hr><div class="row wrap">${btn('导出进度','backup()','primary')}${btn('导入备份',"$('importer').click()")}<input hidden type="file" accept=".json" id="importer" onchange="restore(this.files[0])"></div><small>跨设备或从离线版切到在线版时，请导出 JSON 再导入。包括章节、错题、笔记和模拟考试记录。</small></div>`)}
@@ -1116,12 +1122,62 @@ for(const film of [false,true])for(const logical of [false,true]){
  })
  })
 }
-makeArt('filmAct',840,858,({part,lanes,act,dot,path,decision,note})=>{
- lanes(['Customer','FrameLab','Payment gateway'],280,858)
- part(1,()=>{dot(140,64);path('M140 73V98','arrow');act(140,118,'Select branch & services');path('M140 137V164','arrow');act(140,184,'Set rolls & scan option');path('M243 184H316','arrow');act(420,184,'Check branch capacity');path('M420 203V233','arrow');decision(420,250);path('M401 250H243','arrow');note(320,239,'[full]');act(140,250,'See capacity error');path('M140 269V291','arrow');dot(140,305,true)})
- part(2,()=>{path('M420 266V306','arrow');note(470,288,'[space]');act(420,326,'Hold slots & total price');path('M523 326H596','arrow');act(700,326,'Process payment');path('M700 345V397H440','arrow');decision(420,397)
- path('M401 397H317V467H339','arrow');note(359,386,'[failed]');act(420,467,'Release hold',160);path('M340 467H244','arrow');act(140,467,'See payment error');path('M140 486V509','arrow');dot(140,523,true)})
- part(3,()=>{path('M439 397H548V556H420V577','arrow');note(495,387,'[paid]');act(420,597,'Confirm held slots');path('M420 616V648','arrow');act(420,668,'Save order, lines, payment',232);path('M420 687V734H244','arrow');act(140,734,'Receive booking ID');path('M140 753V785','arrow');dot(140,799,true)})
+makeArt('filmAct',900,940,({part,draw,t,box,path,dot})=>{
+ const ink='#23334c',stroke='#415579',yes='#08735e',no='#aa3f23'
+ const xC=130,xS=460,xG=790
+ box(1,1,898,938,'#fff','#bdc9db',7)
+ ;[[2,256,xC,'Customer'],[262,416,xS+10,'FrameLab System'],[682,216,xG,'Payment Gateway']].forEach(([left,width,x,name],i)=>{
+  box(left,2,width,44,i===1?'#e9e6fc':'#edf2fa','none',4)
+  t(x,31,name,19,'middle',i===1?'#5033a5':ink,700)
+ })
+ path('M260 1V939 M680 1V939 M1 47H899','',false,'#bdc9db')
+ function link(d){path('M'+d,'arrow',false,stroke)}
+ function task(x,y,w,label,tone=''){
+  const lines=label.split('|'),h=lines.length===2?56:40
+  const edge=tone==='bad'?no:tone==='good'?yes:stroke
+  box(x-w/2,y-h/2,w,h,tone==='bad'?'#fff4ec':tone==='good'?'#eaf8f3':'#f8fafe',edge,12)
+  lines.forEach((s,i)=>t(x,y+6+20*(i-(lines.length-1)/2),s,17,'middle',ink,550))
+ }
+ function check(y,l1,l2){
+  draw('<polygon points="460,'+(y-43)+' 576,'+y+' 460,'+(y+43)+' 344,'+y+'" stroke="#6754ba" fill="#f4f1ff" stroke-width="2"/>')
+  t(460,y-4,l1,16.5,'middle','#49358e',700)
+  t(460,y+15,l2,16.5,'middle','#49358e',700)
+ }
+ function guard(x,y,ok){t(x,y,ok?'[Yes]':'[No]',17,'middle',ok?yes:no,700,true)}
+ function end(y,offset=0){link('130 '+(y+21+offset)+'v23');dot(xC,y+58+offset,true)}
+ part(1,()=>{
+  dot(xC,70);link('130 79V94')
+  task(xC,115,206,'Select a branch')
+  link('130 135V155');task(xC,176,206,'Choose services')
+  link('130 196V217');task(xC,246,222,'Specify number of rolls|& choose scan option')
+ })
+ part(2,()=>{
+  link('241 246H342');task(xS,246,234,'Check branch capacity')
+  link('460 266V292');check(336,'Sufficient','capacity?')
+  link('344 336H240');guard(298,324,false)
+  task(xC,336,218,'See capacity error','bad');end(336)
+ })
+ part(3,()=>{
+  link('460 379V410');guard(494,401,true)
+  task(xS,431,248,'Reserve required capacity')
+  link('460 451V474');task(xS,495,230,'Calculate total price')
+  link('575 495H694');task(xG,495,190,'Process payment')
+  link('790 515V543H460V563')
+  t(603,534,'Payment result',16,'middle',stroke,600,true)
+  check(607,'Payment','successful?')
+ })
+ part(4,()=>{
+  link('460 650V680');guard(491,672,false)
+  task(xS,701,266,'Release reserved capacity','bad')
+  link('327 701H240');task(xC,701,218,'See payment error','bad');end(701)
+ })
+ part(5,()=>{
+  link('576 607H644V778H577');guard(610,594,true)
+  task(xS,778,232,'Confirm reservation','good')
+  link('460 798V814')
+  task(xS,843,288,'Save order, order lines|and payment details','good')
+  link('316 843H243');task(xC,843,224,'See confirmation|with booking ID','good');end(843,8)
+ })
 })
 makeArt('filmSeq',1000,850,({part,lifelines,active,msg,path,frame,t})=>{
  lifelines(['Customer',':App',':BookingController',':Repository',':Gateway'],831)
@@ -1185,8 +1241,8 @@ const reviewSet=[
 'OrderID, OrderDate, Status, ScanUpgrade, CustomerID, Name, Email, BranchID, BranchName, Capacity, ServiceID, ServiceName, CurrentPrice, <mark>Rolls, BookedPrice</mark>. A service appears <mark>at most once per order</mark>. Each order has exactly one successful payment.',
 '想象 O17 这张订单有两卷彩色和一卷黑白。彩色、黑白各占一行。下周彩色冲洗涨价，O17 的成交价仍然不变，所以 CurrentPrice 和 BookedPrice 要分开放。',
 '概念图 8 · 逻辑图 12 · 规范化 10',['labC','labL'],'lab'],
-['活动图',20,'Draw a swimlane activity diagram for Place booking. Show the full branch, declined payment and successful booking outcomes.',
-'Select a branch, services, rolls and scan option. <mark>If full</mark>, stop. Otherwise hold slots and request payment. <mark>If declined</mark>, release the hold. <mark>If approved</mark>, confirm, save the booking with its lines and payment, then return its ID.',
+['活动图',20,'Draw a swimlane activity diagram for Place booking. Show what happens when capacity is insufficient, payment fails or the booking succeeds.',
+'A customer selects a branch, processing services, the number of rolls and an optional scan upgrade. FrameLab checks capacity. <mark>If capacity is insufficient</mark>, it shows an error and stops. Otherwise, it reserves the required capacity, calculates the total and requests payment through a payment gateway. <mark>If payment fails</mark>, the system releases the reservation and displays an error. <mark>If payment succeeds</mark>, it confirms the reservation, saves the order, its lines and payment details, and displays the confirmation with the booking ID.',
 '先找谁在做事，再圈出两个 if。满额时根本没有占位，只有占位之后付款失败才需要释放名额。',
 '泳道 4 · 主流程 8 · 两种失败路径 6 · 符号 2',['filmAct']],
 ['顺序图',20,'Draw a design sequence diagram for Place booking. Include the app, controller, repository and payment gateway. Show a loop, alternatives and return messages.',
@@ -1207,7 +1263,7 @@ filmUse:['用例图 · Use case diagram','先放边界和角色｜FrameLab 是�
 filmClass:['Q1(b) 类图 · Class diagram','顾客、订单和门店｜Customer → Order 读 places，Branch → Order 读 handles。每单只属于一位顾客、由一家门店处理，两端各写 1。顾客或门店都可能还没有订单，所以两条线的 Order 端都写 0..*。','订单、明细和服务｜Order → OrderLine 读 contains，实心菱形贴在 Order 端。一单至少一条明细，每条只属于一单。OrderLine → Service 读 refers to，每条明细只选一种服务，同一服务可以出现在 0..* 条明细里。','订单和付款｜Order → Payment 读 has。题目只保存成功付款，失败的尝试不建单，所以两端都是 1。authorize() 返回是否获批，markSuccess() 和 markFailed() 更新支付处理状态。'],
 labC:['概念 ERD · 从类图提取数据','保留业务对象｜去掉方法。每一单属于一位顾客、由一家门店处理，因此两个叉脚都靠 Orders。这一版按课堂简写标最大基数。','回到业务关系｜一单可以选多项服务，同一服务也可以出现在多张订单。先把它表示成 M:N，卷数和成交价描述这一对组合。','一对一｜只记录成功付款。每单一笔 Payment，每笔 Payment 只对应一单。拒付不会留下订单。'],
 labL:['逻辑 ERD · 把约束写进表','两条一对多｜Orders 同时接收 CustomerID 和 BranchID 两个外键。顾客姓名和门店容量仍留在各自主表。','一条多对多｜用 OrderLine 拆开。OrderID 和 ServiceID 组成复合主键，同时各自引用原表。BookedPrice 留在明细，CurrentPrice 留在服务。','一条一对一｜Payment 用自己的 PaymentID 作主键。OrderID 作非空外键并加 UNIQUE，限制每单最多一笔。保存订单和付款时一并提交，保证每单都有付款。'],
-filmAct:['预约流程 · Activity diagram','先选再查｜顾客选店、服务、卷数和升级选项。系统检查总卷数。如果满额，直接告诉顾客并结束。','有名额才付款｜系统暂占名额并算价，支付网关处理支付。拒付后，系统先释放名额，再向顾客显示错误。','付款成功｜确认占位，保存订单、明细和支付记录，再返回预约号。两个菱形各有两条带条件的出口。'],
+filmAct:['Q3 活动图 · Place booking','顾客填写预约｜在 Customer 列从黑点开始，依次选门店、选服务、填卷数和扫描选项。最后一个框允许选择不升级。','系统检查名额｜跨到 FrameLab System，先检查容量，再画 Sufficient capacity? 菱形。[No] 向左，顾客看到名额不足的提示后结束。[Yes] 向下。','预留、计价、付款｜系统先预留名额，再计算总价。箭头向右进入 Payment Gateway 处理付款，返回的结果直接指向系统里的 Payment successful? 菱形。','付款失败 · [No]｜从付款菱形向下，先在系统列释放预留名额，再向左连到顾客看到付款错误，画终点。名额不足时还没有预留，所以不用释放。','付款成功 · [Yes]｜从付款菱形向右，仍在系统列内向下绕过释放名额的框。先确认预约，再保存订单、明细和付款资料。箭头向左，顾客看到含预约号的确认信息后结束。'],
 filmSeq:['预约交互 · Design sequence diagram','第 1–6 条 每项服务查一次价｜把 getPrice 放在 loop 内，汇总卷数后的 tryHold 放在外面。一次订单只占一次位。','第 7–14 条 两层 alt｜外层区分满额和占位成功。只有后者才付款，金额为各行小计之和，选升级则整单加 HK$20。例如两卷各 $50、一卷 $60，升级后共 $180。内层拒付时 release，再逐层返回错误。','第 15–18 条 成功才保存｜commit 把占位转为确认，连同订单、明细和付款一起保存。返回的 orderId 经控制器、界面交给顾客。']
 }
 
@@ -1231,6 +1287,7 @@ function rvSelect(i,j){
  go(3)
 }
 function rvLoad(){
+ if(location.hash==='#rvfilmAct'){page=3;rvIndex=2;rvQ=2;return}
  if(location.hash==='#rvfilmClass'){page=3;rvIndex=2;rvQ=0;return}
  reviewSet.forEach((v,i)=>v.qs.forEach((_,j)=>{if(location.hash==='#'+v.hash+(j?'-'+(j+1):'')){page=3;rvIndex=i;rvQ=j}}))
 }
@@ -1380,5 +1437,5 @@ if(location.hash==='#conceptual'||location.hash==='#logical'||location.hash==='#
 
 rvLoad()
 render()
-if(location.hash==='#rvfilmClass')$('rvfilmClass').scrollIntoView({block:'start'})
+if(location.hash==='#rvfilmClass'||location.hash==='#rvfilmAct')$(location.hash.slice(1)).scrollIntoView({block:'start'})
 </script></body></html>
